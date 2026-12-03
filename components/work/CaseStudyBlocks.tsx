@@ -41,7 +41,15 @@ export type CaseStudyBlock =
       images: BlockImage[];
     }
   | { type: "phones"; label?: string; caption?: string; images: BlockImage[] }
+  | { type: "reels"; label?: string; caption?: string; videos: BlockVideo[] }
   | { type: "todo"; title: string; note: string };
+
+/** A vertical (9:16) video, e.g. a launch reel. */
+interface BlockVideo {
+  src: string;
+  poster: string;
+  title: string;
+}
 
 const unoptimized = process.env.NODE_ENV !== "production";
 // Draft blocks (missing process images, outcome numbers) are visible while
@@ -296,6 +304,9 @@ export default function CaseStudyBlocks({
               </section>
             );
 
+          case "reels":
+            return <Reels key={key} block={block} reduced={reduced} />;
+
           case "todo":
             if (!showDrafts) return null;
             return (
@@ -350,6 +361,112 @@ function Caption({ text }: { text: string }) {
     <figcaption className="mt-5 max-w-2xl text-[15px] leading-relaxed text-foreground/65 md:text-base">
       {text}
     </figcaption>
+  );
+}
+
+/**
+ * Vertical videos in phone-shaped frames. Each plays muted while it is on
+ * screen and pauses when it leaves; sound is one tap away, and only one
+ * reel is ever audible. With reduced motion nothing autoplays and the
+ * browser's own controls are shown instead.
+ */
+function Reels({
+  block,
+  reduced,
+}: {
+  block: { label?: string; caption?: string; videos: BlockVideo[] };
+  reduced: boolean;
+}) {
+  const refs = useRef<(HTMLVideoElement | null)[]>([]);
+  const [audible, setAudible] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (reduced) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const video = entry.target as HTMLVideoElement;
+          if (entry.isIntersecting) video.play().catch(() => {});
+          else video.pause();
+        }
+      },
+      { threshold: 0.5 }
+    );
+    refs.current.forEach((v) => v && observer.observe(v));
+    return () => observer.disconnect();
+  }, [reduced]);
+
+  const toggleSound = (i: number) => {
+    const next = audible === i ? null : i;
+    refs.current.forEach((v, j) => {
+      if (!v) return;
+      v.muted = j !== next;
+      if (j === next) v.play().catch(() => {});
+    });
+    setAudible(next);
+  };
+
+  return (
+    <section className="overflow-hidden bg-[#F7F3EE] px-4 py-16 md:px-16 md:py-24">
+      <div className="mx-auto mb-12 max-w-xl text-center">
+        <Label text={block.label} inline />
+        {block.caption && (
+          <p className="mt-4 text-base leading-relaxed text-foreground/70 md:text-lg">
+            {block.caption}
+          </p>
+        )}
+      </div>
+      <div className="mx-auto grid max-w-6xl grid-cols-2 items-start gap-x-3 gap-y-8 md:grid-cols-4 md:gap-8">
+        {block.videos.map((video, i) => (
+          <figure key={video.src}>
+            <div className="relative aspect-[9/16] overflow-hidden rounded-[18px] border-[3px] border-foreground/90 bg-foreground shadow-[0_30px_60px_-20px_rgba(0,0,0,0.35)] md:rounded-[30px] md:border-[5px]">
+              <video
+                ref={(el) => {
+                  refs.current[i] = el;
+                }}
+                src={video.src}
+                poster={video.poster}
+                aria-label={video.title}
+                muted
+                loop
+                playsInline
+                preload="none"
+                controls={reduced}
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+              {!reduced && (
+                <button
+                  type="button"
+                  onClick={() => toggleSound(i)}
+                  aria-pressed={audible === i}
+                  aria-label={`${audible === i ? "Mute" : "Play with sound"}: ${video.title}`}
+                  className="absolute bottom-2 right-2 inline-flex min-h-11 min-w-11 items-center justify-center rounded-full bg-black/55 px-3 text-xs font-medium text-white backdrop-blur transition-colors hover:bg-black/75 md:bottom-3 md:right-3"
+                >
+                  <SoundIcon on={audible === i} />
+                  <span className="ml-1.5 hidden md:inline">{audible === i ? "Sound on" : "Sound"}</span>
+                </button>
+              )}
+            </div>
+            <figcaption className="mt-3 text-center text-sm text-foreground/70">
+              {video.title}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function SoundIcon({ on }: { on: boolean }) {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M11 5 6 9H3v6h3l5 4z" />
+      {on ? (
+        <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" />
+      ) : (
+        <path d="m16 9 5 6M21 9l-5 6" />
+      )}
+    </svg>
   );
 }
 
