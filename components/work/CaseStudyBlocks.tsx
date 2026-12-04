@@ -416,9 +416,20 @@ function Reels({
           </p>
         )}
       </div>
-      <div className="mx-auto grid max-w-6xl grid-cols-2 items-start gap-x-3 gap-y-8 md:grid-cols-4 md:gap-8">
+      <div
+        className={`mx-auto grid grid-cols-2 items-start gap-x-3 gap-y-8 md:gap-8 ${
+          block.videos.length === 3 ? "max-w-4xl md:grid-cols-3" : "max-w-6xl md:grid-cols-4"
+        }`}
+      >
         {block.videos.map((video, i) => (
-          <figure key={video.src}>
+          <figure
+            key={video.src}
+            className={
+              block.videos.length % 2 === 1 && i === block.videos.length - 1
+                ? "col-span-2 mx-auto w-[calc(50%-0.375rem)] md:col-span-1 md:mx-0 md:w-auto"
+                : undefined
+            }
+          >
             <div className="relative aspect-[9/16] overflow-hidden rounded-[18px] border-[3px] border-foreground/90 bg-foreground shadow-[0_30px_60px_-20px_rgba(0,0,0,0.35)] md:rounded-[30px] md:border-[5px]">
               <video
                 ref={(el) => {
