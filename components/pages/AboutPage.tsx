@@ -167,28 +167,9 @@ export default function AboutPage() {
               </strong>
             </Body>
           </div>
-          <ol data-reveal className="lg:col-span-6 lg:col-start-7">
-            {[
-              ["See the bigger picture.", "Ideas, connections and possibilities, all at once."],
-              ["Obsess over the little things.", "The details are what make an experience feel right."],
-              ["Never stop experimenting.", "There’s always something new worth learning."],
-            ].map(([title, line], i) => (
-              <li
-                key={title}
-                className="group grid grid-cols-[2.5rem_1fr] items-baseline gap-4 border-t border-foreground/10 py-3.5 last:border-b md:grid-cols-[4.5rem_1fr] md:py-6"
-              >
-                <span className={`font-serif text-3xl italic leading-none transition-transform duration-300 group-hover:-rotate-6 md:text-5xl ${PINK}`}>
-                  {i + 1}
-                </span>
-                <div className="transition-transform duration-300 group-hover:translate-x-1">
-                  <h3 className="font-serif text-xl font-normal tracking-[-0.01em] md:text-[1.75rem]">
-                    {title}
-                  </h3>
-                  <p className="mt-1 text-sm text-muted md:text-base">{line}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+          <div data-reveal className="lg:col-span-6 lg:col-start-7">
+            <ThinkingList />
+          </div>
         </div>
       </Chapter>
 
@@ -245,6 +226,7 @@ export default function AboutPage() {
                 { src: "/images/about/lake-louise.webp", alt: "Parastoo sitting on a boulder at turquoise Lake Louise, mountains and a glacier ahead", caption: "Where I steal my colour palettes." },
                 { src: "/images/about/night-city.webp", alt: "Parastoo leaning on a stone railing downtown at night, laughing at the camera, city towers lit up behind her", caption: "Night mode: on.", position: "50% 60%" },
                 { src: "/images/about/library.webp", alt: "Parastoo in a sunlit library, reaching for a book on a high shelf", caption: "One more book. It’s never one.", position: "50% 40%" },
+                { src: "/images/about/reading-ledge.webp", alt: "Reading a book on the edge of a high stone balustrade, sneakers up, an old town and its bell tower below", caption: "Reading at a height, for the drama.", position: "50% 100%" },
               ]}
             />
           </div>
@@ -298,7 +280,7 @@ export default function AboutPage() {
               fill
               unoptimized={unoptimized}
               sizes="(max-width: 1024px) 92vw, 460px"
-              className="object-cover object-[50%_22%] sm:object-center"
+              className="photo-grade object-cover object-[50%_22%] sm:object-center"
             />
           </div>
           <div className="px-2 pb-4 md:px-4 lg:col-span-7 lg:px-0 lg:pb-0 lg:pr-6">
@@ -405,6 +387,131 @@ export default function AboutPage() {
 }
 
 /**
+ * "How I think": three principles, each with proof from the work. A row
+ * opens on hover (or tap, on phones) to show a real example, a thumbnail
+ * and a link to the case study. Every example is a fact from that case
+ * study.
+ */
+const THINKING = [
+  {
+    title: "See the bigger picture.",
+    line: "Ideas, connections and possibilities, all at once.",
+    example:
+      "Flash Pharmacy: four products (a shop, online doctors, refills and Longevity+) designed to feel like one pharmacy, on one shared design system.",
+    thumb: "/images/work/hover/flash-pharmacy-1.webp",
+    thumbAlt: "Flash Pharmacy home page",
+    href: "/work/flash-pharmacy",
+  },
+  {
+    title: "Obsess over the little things.",
+    line: "The details are what make an experience feel right.",
+    example:
+      "Flash Pharmacy: shade swatches on product cards before you click, and a same-day cut-off that reads “Order within 4 hr 51 min to get it today.”",
+    thumb: "/images/work/hover/flash-pharmacy-2.webp",
+    thumbAlt: "Flash Pharmacy product page with size options and delivery cut-off",
+    href: "/work/flash-pharmacy",
+  },
+  {
+    title: "Never stop experimenting.",
+    line: "There’s always something new worth learning.",
+    example:
+      "Audio Twin Finder: from idea to live app in 24 hours, and 130 people added their cards in the first two days.",
+    thumb: "/images/work/hover/audio-twin-3.webp",
+    thumbAlt: "Audio Twin Finder match screen",
+    href: "/work/audio-twin",
+  },
+];
+
+function ThinkingList() {
+  const [open, setOpen] = useState<number | null>(null);
+  const canHover = useRef(false);
+  useEffect(() => {
+    canHover.current = window.matchMedia("(hover: hover)").matches;
+  }, []);
+
+  return (
+    <ol onMouseLeave={() => canHover.current && setOpen(null)}>
+      {THINKING.map((item, i) => {
+        const isOpen = open === i;
+        const panelId = `thinking-${i}`;
+        return (
+          <li
+            key={item.title}
+            onMouseEnter={() => canHover.current && setOpen(i)}
+            className="group border-t border-foreground/10 last:border-b"
+          >
+            <button
+              type="button"
+              aria-expanded={isOpen}
+              aria-controls={panelId}
+              onClick={() => setOpen(isOpen ? null : i)}
+              className="grid w-full grid-cols-[2.5rem_1fr_auto] items-baseline gap-4 py-3.5 text-left md:grid-cols-[4.5rem_1fr_auto] md:py-6"
+            >
+              <span
+                className={`font-serif text-3xl italic leading-none transition-transform duration-300 md:text-5xl ${PINK} ${
+                  isOpen ? "-rotate-6" : ""
+                }`}
+              >
+                {i + 1}
+              </span>
+              <span className={`transition-transform duration-300 ${isOpen ? "translate-x-1" : ""}`}>
+                <span className="block font-serif text-xl font-normal tracking-[-0.01em] md:text-[1.75rem]">
+                  {item.title}
+                </span>
+                <span className="mt-1 block text-sm text-muted md:text-base">{item.line}</span>
+              </span>
+              <span
+                aria-hidden
+                className={`self-center text-lg leading-none text-foreground/40 transition-transform duration-300 ${
+                  isOpen ? "rotate-45 text-[#DB2777]" : ""
+                }`}
+              >
+                +
+              </span>
+            </button>
+            <div
+              id={panelId}
+              role="region"
+              inert={!isOpen}
+              aria-label={`Example: ${item.title}`}
+              className={`grid transition-[grid-template-rows,opacity] duration-500 ease-out ${
+                isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+              }`}
+            >
+              <div className="overflow-hidden">
+                <div className="mb-4 ml-[3.5rem] flex items-center gap-4 rounded-xl bg-[#FDF2F8] p-3 md:mb-6 md:ml-[5.5rem]">
+                  <div className="relative aspect-[4/3] w-24 shrink-0 overflow-hidden rounded-lg bg-white md:w-32">
+                    {isOpen && (
+                      <Image
+                        src={item.thumb}
+                        alt={item.thumbAlt}
+                        fill
+                        unoptimized={unoptimized}
+                        sizes="128px"
+                        className="object-cover"
+                      />
+                    )}
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-sm leading-snug text-foreground/80">{item.example}</p>
+                    <Link
+                      href={item.href}
+                      className="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-[#DB2777] underline-offset-4 hover:underline"
+                    >
+                      See the case study <span aria-hidden>→</span>
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+/**
  * One chapter in the 1200px column. Chapters after the first open with a thin
  * rule inside the column, so it lines up with the text; the tinted "chaos"
  * chapter carries its own panel instead, with tighter padding.
@@ -489,7 +596,7 @@ function Photo({
         unoptimized={unoptimized}
         sizes="(max-width: 1024px) 92vw, 560px"
         data-parallax={parallax || undefined}
-        className={`block h-auto w-full ${parallax ? "scale-[1.1]" : ""}`}
+        className={`photo-grade block h-auto w-full ${parallax ? "scale-[1.1]" : ""}`}
       />
       <span
         aria-hidden
@@ -553,7 +660,7 @@ function Slideshow({
               sizes="(max-width: 1024px) 92vw, 560px"
               aria-hidden={i !== index}
               style={slide.position ? { objectPosition: slide.position } : undefined}
-              className={`object-cover transition-opacity duration-[1400ms] ease-in-out ${
+              className={`photo-grade object-cover transition-opacity duration-[1400ms] ease-in-out ${
                 i === index ? "opacity-100" : "opacity-0"
               }`}
             />
@@ -735,7 +842,7 @@ function MagicClip({
         fill
         unoptimized={unoptimized}
         sizes="(max-width: 768px) 80vw, 360px"
-        className="object-cover object-[40%_30%]"
+        className="photo-grade object-cover object-[40%_30%]"
       />
     );
   }
@@ -750,7 +857,7 @@ function MagicClip({
         loop
         playsInline
         preload="none"
-        className="absolute inset-0 h-full w-full object-cover object-[40%_30%]"
+        className="photo-grade absolute inset-0 h-full w-full object-cover object-[40%_30%]"
       />
       <canvas ref={canvasRef} aria-hidden className="pointer-events-none absolute inset-0 h-full w-full" />
     </>

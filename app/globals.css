@@ -426,3 +426,10 @@ html.lenis body {
   from { opacity: 0; }
   to { opacity: 1; }
 }
+
+/* About photos share one soft grade (a touch warmer, a little less
+   saturated, slightly richer contrast) so photos from different places and
+   cameras read as one set. A CSS filter, so the original files are kept. */
+.photo-grade {
+  filter: saturate(0.88) contrast(1.05) sepia(0.08) brightness(1.01);
+}
