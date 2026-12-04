@@ -70,8 +70,8 @@ export default function AboutPage() {
               work, look beautiful and feel human.
             </Body>
             <Body>
-              My mind works in pictures. Even sounds and feelings turn into images
-              in there. It’s a pretty interesting place.
+              I think in pictures. Even sounds and feelings turn into images in my
+              head. It’s a pretty interesting place in there.
             </Body>
           </div>
           <div data-reveal className="lg:col-span-5">
@@ -140,8 +140,8 @@ export default function AboutPage() {
               Ideas take shape in my head long before the words do.
             </Body>
             <Body>
-              The details matter, sometimes too much, and the unexpected solution
-              is always the fun one.
+              I care about the details, sometimes too much, and the unexpected
+              solution is always the fun one.
             </Body>
             <Body>
               Good design isn’t only beautiful.{" "}
@@ -189,7 +189,8 @@ export default function AboutPage() {
             </h2>
             <Body>
               Give me a tricky problem or a deadline that’s getting uncomfortably
-              close, and something clicks: focus, connect the dots, get it done.
+              close, and something clicks. I focus, connect the dots and get it
+            done.
             </Body>
             <Body className="mb-0">
               On an ordinary Tuesday, a tiny visual detail can take all afternoon.
@@ -226,7 +227,7 @@ export default function AboutPage() {
               slides={[
                 { src: "/images/about/door-reflection.webp", alt: "Parastoo's reflection in the glass of an old wooden door, taking a photo of herself", caption: "From another angle", position: "50% 40%" },
                 { src: "/images/about/lake-louise.webp", alt: "Parastoo sitting on a boulder at turquoise Lake Louise, mountains and a glacier ahead", caption: "Lake Louise" },
-                { src: "/images/about/bunny-kiss.webp", alt: "Parastoo on her sofa in the sun, kissing a soft toy bunny", caption: "Soft spot for bunnies", position: "50% 30%" },
+                { src: "/images/about/night-city.webp", alt: "Parastoo leaning on a stone railing downtown at night, laughing at the camera, city towers lit up behind her", caption: "City lights", position: "50% 60%" },
                 { src: "/images/about/library.webp", alt: "Parastoo in a sunlit library, reaching for a book on a high shelf", caption: "My happy place", position: "50% 40%" },
               ]}
             />
@@ -237,16 +238,16 @@ export default function AboutPage() {
               I collect <Accent>creative obsessions.</Accent>
             </Heading>
             <Body>
-              Music, painting and a pile of books, always. Total bookworm; the
-              library is my happy place.
+              I write music, I paint, and I read way too many books. The library is
+              my happy place.
             </Body>
             <Body>
-              Outgoing and an introvert at the same time: a room full of people,
-              then a long hike to somewhere nobody else goes. Everything looks
-              better from another angle.
+              I’m outgoing and an introvert at the same time: I love a room full of
+              people, and then a long hike to somewhere nobody else goes.
+              Everything looks better from another angle.
             </Body>
             <Body>
-              Not everything needs a purpose.{" "}
+              Not everything I make needs a purpose.{" "}
               <strong className="font-medium text-foreground">
                 Sometimes curiosity is reason enough.
               </strong>
@@ -294,8 +295,8 @@ export default function AboutPage() {
               <em className="italic text-[#8EC9FF]">Some become songs.</em>
             </h2>
             <p className="mb-8 mt-5 max-w-[30rem] text-base leading-relaxed text-white/70">
-              Music as PARAX, mostly made late at night. Bluebell is out now. On
-              repeat the rest of the time: trip hop, techno and metal.
+              I make music as PARAX, mostly late at night. Bluebell is out now.
+              The rest of the time, trip hop, techno and metal are on repeat.
             </p>
             {/* Spotify's own player, lazy-loaded so it costs nothing until
                 the panel is near. */}
@@ -335,7 +336,7 @@ export default function AboutPage() {
               Still curious. <Accent>Still building.</Accent>
             </Heading>
             <Body>
-              These days it’s design and build.{" "}
+              These days I design and build.{" "}
               <Link
                 href="/work/audio-twin"
                 className="text-foreground underline decoration-[#DB2777]/50 underline-offset-4 transition-colors hover:decoration-[#DB2777]"
@@ -345,8 +346,8 @@ export default function AboutPage() {
               went from idea to live app in 24 hours.
             </Body>
             <Body>
-              Games pull me in most, where design, storytelling and interaction
-              meet.
+              I’m especially drawn to games, where design, storytelling and
+              interaction meet.
             </Body>
             <Body>
               Always up for exciting projects, interesting people and ideas worth
@@ -376,7 +377,7 @@ export default function AboutPage() {
               height={800}
             />
             <p className="mt-3 text-sm text-muted">
-              Web Summit Vancouver 2026, on the backstage team.
+              Web Summit Vancouver 2026, where I was on the backstage team.
             </p>
           </div>
         </div>
