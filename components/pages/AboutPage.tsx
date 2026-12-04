@@ -210,8 +210,9 @@ export default function AboutPage() {
             done.
             </Body>
             <Body className="mb-0">
-              On an ordinary Tuesday, a tiny visual detail can take all afternoon.
-            When it really matters, I lock in.
+              I was diagnosed with ADHD, and it’s part of how I work. On an
+              ordinary Tuesday, a tiny visual detail can take all afternoon. When
+              it really matters, I hyperfocus.
             </Body>
           </div>
           <figure className="md:col-span-5">
@@ -250,16 +251,15 @@ export default function AboutPage() {
           <div data-reveal className="order-1 lg:order-2 lg:col-span-6 lg:col-start-7">
             <Eyebrow>04 / Beyond the pixels</Eyebrow>
             <Heading>
-              I collect <Accent>creative obsessions.</Accent>
+              Outgoing and introverted. <Accent>At the same time.</Accent>
             </Heading>
             <Body>
-              I write music, I paint, and I read way too many books. The library is
-              my happy place.
+              I love a room full of people, and then a long hike to somewhere
+              nobody else goes. Everything looks better from another angle.
             </Body>
             <Body>
-              I’m outgoing and an introvert at the same time: I love a room full of
-              people, and then a long hike to somewhere nobody else goes.
-              Everything looks better from another angle.
+              In between, I write music, paint and read way too many books. The
+              library is my happy place.
             </Body>
             <Body>
               Not everything I make needs a purpose.{" "}
@@ -593,37 +593,19 @@ function Slideshow({
 }
 
 /**
- * The Incendio clip on loop, with a little magic drawn on top in sync with
- * it: a speech bubble pops up as she casts, golden sparks fly off the wand
- * on each flick, the lanterns twinkle as they light, and a few sparkles
- * float up when she turns to smile. Times and positions are measured from
- * the clip itself (percent of the frame). It loads nothing until near the
+ * The Incendio clip on loop, with one quiet touch of magic: small star
+ * glints twinkle on the lanterns once they light. Lantern areas are measured
+ * from the clip (percent of the frame). It loads nothing until near the
  * screen, only runs while visible, and with reduced motion is the still
  * photo.
  */
-type Spark = { x: number; y: number; vx: number; vy: number; life: number; max: number; size: number; color: string; star: boolean };
+type Glint = { x: number; y: number; life: number; max: number; size: number };
 
-// Wand tip during the two flicks: [time s, x %, y %].
-const WAND: [number, number, number][] = [
-  [0, 62, 42], [0.17, 71, 45], [0.33, 54, 45], [0.5, 48, 47], [0.62, 48, 47],
-  [1.45, 49, 43], [1.9, 50, 46], [2.3, 52, 47], [2.5, 54, 45],
+// Where the lit lanterns are, by time: [from s, to s, x range %, y range %].
+const LANTERNS: [number, number, [number, number], [number, number]][] = [
+  [2.1, 3.5, [58, 80], [30, 45]],
+  [3.5, 5.5, [60, 92], [26, 48]],
 ];
-const FIRE = ["#FFD166", "#FF9F43", "#FFF1B8", "#FF7A59"];
-const PIXIE = ["#FFF1B8", "#F9A8D4", "#FFD166", "#FFFFFF"];
-
-function wandAt(t: number): [number, number] | null {
-  const inCast = (t >= 0 && t <= 0.62) || (t >= 1.45 && t <= 2.5);
-  if (!inCast) return null;
-  for (let i = 0; i < WAND.length - 1; i++) {
-    const [t0, x0, y0] = WAND[i];
-    const [t1, x1, y1] = WAND[i + 1];
-    if (t >= t0 && t <= t1) {
-      const k = (t - t0) / (t1 - t0 || 1);
-      return [x0 + (x1 - x0) * k, y0 + (y1 - y0) * k];
-    }
-  }
-  return null;
-}
 
 function MagicClip({
   src,
@@ -639,15 +621,11 @@ function MagicClip({
   const reduced = useReducedMotion();
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const bubbleRef = useRef<HTMLDivElement | null>(null);
-  const bubble2Ref = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const v = videoRef.current;
     const canvas = canvasRef.current;
-    const bubble = bubbleRef.current;
-    const bubble2 = bubble2Ref.current;
-    if (!v || !canvas || !bubble || !bubble2 || reduced) return;
+    if (!v || !canvas || reduced) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
@@ -665,35 +643,32 @@ function MagicClip({
     const ro = new ResizeObserver(resize);
     ro.observe(canvas);
 
-    let sparks: Spark[] = [];
+    let glints: Glint[] = [];
     let raf = 0;
     let last = performance.now();
     let lastT = 0;
     let carry = 0;
 
-    const add = (x: number, y: number, palette: string[], burst: boolean) => {
-      const a = burst ? Math.random() * Math.PI * 2 : -Math.PI / 2 + (Math.random() - 0.3) * 1.8;
-      const sp = burst ? 0.02 + Math.random() * 0.05 : 0.05 + Math.random() * 0.12;
-      const max = burst ? 500 + Math.random() * 500 : 450 + Math.random() * 550;
-      sparks.push({
-        x: (x / 100) * w,
-        y: (y / 100) * h,
-        vx: Math.cos(a) * sp,
-        vy: Math.sin(a) * sp,
-        life: 0,
-        max,
-        size: burst ? 3 + Math.random() * 4.5 : 2 + Math.random() * 3.5,
-        color: palette[Math.floor(Math.random() * palette.length)],
-        star: Math.random() < (burst ? 0.8 : 0.35),
-      });
-    };
-
-    const drawStar = (x: number, y: number, r: number) => {
+    // A four-point star with a soft glow, drawn in place: it grows and
+    // fades like a glint of light, then is gone.
+    const drawGlint = (g: Glint) => {
+      const k = g.life / g.max;
+      const a = Math.sin(k * Math.PI);
+      const r = g.size * (0.5 + a * 0.7);
+      ctx.globalAlpha = a * 0.9;
+      const glow = ctx.createRadialGradient(g.x, g.y, 0, g.x, g.y, r * 2.2);
+      glow.addColorStop(0, "rgba(255,244,214,0.55)");
+      glow.addColorStop(1, "rgba(255,244,214,0)");
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(g.x, g.y, r * 2.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#FFF8E7";
       ctx.beginPath();
       for (let i = 0; i < 8; i++) {
-        const rad = i % 2 === 0 ? r : r * 0.32;
-        const a = (i * Math.PI) / 4;
-        ctx.lineTo(x + Math.cos(a) * rad, y + Math.sin(a) * rad);
+        const rad = i % 2 === 0 ? r : r * 0.18;
+        const ang = (i * Math.PI) / 4;
+        ctx.lineTo(g.x + Math.cos(ang) * rad, g.y + Math.sin(ang) * rad);
       }
       ctx.closePath();
       ctx.fill();
@@ -703,53 +678,29 @@ function MagicClip({
       const dt = Math.min(now - last, 50);
       last = now;
       const t = v.currentTime;
-      if (t < lastT - 0.5) sparks = []; // the clip looped
+      if (t < lastT - 0.5) glints = []; // the clip looped
       lastT = t;
 
-      // Emit: wand sparks, lantern twinkles, smile sparkles.
       carry += dt;
-      while (carry >= 12) {
-        carry -= 12;
-        const tip = wandAt(t);
-        if (tip) for (let i = 0; i < 3; i++) add(tip[0], tip[1], FIRE, false);
-        if (t >= 2.1 && t <= 3.4 && Math.random() < 0.35) add(56 + Math.random() * 26, 28 + Math.random() * 18, PIXIE, true);
-        if (t >= 4.3 && t <= 5.4 && Math.random() < 0.4) add(10 + Math.random() * 34, 30 + Math.random() * 22, PIXIE, true);
-      }
-
-      // Bubbles pop in, wobble a little and fade: "Incendio!" on the cast,
-      // "Nailed it." when she turns to smile.
-      const pop = (el: HTMLElement, start: number, end: number, tilt: number) => {
-        const bt = t - start;
-        if (bt < 0 || bt > end - start) {
-          el.style.opacity = "0";
-          return;
+      while (carry >= 100) {
+        carry -= 100;
+        const zone = LANTERNS.find(([from, to]) => t >= from && t < to);
+        if (zone && Math.random() < 0.55) {
+          const [, , [x0, x1], [y0, y1]] = zone;
+          glints.push({
+            x: ((x0 + Math.random() * (x1 - x0)) / 100) * w,
+            y: ((y0 + Math.random() * (y1 - y0)) / 100) * h,
+            life: 0,
+            max: 700 + Math.random() * 500,
+            size: 3 + Math.random() * 3.5,
+          });
         }
-        const k = Math.min(bt / 0.18, 1);
-        const scale = 0.6 + 0.4 * (1 - Math.pow(1 - k, 3)) + (k === 1 ? Math.sin(bt * 14) * 0.02 : 0);
-        const fade = bt > end - start - 0.25 ? (end - start - bt) / 0.25 : 1;
-        el.style.opacity = String(Math.max(0, Math.min(k * 2, 1) * fade));
-        el.style.transform = `scale(${scale}) rotate(${tilt}deg)`;
-      };
-      pop(bubble, 0.05, 1.4, -4);
-      pop(bubble2, 4.35, 5.45, 3);
+      }
 
       ctx.clearRect(0, 0, w, h);
       ctx.globalCompositeOperation = "lighter";
-      sparks = sparks.filter((s) => (s.life += dt) < s.max);
-      for (const s of sparks) {
-        s.vy += 0.00018 * dt;
-        s.x += s.vx * dt;
-        s.y += s.vy * dt;
-        const k = s.life / s.max;
-        ctx.globalAlpha = k < 0.15 ? k / 0.15 : 1 - (k - 0.15) / 0.85;
-        ctx.fillStyle = s.color;
-        if (s.star) drawStar(s.x, s.y, s.size * (1 + Math.sin(s.life / 60) * 0.25));
-        else {
-          ctx.beginPath();
-          ctx.arc(s.x, s.y, s.size * 0.6, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
+      glints = glints.filter((g) => (g.life += dt) < g.max);
+      for (const g of glints) drawGlint(g);
       ctx.globalAlpha = 1;
       raf = requestAnimationFrame(frame);
     };
@@ -802,24 +753,6 @@ function MagicClip({
         className="absolute inset-0 h-full w-full object-cover object-[40%_30%]"
       />
       <canvas ref={canvasRef} aria-hidden className="pointer-events-none absolute inset-0 h-full w-full" />
-      <div
-        ref={bubbleRef}
-        aria-hidden
-        style={{ opacity: 0, transformOrigin: "80% 100%" }}
-        className="pointer-events-none absolute left-[6%] top-[8%] rounded-2xl bg-white px-4 py-2.5 font-serif text-xl italic leading-none text-[#DB2777] shadow-[0_8px_20px_-8px_rgba(0,0,0,0.45)] md:text-2xl"
-      >
-        Incendio!
-        <span className="absolute -bottom-1.5 right-6 h-4 w-4 rotate-45 rounded-sm bg-white" />
-      </div>
-      <div
-        ref={bubble2Ref}
-        aria-hidden
-        style={{ opacity: 0, transformOrigin: "20% 100%" }}
-        className="pointer-events-none absolute left-[40%] top-[22%] rounded-2xl bg-white px-4 py-2.5 font-serif text-xl italic leading-none text-[#DB2777] shadow-[0_8px_20px_-8px_rgba(0,0,0,0.45)] md:text-2xl"
-      >
-        Nailed it.
-        <span className="absolute -bottom-1.5 left-6 h-4 w-4 rotate-45 rounded-sm bg-white" />
-      </div>
     </>
   );
 }
