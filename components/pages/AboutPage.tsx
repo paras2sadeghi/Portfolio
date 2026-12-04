@@ -204,8 +204,8 @@ export default function AboutPage() {
               label="Photos from Parastoo's life outside work"
               aspect="aspect-[4/5]"
               slides={[
-                { src: "/images/about/bluebell.webp", alt: "Parastoo under a galaxy light projection, with her song Bluebell playing", caption: "Bluebell, my song" },
                 { src: "/images/about/lake-louise.webp", alt: "Parastoo sitting on a boulder at turquoise Lake Louise, mountains and a glacier ahead", caption: "Lake Louise" },
+                { src: "/images/about/bunny-kiss.webp", alt: "Parastoo on her sofa in the sun, kissing a soft toy bunny", caption: "The actual rabbit", position: "50% 30%" },
                 { src: "/images/about/library.webp", alt: "Parastoo in a sunlit library, reaching for a book on a high shelf", caption: "Down a rabbit hole", position: "50% 40%" },
               ]}
             />
@@ -277,7 +277,7 @@ export default function AboutPage() {
                 the panel is near. */}
             <iframe
               title="Bluebell by PARAX (Parastoo) on Spotify"
-              src="https://open.spotify.com/embed/track/6P3SJQjN80ByD01PjDM7Ne?utm_source=generator&theme=0"
+              src="https://open.spotify.com/embed/track/6P3SJQjN80ByD01PjDM7Ne?utm_source=generator"
               width="100%"
               height="152"
               loading="lazy"
