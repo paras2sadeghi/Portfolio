@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import HoverReel from "@/components/sections/HoverReel";
 import ProjectStrip from "@/components/sections/ProjectStrip";
 import SelectedWorkMotion from "@/components/sections/SelectedWorkMotion";
 import {
@@ -28,6 +29,12 @@ import { categoryLine, posterFor, shortCategory } from "@/lib/posters";
 // hours, live), Flash Longevity (designed and built, live) and Safes Family
 // (shipped on iOS and Android).
 const FEATURED = ["flash-pharmacy", "audio-twin", "flash-longevity", "safes-family"];
+
+// Real screens shown on hover (see HoverReel), made from each case study's
+// own screenshots.
+const REELS: Record<string, string[]> = Object.fromEntries(
+  FEATURED.map((slug) => [slug, [1, 2, 3].map((n) => `/images/work/hover/${slug}-${n}.webp`)])
+);
 
 // Projects that get a small "New" tag on their tile.
 const NEW = new Set(["audio-twin"]);
@@ -126,8 +133,9 @@ function Feature({
           data-sw-img
           className="object-cover"
         />
+        {REELS[project.slug] && <HoverReel frames={REELS[project.slug]} name={project.name} />}
         {isNew && (
-          <span className="absolute left-3 top-3 rounded-full bg-[#DB2777] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-white shadow-sm">
+          <span className="absolute left-3 top-3 z-[2] rounded-full bg-[#DB2777] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-white shadow-sm">
             New
           </span>
         )}

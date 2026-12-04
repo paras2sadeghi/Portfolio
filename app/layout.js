@@ -84,11 +84,12 @@ export default function RootLayout({ children }) {
       className={`${inter.variable} ${interTight.variable} ${playfair.variable} h-full antialiased`}
     >
       <head>
-        {/* Intro loader plays only when a visit opens on the home page, once
-            per tab. Runs before paint so a skipped loader never flashes. */}
+        {/* Intro loader plays only on someone's first visit, and only if it
+            opens on the home page. Runs before paint so a skipped loader
+            never flashes. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var k="intro-seen";if(sessionStorage.getItem(k)||location.pathname!=="/")document.documentElement.classList.add(k);sessionStorage.setItem(k,"1")}catch(e){}`,
+            __html: `try{var k="intro-seen";if(localStorage.getItem(k)||location.pathname!=="/")document.documentElement.classList.add(k);localStorage.setItem(k,"1")}catch(e){}`,
           }}
         />
       </head>

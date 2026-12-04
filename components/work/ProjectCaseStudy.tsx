@@ -10,6 +10,7 @@ import Arrow from "@/components/ui/Arrow";
 import ScrollProgress from "@/components/ui/ScrollProgress";
 import CaseStudyBlocks, { type CaseStudyBlock } from "@/components/work/CaseStudyBlocks";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { GLANCE } from "@/lib/glance";
 import { getAdjacentProject, workHref } from "@/lib/projects";
 import { posterFor } from "@/lib/posters";
 import { GSAP_EASE } from "@/utils/motion";
@@ -180,6 +181,36 @@ export default function ProjectCaseStudy({ project }: { project: Project }) {
         <div className="-mt-8 mb-16 md:hidden">
           {details}
         </div>
+
+        {GLANCE[project.slug] && (
+          <section
+            data-cs-reveal
+            aria-label="In 30 seconds"
+            className="mb-20 md:mb-28"
+          >
+            <p className="mb-4 text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
+              In 30 seconds
+            </p>
+            <ol className="grid gap-8 border-t border-foreground/15 pt-6 md:grid-cols-3 md:gap-10">
+              {(
+                [
+                  ["The problem", GLANCE[project.slug].problem],
+                  ["The key decision", GLANCE[project.slug].decision],
+                  ["Where it landed", GLANCE[project.slug].result],
+                ] as const
+              ).map(([label, text], n) => (
+                <li key={label}>
+                  <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#DB2777]">
+                    0{n + 1} · {label}
+                  </span>
+                  <p className="mt-3 font-serif text-xl leading-snug tracking-[-0.01em] md:text-2xl">
+                    {text}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
 
         {cs.blocks?.length ? (
           <div className="mb-24 md:mb-40">
