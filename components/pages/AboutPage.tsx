@@ -244,27 +244,37 @@ export default function AboutPage() {
         </div>
       </Chapter>
 
-      {/* Listen: her song, Bluebell, in its own dark panel. */}
+      {/* Listen: her song, Bluebell, in a panel the deep blue of its cover,
+          with her "Out now" photo, Spotify's player and her artist page. */}
       <Chapter tight className="pb-20 md:pb-28">
         <div
           data-reveal
-          className="grid items-center gap-8 rounded-2xl bg-[#111] px-6 py-10 text-white md:px-12 md:py-14 lg:grid-cols-12 lg:gap-10"
+          className="grid items-center gap-8 overflow-hidden rounded-2xl bg-[#061526] p-4 text-white md:p-6 lg:grid-cols-12 lg:gap-12 lg:p-8"
         >
-          <div className="lg:col-span-5">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-xl lg:col-span-5">
+            <Image
+              src="/images/about/bluebell-out-now.webp"
+              alt="Parastoo under a blue galaxy projection, with an Out now card for her song Bluebell by PARAX"
+              fill
+              unoptimized={unoptimized}
+              sizes="(max-width: 1024px) 92vw, 460px"
+              className="object-cover"
+            />
+          </div>
+          <div className="px-2 pb-4 md:px-4 lg:col-span-7 lg:px-0 lg:pb-0 lg:pr-6">
             <p className={`mb-5 text-[11px] font-medium uppercase tracking-[0.16em] ${PINK}`}>
               Listen
             </p>
             <h2 className="font-serif text-[clamp(2.25rem,8vw,2.75rem)] font-normal leading-[1.08] tracking-[-0.02em] md:text-[clamp(2.75rem,4vw,3.5rem)]">
-              Bluebell. <em className="italic text-[#F472B6]">A song I wrote.</em>
+              Design by day. Music at night.{" "}
+              <em className="italic text-[#8EC9FF]">Apps at 3 a.m.</em>
             </h2>
-            <p className="mt-5 max-w-[30rem] text-base leading-relaxed text-white/70">
-              Out on Spotify under the name PARAX. When I’m not writing, I’m
-              listening to trip hop, techno and metal.
+            <p className="mb-8 mt-5 max-w-[30rem] text-base leading-relaxed text-white/70">
+              I make music as PARAX. Bluebell is out now on Spotify. When I’m
+              not making it, I’m listening to trip hop, techno and metal.
             </p>
-          </div>
-          {/* Spotify's own player, lazy-loaded so it costs nothing until
-              the panel is near. */}
-          <div className="lg:col-span-7">
+            {/* Spotify's own player, lazy-loaded so it costs nothing until
+                the panel is near. */}
             <iframe
               title="Bluebell by PARAX (Parastoo) on Spotify"
               src="https://open.spotify.com/embed/track/6P3SJQjN80ByD01PjDM7Ne?utm_source=generator&theme=0"
@@ -274,6 +284,20 @@ export default function AboutPage() {
               allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
               className="block rounded-xl border-0"
             />
+            <a
+              href="https://open.spotify.com/artist/5VzWUWgP48Me9pmBY8Rwju"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-white"
+            >
+              <span className="border-b border-white/30 pb-0.5 transition-colors group-hover:border-[#8EC9FF]">
+                PARAX on Spotify
+              </span>
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="transition-transform group-hover:-translate-y-px group-hover:translate-x-px">
+                <path d="M7 17 17 7M8 7h9v9" />
+              </svg>
+              <span className="sr-only">(opens in a new tab)</span>
+            </a>
           </div>
         </div>
       </Chapter>
@@ -323,11 +347,13 @@ export default function AboutPage() {
           <div data-reveal className="lg:col-span-6">
             <Photo
               src="/images/about/web-summit.webp"
-              alt="Parastoo sitting cross-legged on a giant laptop keyboard at Web Summit Vancouver, smiling"
+              alt="Parastoo sitting cross-legged on a giant laptop keyboard at the Dell Dream Desk, Web Summit Vancouver 2026"
               width={1200}
-              height={595}
+              height={800}
             />
-            <p className="mt-3 text-sm text-muted">Web Summit Vancouver.</p>
+            <p className="mt-3 text-sm text-muted">
+              Web Summit Vancouver 2026, where I was on the backstage team.
+            </p>
           </div>
         </div>
       </Chapter>
