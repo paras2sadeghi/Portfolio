@@ -200,13 +200,11 @@ export default function AboutPage() {
           <figure className="md:col-span-5">
             <div className="relative mx-auto aspect-[4/5] max-w-[20rem] -rotate-2 overflow-hidden rounded-xl bg-white p-2 shadow-[0_20px_40px_-18px_rgba(0,0,0,0.35)] md:max-w-none">
               <div className="relative h-full w-full overflow-hidden rounded-lg">
-                <Image
-                  src="/images/about/incendio.webp"
-                  alt="Parastoo in a wizard robe and scarf, laughing with a wand in hand, an Incendio sign behind her in a glowing blue forest"
-                  fill
-                  unoptimized={unoptimized}
-                  sizes="(max-width: 768px) 80vw, 360px"
-                  className="object-cover object-[40%_30%]"
+                <PlayOnceClip
+                  src="/Video/about/incendio.webm"
+                  poster="/Video/about/incendio-poster.webp"
+                  still="/images/about/incendio.webp"
+                  label="Parastoo in a wizard robe casts Incendio with a wand, the lanterns in the blue forest light up, and she turns to the camera laughing"
                 />
               </div>
             </div>
@@ -621,6 +619,72 @@ function SlideVideo({
       className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-[1400ms] ease-in-out ${
         active ? "opacity-100" : "opacity-0"
       }`}
+    />
+  );
+}
+
+/** A short clip that plays once when it scrolls into view and then rests
+ * on its last frame. Hover or tap plays it again. It loads nothing until
+ * it is near the screen; with reduced motion it is the still photo. */
+function PlayOnceClip({
+  src,
+  poster,
+  still,
+  label,
+}: {
+  src: string;
+  poster: string;
+  still: string;
+  label: string;
+}) {
+  const reduced = useReducedMotion();
+  const ref = useRef<HTMLVideoElement | null>(null);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v || reduced) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          v.preload = "auto";
+          v.play().catch(() => {});
+          io.disconnect();
+        }
+      },
+      { threshold: 0.6 }
+    );
+    io.observe(v);
+    return () => io.disconnect();
+  }, [reduced]);
+  const replay = () => {
+    const v = ref.current;
+    if (!v || !v.ended) return;
+    v.currentTime = 0;
+    v.play().catch(() => {});
+  };
+  if (reduced) {
+    return (
+      <Image
+        src={still}
+        alt={label}
+        fill
+        unoptimized={unoptimized}
+        sizes="(max-width: 768px) 80vw, 360px"
+        className="object-cover object-[40%_30%]"
+      />
+    );
+  }
+  return (
+    <video
+      ref={ref}
+      src={src}
+      poster={poster}
+      aria-label={label}
+      muted
+      playsInline
+      preload="none"
+      onMouseEnter={replay}
+      onClick={replay}
+      className="absolute inset-0 h-full w-full object-cover object-[40%_30%]"
     />
   );
 }
