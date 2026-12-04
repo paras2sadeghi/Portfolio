@@ -16,6 +16,7 @@ const SCENES: Record<string, string> = {
   wavelength: "/images/work/scenes/wavelength.webp",
   greengenie: "/images/work/scenes/greengenie.webp",
   "fang-rung": "/images/work/scenes/fang-rung.webp",
+  "audio-twin": "/images/work/scenes/audio-twin.webp",
 };
 
 // Bump when scene files are replaced under the same names, so browsers and

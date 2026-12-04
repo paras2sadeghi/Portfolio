@@ -420,3 +420,9 @@ html.lenis body {
     transform: none;
   }
 }
+
+/* Slideshow captions on About fade in with their photo. */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

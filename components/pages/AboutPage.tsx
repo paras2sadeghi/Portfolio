@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { gsap } from "gsap";
 import AboutVisualPanel from "@/components/sections/AboutVisualPanel";
 import ContactSection from "@/components/sections/ContactSection";
@@ -10,8 +11,9 @@ import { useReducedMotion } from "@/hooks/useReducedMotion";
 /**
  * About page, from the supplied art direction: a modern editorial layout in
  * the home page's 1200px column (12-column grid), serif headings with a pink
- * italic accent, small pink eyebrows, thin rules between chapters and the
- * three real photographs. Each chapter fades up once as it comes into view.
+ * italic accent, small pink eyebrows, thin rules between chapters and real
+ * photographs (two of them as slow cross-fading sets). Each chapter fades up
+ * once as it comes into view.
  */
 
 const PINK = "text-[#DB2777]";
@@ -64,22 +66,24 @@ export default function AboutPage() {
               </em>
             </h1>
             <Body className="mt-8">
-              Hi, I’m Parastoo. A Vancouver-based product designer who loves
-              making things work, look beautiful, and feel a little more human.
+              Hi, I’m Parastoo, a product designer in Vancouver. I like making
+              things that work, look beautiful and feel human.
             </Body>
             <Body>
-              I think in pictures. Sometimes even sounds and feelings turn into
-              images in my head.
+              I think in pictures. Even sounds and feelings turn into images in
+              my head. It’s a pretty interesting place in there.
             </Body>
-            <Body>It’s a pretty interesting place in there.</Body>
           </div>
           <div data-reveal className="lg:col-span-5">
-            <Photo
-              src="/images/about/resting-on-arms.webp"
-              alt="Parastoo resting her head on her arms on a sunlit stone ledge, bougainvillea petals in front of her"
-              width={525}
-              height={543}
+            <Slideshow
+              label="Photos of Parastoo under a clear umbrella at night"
+              aspect="aspect-[3/4]"
               priority
+              slides={[
+                { src: "/images/about/umbrella-looking-back.webp", alt: "Parastoo under a clear umbrella on a rainy street at night, looking back at the camera" },
+                { src: "/images/about/umbrella-profile.webp", alt: "Parastoo in profile under a clear umbrella, street lights glowing behind her" },
+                { src: "/images/about/umbrella-close.webp", alt: "Close-up of Parastoo's profile through a rain-streaked clear umbrella" },
+              ]}
             />
           </div>
         </div>
@@ -94,16 +98,13 @@ export default function AboutPage() {
               I’ve always been a bit of a <Accent>fixer.</Accent>
             </Heading>
             <Body>
-              As a kid, I was constantly trying to fix things around the house. I
-              loved figuring out how things worked, but I loved art just as much.
+              As a kid I was always trying to fix things around the house. I
+              loved figuring out how things worked, and I loved art just as much.
             </Body>
             <Body>
               Then came cinema, where I fell in love with storytelling and making
-              people <em>feel</em> something.
-            </Body>
-            <Body>
-              After university, I started out in content creation. Little by
-              little, I found my way into design.
+              people <em>feel</em> something. After university I started in
+              content creation, and found my way into design from there.
             </Body>
             <Body>
               Turns out,{" "}
@@ -137,24 +138,22 @@ export default function AboutPage() {
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
           <div data-reveal className="lg:col-span-5">
             <Body>
-              My thinking is incredibly visual. Ideas take shape in my head long
-              before I find the words for them.
+              Ideas take shape in my head long before I find the words for them.
             </Body>
             <Body>
-              I care about the little details, sometimes a little too much. I
-              love learning, experimenting, and finding unexpected ways to solve
-              problems.
+              I care about the details, sometimes too much, and I love finding
+              unexpected ways to solve problems.
             </Body>
-            <Body>To me, good design isn’t just something that looks beautiful.</Body>
             <Body>
+              Good design isn’t only beautiful.{" "}
               <strong className="font-medium text-foreground">
-                It’s something that makes sense and makes you feel something.
+                It makes sense, and it makes you feel something.
               </strong>
             </Body>
           </div>
           <ol data-reveal className="lg:col-span-6 lg:col-start-7">
             {[
-              ["See the bigger picture.", "I visualize ideas, connections, and possibilities."],
+              ["See the bigger picture.", "I picture ideas, connections and possibilities."],
               ["Obsess over the little things.", "The details are what make an experience feel right."],
               ["Never stop experimenting.", "There’s always something new worth learning."],
             ].map(([title, line], i) => (
@@ -186,15 +185,13 @@ export default function AboutPage() {
             Chaos? <Accent>Surprisingly, I’m pretty good at it.</Accent>
           </h2>
           <Body>
-            Give me a tricky problem, an unexpected crisis, or a deadline that’s
-            getting uncomfortably close, and something clicks.
-          </Body>
-          <Body>
-            I focus, connect the dots, find a way forward, and get things done.
+            Give me a tricky problem or a deadline that’s getting uncomfortably
+            close, and something clicks. I focus, connect the dots and get it
+            done.
           </Body>
           <Body className="mb-0">
-            I might overthink the tiniest visual detail on an ordinary Tuesday, but
-            when it really matters, I know how to lock in.
+            I might overthink a tiny visual detail on an ordinary Tuesday, but
+            when it really matters, I lock in.
           </Body>
         </AboutVisualPanel>
       </Chapter>
@@ -203,11 +200,14 @@ export default function AboutPage() {
       <Chapter>
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
           <div data-reveal className="order-2 lg:order-1 lg:col-span-5">
-            <Photo
-              src="/images/about/sunlit-profile.webp"
-              alt="Parastoo with her eyes closed in the sun, surrounded by bougainvillea"
-              width={492}
-              height={543}
+            <Slideshow
+              label="Photos from Parastoo's life outside work"
+              aspect="aspect-[4/5]"
+              slides={[
+                { src: "/images/about/bluebell.webp", alt: "Parastoo under a galaxy light projection, with her song Bluebell playing", caption: "Bluebell, my song" },
+                { src: "/images/about/lake-louise.webp", alt: "Parastoo sitting on a boulder at turquoise Lake Louise, mountains and a glacier ahead", caption: "Lake Louise" },
+                { src: "/images/about/library.webp", alt: "Parastoo in a sunlit library, reaching for a book on a high shelf", caption: "Down a rabbit hole", position: "50% 40%" },
+              ]}
             />
           </div>
           <div data-reveal className="order-1 lg:order-2 lg:col-span-6 lg:col-start-7">
@@ -216,14 +216,13 @@ export default function AboutPage() {
               I collect <Accent>creative obsessions.</Accent>
             </Heading>
             <Body>
-              I make music, experiment with code, explore new technologies, and
-              regularly disappear down fascinating rabbit holes.
+              I write music, I paint, and I’m a total bookworm. I also disappear
+              down rabbit holes. Sometimes they involve actual rabbits.
             </Body>
-            <Body>Sometimes those rabbit holes involve actual rabbits.</Body>
             <Body>
-              I have a ridiculous soft spot for animals, a never-ending list of
-              things I want to learn, and a habit of turning random curiosities
-              into creative projects.
+              I’m outgoing and an introvert at the same time: I love a room full
+              of people, and then a long hike to somewhere nobody else goes. I
+              like seeing things from another angle.
             </Body>
             <Body>
               Not everything I make needs a purpose.{" "}
@@ -232,7 +231,7 @@ export default function AboutPage() {
               </strong>
             </Body>
             <ul className="mt-6 flex flex-wrap gap-2">
-              {["Music", "Creative coding", "Animals", "Games"].map((tag) => (
+              {["Music", "Painting", "Books", "Hiking", "Creative coding", "Animals"].map((tag) => (
                 <li
                   key={tag}
                   className="rounded-full border border-foreground/15 px-4 py-2 text-xs"
@@ -241,6 +240,40 @@ export default function AboutPage() {
                 </li>
               ))}
             </ul>
+          </div>
+        </div>
+      </Chapter>
+
+      {/* Listen: her song, Bluebell, in its own dark panel. */}
+      <Chapter tight className="pb-20 md:pb-28">
+        <div
+          data-reveal
+          className="grid items-center gap-8 rounded-2xl bg-[#111] px-6 py-10 text-white md:px-12 md:py-14 lg:grid-cols-12 lg:gap-10"
+        >
+          <div className="lg:col-span-5">
+            <p className={`mb-5 text-[11px] font-medium uppercase tracking-[0.16em] ${PINK}`}>
+              Listen
+            </p>
+            <h2 className="font-serif text-[clamp(2.25rem,8vw,2.75rem)] font-normal leading-[1.08] tracking-[-0.02em] md:text-[clamp(2.75rem,4vw,3.5rem)]">
+              Bluebell. <em className="italic text-[#F472B6]">A song I wrote.</em>
+            </h2>
+            <p className="mt-5 max-w-[30rem] text-base leading-relaxed text-white/70">
+              Out on Spotify under the name PARAX. When I’m not writing, I’m
+              listening to trip hop, techno and metal.
+            </p>
+          </div>
+          {/* Spotify's own player, lazy-loaded so it costs nothing until
+              the panel is near. */}
+          <div className="lg:col-span-7">
+            <iframe
+              title="Bluebell by PARAX (Parastoo) on Spotify"
+              src="https://open.spotify.com/embed/track/6P3SJQjN80ByD01PjDM7Ne?utm_source=generator&theme=0"
+              width="100%"
+              height="152"
+              loading="lazy"
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              className="block rounded-xl border-0"
+            />
           </div>
         </div>
       </Chapter>
@@ -254,17 +287,22 @@ export default function AboutPage() {
               Still curious. <Accent>Still building.</Accent>
             </Heading>
             <Body>
-              I’m currently working in product design, learning front-end
-              development, and exploring how design and technology can create
-              more immersive experiences.
+              These days I design and build.{" "}
+              <Link
+                href="/work/audio-twin"
+                className="text-foreground underline decoration-[#DB2777]/50 underline-offset-4 transition-colors hover:decoration-[#DB2777]"
+              >
+                Audio Twin Finder
+              </Link>{" "}
+              went from idea to live app in 24 hours.
             </Body>
             <Body>
-              I’m especially drawn to the world of games, where design,
-              storytelling, interaction, and a little magic all come together.
+              I’m especially drawn to games, where design, storytelling and
+              interaction meet.
             </Body>
             <Body>
-              I’m always interested in exciting opportunities, interesting
-              people, and ideas worth bringing to life.
+              I’m always up for exciting projects, interesting people and ideas
+              worth bringing to life.
             </Body>
             <ul className="mt-8 border-t border-foreground/10">
               {["Product design", "Creative development", "Game experiences"].map(
@@ -284,11 +322,12 @@ export default function AboutPage() {
           </div>
           <div data-reveal className="lg:col-span-6">
             <Photo
-              src="/images/about/looking-up-with-bougainvillea.webp"
-              alt="Parastoo at a laptop on a sunny terrace, holding a bougainvillea flower and looking up, thinking"
-              width={718}
-              height={534}
+              src="/images/about/web-summit.webp"
+              alt="Parastoo sitting cross-legged on a giant laptop keyboard at Web Summit Vancouver, smiling"
+              width={1200}
+              height={595}
             />
+            <p className="mt-3 text-sm text-muted">Web Summit Vancouver.</p>
           </div>
         </div>
       </Chapter>
@@ -386,5 +425,92 @@ function Photo({
         className="pointer-events-none absolute inset-4 border border-white/40"
       />
     </figure>
+  );
+}
+
+/**
+ * A few real photos in one frame, cross-fading slowly. Pauses while hovered
+ * or focused, stays on the first photo with reduced motion, and the dots let
+ * anyone pick a photo directly.
+ */
+function Slideshow({
+  slides,
+  label,
+  aspect,
+  priority = false,
+}: {
+  slides: { src: string; alt: string; caption?: string; position?: string }[];
+  label: string;
+  aspect: string;
+  priority?: boolean;
+}) {
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const reduced = useReducedMotion();
+
+  useEffect(() => {
+    if (reduced || paused || slides.length < 2) return;
+    const id = window.setInterval(() => setIndex((i) => (i + 1) % slides.length), 5000);
+    return () => window.clearInterval(id);
+  }, [reduced, paused, slides.length]);
+
+  const caption = slides[index].caption;
+
+  return (
+    <div
+      role="group"
+      aria-roledescription="slideshow"
+      aria-label={label}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+    >
+      <figure className={`relative overflow-hidden bg-[#EFE8DF] ${aspect}`}>
+        {slides.map((slide, i) => (
+          <Image
+            key={slide.src}
+            src={slide.src}
+            alt={slide.alt}
+            fill
+            priority={priority && i === 0}
+            unoptimized={unoptimized}
+            sizes="(max-width: 1024px) 92vw, 560px"
+            aria-hidden={i !== index}
+            style={slide.position ? { objectPosition: slide.position } : undefined}
+            className={`object-cover transition-opacity duration-[1400ms] ease-in-out ${
+              i === index ? "opacity-100" : "opacity-0"
+            }`}
+          />
+        ))}
+        <span
+          aria-hidden
+          className="pointer-events-none absolute inset-4 border border-white/40"
+        />
+      </figure>
+      <div className="mt-3 flex items-center justify-between gap-4">
+        <p key={index} className="min-h-5 animate-[fadeIn_1.4s_ease-in-out] text-sm text-muted" aria-live="polite">
+          {caption ?? ""}
+        </p>
+        <div className="flex">
+          {slides.map((slide, i) => (
+            <button
+              key={slide.src}
+              type="button"
+              onClick={() => setIndex(i)}
+              aria-label={`Show photo ${i + 1} of ${slides.length}`}
+              aria-current={i === index}
+              className="group inline-flex h-8 w-8 items-center justify-center"
+            >
+              <span
+                className={`block h-1.5 rounded-full transition-all duration-300 ${
+                  i === index ? "w-5 bg-[#DB2777]" : "w-1.5 bg-foreground/25 group-hover:bg-foreground/50"
+                }`}
+              />
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
   );
 }

@@ -15,8 +15,8 @@ import { categoryLine, posterFor, shortCategory } from "@/lib/posters";
  * centred 1200px container, square-cornered posters with 12px gutters on
  * pure white, and the posters carry all the colour.
  *
- * - Featured grid: Flash Pharmacy as the large left tile, Flash Longevity
- *   and Safes Family stacked on the right, each with its name and outcome.
+ * - Featured grid: Flash Pharmacy, Audio Twin Finder (tagged New), Flash
+ *   Longevity and Safes Family in an even 2x2, each with its name and outcome.
  * - "More to explore": every project in a slow looping strip (ProjectStrip).
  *
  * The grid and every card are plain links, so crawlers and agents get the
@@ -24,9 +24,13 @@ import { categoryLine, posterFor, shortCategory } from "@/lib/posters";
  */
 
 // Chosen for hiring: real, shipped work first. Flash Pharmacy (lead
-// designer, launching), Flash Longevity (designed and built, live) and Safes
-// Family (shipped on iOS and Android).
-const FEATURED = ["flash-pharmacy", "flash-longevity", "safes-family"];
+// designer, launching), Audio Twin Finder (new: designed and built in 24
+// hours, live), Flash Longevity (designed and built, live) and Safes Family
+// (shipped on iOS and Android).
+const FEATURED = ["flash-pharmacy", "audio-twin", "flash-longevity", "safes-family"];
+
+// Projects that get a small "New" tag on their tile.
+const NEW = new Set(["audio-twin"]);
 
 const unoptimized = process.env.NODE_ENV !== "production";
 
@@ -35,8 +39,7 @@ type Project = NonNullable<ReturnType<typeof getProject>>;
 export default function SelectedWork() {
   const featured = FEATURED.map(getProject).filter(Boolean) as Project[];
   if (featured.length < FEATURED.length) return null;
-  const [lead, top, bottom] = featured;
-
+  
   const all = [...shippedProjects, ...conceptProjects];
   const years = all.map((p) => Number(p.year)).filter(Boolean);
   const range = `${Math.min(...years)} — ${Math.max(...years)}`;
@@ -72,12 +75,12 @@ export default function SelectedWork() {
           {/* The heading rule, drawn in by SelectedWorkMotion. */}
           <div data-sw-rule className="h-px bg-foreground/15" />
 
-          {/* Lead tile on the left spans the two stacked tiles on the right;
-              its poster grows to their combined height. */}
-          <div className="mt-8 grid gap-x-3 gap-y-8 md:mt-10 lg:grid-cols-[3fr_2fr] lg:grid-rows-2 lg:gap-y-5">
-            <Feature project={lead} className="lg:row-span-2" fill priority />
-            <Feature project={top} />
-            <Feature project={bottom} />
+          {/* Four featured projects in an even 2x2 grid of 4:3 posters, so
+              every poster shows whole. */}
+          <div className="mt-8 grid gap-x-3 gap-y-8 md:mt-10 md:grid-cols-2 md:gap-y-10">
+            {featured.map((p, i) => (
+              <Feature key={p.slug} project={p} priority={i < 2} isNew={NEW.has(p.slug)} />
+            ))}
           </div>
         </div>
       </SelectedWorkMotion>
@@ -92,12 +95,14 @@ function Feature({
   className = "",
   fill = false,
   priority = false,
+  isNew = false,
 }: {
   project: Project;
   className?: string;
   /** Let the poster grow to the tile's height (the lead tile on desktop). */
   fill?: boolean;
   priority?: boolean;
+  isNew?: boolean;
 }) {
   return (
     <Link
@@ -108,7 +113,7 @@ function Feature({
       <div
         data-sw-frame
         className={`relative w-full overflow-hidden bg-foreground/[0.04] ${
-          fill ? "aspect-[4/3] lg:aspect-auto lg:min-h-0 lg:flex-1" : "aspect-[16/9]"
+          fill ? "aspect-[4/3] lg:aspect-auto lg:min-h-0 lg:flex-1" : "aspect-[4/3]"
         }`}
       >
         <Image
@@ -121,6 +126,11 @@ function Feature({
           data-sw-img
           className="object-cover"
         />
+        {isNew && (
+          <span className="absolute left-3 top-3 rounded-full bg-[#DB2777] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-white shadow-sm">
+            New
+          </span>
+        )}
       </div>
 
       <div className="mt-3 flex items-start justify-between gap-4">

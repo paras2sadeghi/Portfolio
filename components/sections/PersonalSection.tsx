@@ -46,15 +46,16 @@ export default function PersonalSection() {
             </Link>
           </div>
 
-          {/* Real photo: in a sunlit library, reaching for a book. */}
-          <div className="relative aspect-[4/5] overflow-hidden rounded-lg bg-foreground/[0.04] md:mx-auto md:w-[78%]">
+          {/* Real photo: at home on the sofa in morning sun, looking at the
+              camera. Square, so it reads as a close, personal portrait. */}
+          <div className="relative aspect-square overflow-hidden rounded-lg bg-foreground/[0.04]">
             <Image
-              src="/images/home/personal-library.webp"
-              alt="Parastoo in a sunlit library, reaching for a book on a high shelf"
+              src="/images/home/personal-sofa.webp"
+              alt="Parastoo on her sofa in the morning sun, smiling at the camera and holding a soft toy bunny"
               fill
               unoptimized={process.env.NODE_ENV !== "production"}
-              sizes="(max-width: 768px) 92vw, 440px"
-              className="object-cover object-[50%_45%]"
+              sizes="(max-width: 768px) 92vw, 560px"
+              className="object-cover"
             />
           </div>
         </div>
