@@ -6,6 +6,7 @@ import Link from "next/link";
 import { gsap } from "gsap";
 import AboutVisualPanel from "@/components/sections/AboutVisualPanel";
 import ContactSection from "@/components/sections/ContactSection";
+import { RabbitWord, RainOverlay, StarField } from "@/components/animations/AboutDelights";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 /**
@@ -78,6 +79,7 @@ export default function AboutPage() {
             <Slideshow
               label="Photos of Parastoo under a clear umbrella at night"
               aspect="aspect-[3/4]"
+              overlay={<RainOverlay />}
               priority
               slides={[
                 { src: "/images/about/umbrella-looking-back.webp", alt: "Parastoo under a clear umbrella on a rainy street at night, looking back at the camera" },
@@ -204,6 +206,8 @@ export default function AboutPage() {
               label="Photos from Parastoo's life outside work"
               aspect="aspect-[4/5]"
               slides={[
+                { src: "/images/about/door-reflection.webp", alt: "Parastoo's reflection in the glass of an old wooden door, taking a photo of herself", caption: "From another angle", position: "50% 40%" },
+                { src: "/Video/about/reading-poster.webp", video: "/Video/about/reading.mp4", alt: "Video: reading a book on a high stone ledge above an old town in the sun", caption: "A good book, a better view" },
                 { src: "/images/about/lake-louise.webp", alt: "Parastoo sitting on a boulder at turquoise Lake Louise, mountains and a glacier ahead", caption: "Lake Louise" },
                 { src: "/images/about/bunny-kiss.webp", alt: "Parastoo on her sofa in the sun, kissing a soft toy bunny", caption: "The actual rabbit", position: "50% 30%" },
                 { src: "/images/about/library.webp", alt: "Parastoo in a sunlit library, reaching for a book on a high shelf", caption: "Down a rabbit hole", position: "50% 40%" },
@@ -217,7 +221,8 @@ export default function AboutPage() {
             </Heading>
             <Body>
               I write music, I paint, and I’m a total bookworm. I also disappear
-              down rabbit holes. Sometimes they involve actual rabbits.
+              down rabbit holes. Sometimes they involve actual{" "}
+              <RabbitWord>rabbits</RabbitWord>.
             </Body>
             <Body>
               I’m outgoing and an introvert at the same time: I love a room full
@@ -249,8 +254,11 @@ export default function AboutPage() {
       <Chapter tight className="pb-20 md:pb-28">
         <div
           data-reveal
-          className="grid items-center gap-8 overflow-hidden rounded-2xl bg-[#061526] p-4 text-white md:p-6 lg:grid-cols-12 lg:gap-12 lg:p-8"
+          className="relative isolate grid items-center gap-8 overflow-hidden rounded-2xl bg-[#061526] p-4 text-white md:p-6 lg:grid-cols-12 lg:gap-12 lg:p-8"
         >
+          <div className="absolute inset-0 -z-10">
+            <StarField />
+          </div>
           <div className="relative aspect-[4/5] overflow-hidden rounded-xl lg:col-span-5">
             <Image
               src="/images/about/bluebell-out-now.webp"
@@ -464,11 +472,14 @@ function Slideshow({
   label,
   aspect,
   priority = false,
+  overlay,
 }: {
-  slides: { src: string; alt: string; caption?: string; position?: string }[];
+  slides: { src: string; alt: string; caption?: string; position?: string; video?: string }[];
   label: string;
   aspect: string;
   priority?: boolean;
+  /** Decorative layer drawn over the photos, under the frame line. */
+  overlay?: ReactNode;
 }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -493,7 +504,17 @@ function Slideshow({
       onBlur={() => setPaused(false)}
     >
       <figure className={`relative overflow-hidden bg-[#EFE8DF] ${aspect}`}>
-        {slides.map((slide, i) => (
+        {slides.map((slide, i) =>
+          slide.video ? (
+            <SlideVideo
+              key={slide.src}
+              src={slide.video}
+              poster={slide.src}
+              label={slide.alt}
+              active={i === index}
+              reduced={reduced}
+            />
+          ) : (
           <Image
             key={slide.src}
             src={slide.src}
@@ -508,7 +529,9 @@ function Slideshow({
               i === index ? "opacity-100" : "opacity-0"
             }`}
           />
-        ))}
+          )
+        )}
+        {overlay}
         <span
           aria-hidden
           className="pointer-events-none absolute inset-4 border border-white/40"
@@ -538,5 +561,49 @@ function Slideshow({
         </div>
       </div>
     </div>
+  );
+}
+
+/** A silent looping clip inside a slideshow; it only loads and plays while
+ * it is the visible slide. With reduced motion it shows its poster. */
+function SlideVideo({
+  src,
+  poster,
+  label,
+  active,
+  reduced,
+}: {
+  src: string;
+  poster: string;
+  label: string;
+  active: boolean;
+  reduced: boolean;
+}) {
+  const ref = useRef<HTMLVideoElement | null>(null);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    if (active && !reduced) {
+      v.preload = "auto";
+      v.play().catch(() => {});
+    } else {
+      v.pause();
+    }
+  }, [active, reduced]);
+  return (
+    <video
+      ref={ref}
+      src={src}
+      poster={poster}
+      aria-label={label}
+      aria-hidden={!active}
+      muted
+      loop
+      playsInline
+      preload="none"
+      className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-[1400ms] ease-in-out ${
+        active ? "opacity-100" : "opacity-0"
+      }`}
+    />
   );
 }
