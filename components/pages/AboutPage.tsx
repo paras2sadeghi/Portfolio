@@ -223,10 +223,10 @@ export default function AboutPage() {
               label="Photos from Parastoo's life outside work"
               aspect="aspect-[4/5]"
               slides={[
-                { src: "/images/about/door-reflection.webp", alt: "Parastoo's reflection in the glass of an old wooden door, taking a photo of herself", caption: "From another angle", position: "50% 40%" },
-                { src: "/images/about/lake-louise.webp", alt: "Parastoo sitting on a boulder at turquoise Lake Louise, mountains and a glacier ahead", caption: "Lake Louise" },
-                { src: "/images/about/night-city.webp", alt: "Parastoo leaning on a stone railing downtown at night, laughing at the camera, city towers lit up behind her", caption: "City lights", position: "50% 60%" },
-                { src: "/images/about/library.webp", alt: "Parastoo in a sunlit library, reaching for a book on a high shelf", caption: "My happy place", position: "50% 40%" },
+                { src: "/images/about/door-reflection.webp", alt: "Parastoo’s reflection in the window of an old wooden door, taking a photo of herself, a painted mural behind her", caption: "Portrait of the artist as a door." },
+                { src: "/images/about/lake-louise.webp", alt: "Parastoo sitting on a boulder at turquoise Lake Louise, mountains and a glacier ahead", caption: "Where I steal my colour palettes." },
+                { src: "/images/about/night-city.webp", alt: "Parastoo leaning on a stone railing downtown at night, laughing at the camera, city towers lit up behind her", caption: "Night mode: on.", position: "50% 60%" },
+                { src: "/images/about/library.webp", alt: "Parastoo in a sunlit library, reaching for a book on a high shelf", caption: "One more book. It’s never one.", position: "50% 40%" },
               ]}
             />
           </div>
