@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import Arrow from "@/components/ui/Arrow";
 
@@ -21,7 +20,9 @@ export default function PersonalSection() {
           <p>Creative practice</p>
         </div>
 
-        <div className="mt-8 grid items-center gap-8 md:mt-10 md:grid-cols-2 md:gap-12">
+        {/* Text only for now: the AI portrait was removed. A real photo
+            can go back in a second column here. */}
+        <div className="mt-8 md:mt-10">
           <div>
             <h2
               id="personal-title"
@@ -44,18 +45,6 @@ export default function PersonalSection() {
               </span>
               <Arrow className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </Link>
-          </div>
-
-          {/* Portrait photo, cropped near-square around the face. */}
-          <div className="relative aspect-square overflow-hidden rounded-lg bg-foreground/[0.04] md:aspect-[5/4]">
-            <Image
-              src="/images/home/personal.webp"
-              alt="Parastoo on a sunny terrace, resting her chin on her hand"
-              fill
-              unoptimized={process.env.NODE_ENV !== "production"}
-              sizes="(max-width: 768px) 92vw, 560px"
-              className="object-cover object-[50%_28%]"
-            />
           </div>
         </div>
       </div>
