@@ -66,12 +66,12 @@ export default function AboutPage() {
               </em>
             </h1>
             <Body className="mt-8">
-              Hi, I’m Parastoo, a product designer in Vancouver. I like making
-              things that work, look beautiful and feel human.
+              Hi, I’m Parastoo, a product designer in Vancouver, making things that
+              work, look beautiful and feel human.
             </Body>
             <Body>
-              I think in pictures. Even sounds and feelings turn into images in
-              my head. It’s a pretty interesting place in there.
+              My mind works in pictures. Even sounds and feelings turn into images
+              in there. It’s a pretty interesting place.
             </Body>
           </div>
           <div data-reveal className="lg:col-span-5">
@@ -97,13 +97,13 @@ export default function AboutPage() {
               I’ve always been a bit of a <Accent>fixer.</Accent>
             </Heading>
             <Body>
-              As a kid I was always trying to fix things around the house. I
-              loved figuring out how things worked, and I loved art just as much.
+              As a kid, I was always fixing things around the house, curious how
+              they worked and just as in love with art.
             </Body>
             <Body>
-              Then came cinema, where I fell in love with storytelling and making
-              people <em>feel</em> something. After university I started in
-              content creation, and found my way into design from there.
+              Then came cinema, and a love for storytelling and making people{" "}
+              <em>feel</em> something. After university came content creation, and
+              from there, design.
             </Body>
             <Body>
               Turns out,{" "}
@@ -137,11 +137,11 @@ export default function AboutPage() {
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
           <div data-reveal className="lg:col-span-5">
             <Body>
-              Ideas take shape in my head long before I find the words for them.
+              Ideas take shape in my head long before the words do.
             </Body>
             <Body>
-              I care about the details, sometimes too much, and I love finding
-              unexpected ways to solve problems.
+              The details matter, sometimes too much, and the unexpected solution
+              is always the fun one.
             </Body>
             <Body>
               Good design isn’t only beautiful.{" "}
@@ -152,7 +152,7 @@ export default function AboutPage() {
           </div>
           <ol data-reveal className="lg:col-span-6 lg:col-start-7">
             {[
-              ["See the bigger picture.", "I picture ideas, connections and possibilities."],
+              ["See the bigger picture.", "Ideas, connections and possibilities, all at once."],
               ["Obsess over the little things.", "The details are what make an experience feel right."],
               ["Never stop experimenting.", "There’s always something new worth learning."],
             ].map(([title, line], i) => (
@@ -189,12 +189,11 @@ export default function AboutPage() {
             </h2>
             <Body>
               Give me a tricky problem or a deadline that’s getting uncomfortably
-              close, and something clicks. I focus, connect the dots and get it
-              done.
+              close, and something clicks: focus, connect the dots, get it done.
             </Body>
             <Body className="mb-0">
-              I might overthink a tiny visual detail on an ordinary Tuesday, but
-              when it really matters, I lock in.
+              On an ordinary Tuesday, a tiny visual detail can take all afternoon.
+            When it really matters, I lock in.
             </Body>
           </div>
           <figure className="md:col-span-5">
@@ -238,16 +237,16 @@ export default function AboutPage() {
               I collect <Accent>creative obsessions.</Accent>
             </Heading>
             <Body>
-              I write music, I paint, and I’m a total bookworm. The library is
-              my happy place.
+              Music, painting and a pile of books, always. Total bookworm; the
+              library is my happy place.
             </Body>
             <Body>
-              I’m outgoing and an introvert at the same time: I love a room full
-              of people, and then a long hike to somewhere nobody else goes. I
-              like seeing things from another angle.
+              Outgoing and an introvert at the same time: a room full of people,
+              then a long hike to somewhere nobody else goes. Everything looks
+              better from another angle.
             </Body>
             <Body>
-              Not everything I make needs a purpose.{" "}
+              Not everything needs a purpose.{" "}
               <strong className="font-medium text-foreground">
                 Sometimes curiosity is reason enough.
               </strong>
@@ -295,9 +294,8 @@ export default function AboutPage() {
               <em className="italic text-[#8EC9FF]">Some become songs.</em>
             </h2>
             <p className="mb-8 mt-5 max-w-[30rem] text-base leading-relaxed text-white/70">
-              I make music as PARAX, mostly late at night. Bluebell is out now.
-              When I’m not making music, I’m listening to trip hop, techno and
-              metal.
+              Music as PARAX, mostly made late at night. Bluebell is out now. On
+              repeat the rest of the time: trip hop, techno and metal.
             </p>
             {/* Spotify's own player, lazy-loaded so it costs nothing until
                 the panel is near. */}
@@ -337,7 +335,7 @@ export default function AboutPage() {
               Still curious. <Accent>Still building.</Accent>
             </Heading>
             <Body>
-              These days I design and build.{" "}
+              These days it’s design and build.{" "}
               <Link
                 href="/work/audio-twin"
                 className="text-foreground underline decoration-[#DB2777]/50 underline-offset-4 transition-colors hover:decoration-[#DB2777]"
@@ -347,12 +345,12 @@ export default function AboutPage() {
               went from idea to live app in 24 hours.
             </Body>
             <Body>
-              I’m especially drawn to games, where design, storytelling and
-              interaction meet.
+              Games pull me in most, where design, storytelling and interaction
+              meet.
             </Body>
             <Body>
-              I’m always up for exciting projects, interesting people and ideas
-              worth bringing to life.
+              Always up for exciting projects, interesting people and ideas worth
+              bringing to life.
             </Body>
             <ul className="mt-8 border-t border-foreground/10">
               {["Product design", "Creative development", "Game experiences"].map(
@@ -378,7 +376,7 @@ export default function AboutPage() {
               height={800}
             />
             <p className="mt-3 text-sm text-muted">
-              Web Summit Vancouver 2026, where I was on the backstage team.
+              Web Summit Vancouver 2026, on the backstage team.
             </p>
           </div>
         </div>
