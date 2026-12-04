@@ -4,9 +4,8 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { gsap } from "gsap";
-import AboutVisualPanel from "@/components/sections/AboutVisualPanel";
 import ContactSection from "@/components/sections/ContactSection";
-import { RabbitWord, RainOverlay, StarField } from "@/components/animations/AboutDelights";
+import { StarField } from "@/components/animations/AboutDelights";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 /**
@@ -79,12 +78,10 @@ export default function AboutPage() {
             <Slideshow
               label="Photos of Parastoo under a clear umbrella at night"
               aspect="aspect-[3/4]"
-              overlay={<RainOverlay />}
               priority
               slides={[
                 { src: "/images/about/umbrella-looking-back.webp", alt: "Parastoo under a clear umbrella on a rainy street at night, looking back at the camera" },
                 { src: "/images/about/umbrella-profile.webp", alt: "Parastoo in profile under a clear umbrella, street lights glowing behind her" },
-                { src: "/images/about/umbrella-close.webp", alt: "Close-up of Parastoo's profile through a rain-streaked clear umbrella" },
               ]}
             />
           </div>
@@ -178,24 +175,46 @@ export default function AboutPage() {
         </div>
       </Chapter>
 
-      {/* 03 */}
-      {/* 03: the dark panel with drifting bougainvillea and parallax. */}
+      {/* 03: a compact warm panel; the words on one side and one
+          unhinged, cute photo on the other. */}
       <Chapter tight className="pb-20 md:pb-28">
-        <AboutVisualPanel reduced={reduced}>
-          <Eyebrow>03 / When things get messy</Eyebrow>
-          <h2 className="mb-8 max-w-[18ch] font-serif text-[clamp(2.25rem,8vw,2.75rem)] font-normal leading-[1.08] tracking-[-0.02em] md:text-[clamp(2.75rem,4vw,3.75rem)]">
-            Chaos? <Accent>Surprisingly, I’m pretty good at it.</Accent>
-          </h2>
-          <Body>
-            Give me a tricky problem or a deadline that’s getting uncomfortably
-            close, and something clicks. I focus, connect the dots and get it
-            done.
-          </Body>
-          <Body className="mb-0">
-            I might overthink a tiny visual detail on an ordinary Tuesday, but
-            when it really matters, I lock in.
-          </Body>
-        </AboutVisualPanel>
+        <div
+          data-reveal
+          className="grid items-center gap-8 overflow-hidden rounded-2xl bg-[#F1E9DF] p-6 sm:p-10 md:grid-cols-12 md:gap-12 md:p-14"
+        >
+          <div className="md:col-span-7">
+            <Eyebrow>03 / When things get messy</Eyebrow>
+            <h2 className="mb-6 max-w-[16ch] font-serif text-[clamp(2.1rem,7vw,2.5rem)] font-normal leading-[1.08] tracking-[-0.02em] md:text-[clamp(2.4rem,3.4vw,3.1rem)]">
+              Chaos? <Accent>Surprisingly, I’m pretty good at it.</Accent>
+            </h2>
+            <Body>
+              Give me a tricky problem or a deadline that’s getting uncomfortably
+              close, and something clicks. I focus, connect the dots and get it
+              done.
+            </Body>
+            <Body className="mb-0">
+              I might overthink a tiny visual detail on an ordinary Tuesday, but
+              when it really matters, I lock in.
+            </Body>
+          </div>
+          <figure className="md:col-span-5">
+            <div className="relative mx-auto aspect-[4/5] max-w-[20rem] -rotate-2 overflow-hidden rounded-xl bg-white p-2 shadow-[0_20px_40px_-18px_rgba(0,0,0,0.35)] md:max-w-none">
+              <div className="relative h-full w-full overflow-hidden rounded-lg">
+                <Image
+                  src="/images/about/incendio.webp"
+                  alt="Parastoo in a wizard robe and scarf, laughing with a wand in hand, an Incendio sign behind her in a glowing blue forest"
+                  fill
+                  unoptimized={unoptimized}
+                  sizes="(max-width: 768px) 80vw, 360px"
+                  className="object-cover object-[40%_30%]"
+                />
+              </div>
+            </div>
+            <figcaption className="mt-4 text-center text-sm text-muted">
+              Me, handling a deadline.
+            </figcaption>
+          </figure>
+        </div>
       </Chapter>
 
       {/* 04 */}
@@ -207,10 +226,9 @@ export default function AboutPage() {
               aspect="aspect-[4/5]"
               slides={[
                 { src: "/images/about/door-reflection.webp", alt: "Parastoo's reflection in the glass of an old wooden door, taking a photo of herself", caption: "From another angle", position: "50% 40%" },
-                { src: "/Video/about/reading-poster.webp", video: "/Video/about/reading.mp4", alt: "Video: reading a book on a high stone ledge above an old town in the sun", caption: "A good book, a better view" },
                 { src: "/images/about/lake-louise.webp", alt: "Parastoo sitting on a boulder at turquoise Lake Louise, mountains and a glacier ahead", caption: "Lake Louise" },
-                { src: "/images/about/bunny-kiss.webp", alt: "Parastoo on her sofa in the sun, kissing a soft toy bunny", caption: "The actual rabbit", position: "50% 30%" },
-                { src: "/images/about/library.webp", alt: "Parastoo in a sunlit library, reaching for a book on a high shelf", caption: "Down a rabbit hole", position: "50% 40%" },
+                { src: "/images/about/bunny-kiss.webp", alt: "Parastoo on her sofa in the sun, kissing a soft toy bunny", caption: "Soft spot for bunnies", position: "50% 30%" },
+                { src: "/images/about/library.webp", alt: "Parastoo in a sunlit library, reaching for a book on a high shelf", caption: "My happy place", position: "50% 40%" },
               ]}
             />
           </div>
@@ -220,9 +238,8 @@ export default function AboutPage() {
               I collect <Accent>creative obsessions.</Accent>
             </Heading>
             <Body>
-              I write music, I paint, and I’m a total bookworm. I also disappear
-              down rabbit holes. Sometimes they involve actual{" "}
-              <RabbitWord>rabbits</RabbitWord>.
+              I write music, I paint, and I’m a total bookworm. The library is
+              my happy place.
             </Body>
             <Body>
               I’m outgoing and an introvert at the same time: I love a room full
@@ -274,12 +291,13 @@ export default function AboutPage() {
               Listen
             </p>
             <h2 className="font-serif text-[clamp(2.25rem,8vw,2.75rem)] font-normal leading-[1.08] tracking-[-0.02em] md:text-[clamp(2.75rem,4vw,3.5rem)]">
-              Design by day. Music at night.{" "}
-              <em className="italic text-[#8EC9FF]">Apps at 3 a.m.</em>
+              Some ideas become designs.{" "}
+              <em className="italic text-[#8EC9FF]">Some become songs.</em>
             </h2>
             <p className="mb-8 mt-5 max-w-[30rem] text-base leading-relaxed text-white/70">
-              I make music as PARAX. Bluebell is out now on Spotify. When I’m
-              not making it, I’m listening to trip hop, techno and metal.
+              I make music as PARAX, mostly late at night. Bluebell is out now.
+              When I’m not making music, I’m listening to trip hop, techno and
+              metal.
             </p>
             {/* Spotify's own player, lazy-loaded so it costs nothing until
                 the panel is near. */}
