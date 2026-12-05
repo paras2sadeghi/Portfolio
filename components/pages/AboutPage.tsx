@@ -185,70 +185,27 @@ export default function AboutPage() {
         </div>
       </Chapter>
 
-      {/* 03: how she works and what she has designed, in one place: three
-          principles, each shown with a real project, then the range. */}
+      {/* 03: the range, kept quiet: one heading, one line of product
+          areas (each linked to a real project) and the skills. */}
       <Chapter>
-        <div data-reveal className="grid gap-3 md:gap-10 lg:grid-cols-12 lg:items-end lg:gap-8">
-          <div className="lg:col-span-7">
-            <Eyebrow>03 / How I work</Eyebrow>
+        <div className="grid gap-6 md:gap-10 lg:grid-cols-12 lg:gap-8">
+          <div data-reveal className="lg:col-span-5">
+            <Eyebrow>03 / What I design</Eyebrow>
             <Heading>
-              I see it before I can <Accent>explain it.</Accent>
+              A bit of <Accent>everything.</Accent>
             </Heading>
+            <Body>
+              Web and mobile, B2B and consumer, from the first idea to shipped.
+            </Body>
           </div>
-          <Body className="hidden md:block lg:col-span-5 lg:mb-8">
-            Ideas take shape in my head long before the words do. Good design
-            isn’t only beautiful.{" "}
-            <strong className="font-medium text-foreground">
-              It makes sense, and it makes you feel something.
-            </strong>
-          </Body>
-        </div>
-
-        <ol
-          data-reveal
-          className="-mx-6 mt-2 flex snap-x snap-mandatory scroll-pl-6 gap-4 overflow-x-auto px-6 pb-2 [scrollbar-width:none] md:mx-0 md:mt-4 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0"
-        >
-          {PRINCIPLES.map((item, i) => (
-            <li key={item.title} className="w-[78%] shrink-0 snap-start md:w-auto">
-              <Link href={item.href} className="group block">
-                <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-[#EEE8DF]">
-                  <Image
-                    src={item.thumb}
-                    alt={item.thumbAlt}
-                    fill
-                    unoptimized={unoptimized}
-                    sizes="(max-width: 768px) 78vw, 380px"
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                  />
-                  <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-medium backdrop-blur">
-                    {item.project}
-                  </span>
-                </div>
-                <p className="mt-3 flex items-baseline gap-2 font-serif text-[1.25rem] leading-tight md:mt-5 md:text-[1.6rem]">
-                  <span className={`italic ${PINK}`}>{i + 1}</span>
-                  {item.title}
-                </p>
-                <p className="mt-1.5 text-[0.875rem] leading-snug text-muted md:mt-2 md:text-[0.9375rem]">
-                  {item.example}{" "}
-                  <span aria-hidden className={`inline-block transition-transform group-hover:translate-x-1 ${PINK}`}>→</span>
-                </p>
-              </Link>
-            </li>
-          ))}
-        </ol>
-
-        <div data-reveal className="mt-8 border-t border-foreground/10 pt-6 md:mt-16 md:grid md:grid-cols-12 md:gap-8 md:pt-10">
-          <p className={`mb-2 text-[11px] font-medium uppercase tracking-[0.16em] md:col-span-3 md:mt-2 ${PINK}`}>
-            I’ve designed
-          </p>
-          <div className="md:col-span-9">
-            <p className="font-serif text-[1.35rem] leading-[1.3] md:text-[2rem] md:leading-[1.25]">
+          <div data-reveal className="lg:col-span-6 lg:col-start-7 lg:pt-10">
+            <p className="font-serif text-[1.5rem] leading-[1.35] md:text-[2.1rem] md:leading-[1.3]">
               {DESIGNED.map((d, i) => (
                 <span key={d.area}>
                   <Link
                     href={d.href}
                     title={d.example}
-                    className="decoration-[#DB2777]/40 underline-offset-[6px] transition-colors hover:text-[#DB2777] hover:underline"
+                    className="underline decoration-foreground/15 underline-offset-[6px] transition-colors hover:text-[#DB2777] hover:decoration-[#DB2777]"
                   >
                     {d.area}
                   </Link>
@@ -256,9 +213,8 @@ export default function AboutPage() {
                 </span>
               ))}
             </p>
-            <p className="mt-3 text-sm text-muted md:mt-5">
+            <p className="mt-5 text-sm leading-relaxed text-muted md:mt-8">
               {SKILLS.join(" · ")}
-              <span className="hidden md:inline"> · {TOOLS.join(" · ")}</span>
             </p>
           </div>
         </div>
@@ -439,40 +395,6 @@ export default function AboutPage() {
   );
 }
 
-/**
- * "How I work": three principles, each shown with a real project. Every
- * example is a fact from that case study.
- */
-const PRINCIPLES = [
-  {
-    title: "See the bigger picture.",
-    project: "Audio Twin Finder",
-    example:
-      "Wrapped gave everyone a twin, then kept them anonymous. I built the missing piece, so the two of you can find each other.",
-    thumb: "/images/work/hover/audio-twin-2.webp",
-    thumbAlt: "Audio Twin Finder showing a twin's city, age and star sign",
-    href: "/work/audio-twin",
-  },
-  {
-    title: "Obsess over the little things.",
-    project: "Safes Family",
-    example:
-      "Parents set a safe place's radius with a slider, from 50 to 500 metres, and watch the circle grow on the map.",
-    thumb: "/images/work/hover/safes-family-geo.webp",
-    thumbAlt: "Safes Family geofence screens: the circle on the map grows as the radius slider moves",
-    href: "/work/safes-family",
-  },
-  {
-    title: "Never stop experimenting.",
-    project: "Fang & Rung",
-    example:
-      "Snakes and ladders, redesigned as a cozy game: short rounds, readable boards and motion that celebrates progress.",
-    thumb: "/images/work/hover/fang-rung-1.webp",
-    thumbAlt: "Fang & Rung game screens on a laptop and two phones",
-    href: "/work/fang-rung",
-  },
-];
-
 /** The range, each area linked to a real project from the site. */
 const DESIGNED = [
   { area: "SaaS tools", example: "Huddle", href: "/work/huddle" },
@@ -484,7 +406,6 @@ const DESIGNED = [
   { area: "design systems", example: "Safes Family", href: "/work/safes-family" },
 ];
 const SKILLS = ["Product strategy", "UX research", "Interaction design", "Prototyping", "Design systems"];
-const TOOLS = ["Figma", "Adobe", "React", "TypeScript"];
 
 /**
  * One chapter in the 1200px column. Chapters after the first open with a thin
