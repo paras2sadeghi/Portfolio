@@ -109,28 +109,28 @@ export default function AboutPage() {
       <Chapter>
         <div className="grid items-center gap-6 md:gap-10 lg:grid-cols-12 lg:gap-8">
           <div data-reveal className="lg:order-2 lg:col-span-6 lg:col-start-7">
-            <Eyebrow>01 / How it started</Eyebrow>
+            <Eyebrow>01 / How I got here</Eyebrow>
             <Heading>
-              Professional fixer. <Accent>Occasional breaker.</Accent>
+              Film school, a startup, <Accent>then design.</Accent>
             </Heading>
             <Body>
-              As a kid, I fixed things around the house. Well, most of the time.
-              The rest of the time I broke them. Either way, I had to know how
-              they worked, and I was just as in love with art.
+              I grew up in Iran, fixing things around the house (and breaking a
+              few). I studied filmmaking, because I wanted to tell stories that
+              make people feel something.
             </Body>
             <Body>
-              Then came cinema, and a love for storytelling and making people{" "}
-              <em>feel</em> something. After university came content creation, and
-              from there, design.
+              Then I worked as a UX and content writer, and founded a startup of
+              my own. The part I loved most was shaping the product, so that’s
+              where I went.
             </Body>
             <Body>
-              Turns out,{" "}
+              Now I design and code in Canada.{" "}
               <strong className="font-medium text-foreground">
-                design was where everything I loved finally met.
+                Cinema still shows up in everything I make.
               </strong>
             </Body>
           </div>
-          <div data-reveal className="lg:order-1 lg:col-span-5">
+          <div data-reveal className="lg:order-1 lg:col-span-6">
             <Photo
               src="/images/about/baby-building-blocks.webp"
               alt="Parastoo as a toddler, carefully stacking a tower of building blocks on a Persian rug, a bougainvillea beside her"
@@ -223,7 +223,7 @@ export default function AboutPage() {
       {/* 04 */}
       <Chapter>
         <div className="grid items-center gap-6 md:gap-10 lg:grid-cols-12 lg:gap-8">
-          <div data-reveal className="order-2 lg:order-1 lg:col-span-5">
+          <div data-reveal className="order-2 lg:col-span-5 lg:col-start-8">
             <Slideshow
               label="Photos from Parastoo's life outside work"
               aspect="aspect-[4/3] md:aspect-[4/5]"
@@ -236,7 +236,7 @@ export default function AboutPage() {
               ]}
             />
           </div>
-          <div data-reveal className="order-1 lg:order-2 lg:col-span-6 lg:col-start-7">
+          <div data-reveal className="order-1 lg:col-span-6">
             <Eyebrow>04 / In my spare time</Eyebrow>
             <Heading>
               Off the clock, <Accent>still making things.</Accent>
