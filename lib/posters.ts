@@ -17,6 +17,7 @@ const SCENES: Record<string, string> = {
   greengenie: "/images/work/scenes/greengenie.webp",
   "fang-rung": "/images/work/scenes/fang-rung.webp",
   "audio-twin": "/images/work/scenes/audio-twin.webp",
+  life360: "/images/work/scenes/life360.webp",
 };
 
 // Bump when scene files are replaced under the same names, so browsers and

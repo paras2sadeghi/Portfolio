@@ -19,6 +19,11 @@ export const GLANCE: Record<string, { problem: string; decision: string; result:
     decision: "Forty biomarkers, browsed by body system instead of dumped in a table.",
     result: "Designed and built, and live.",
   },
+  life360: {
+    problem: "Small lifts in conversion are worth millions.",
+    decision: "Show annual prices per month.",
+    result: "Five experiments, each with a metric and a guardrail, and a live prototype.",
+  },
   "safes-family": {
     problem: "Safety, without it feeling like surveillance.",
     decision: "A safe place you draw, rather than type.",

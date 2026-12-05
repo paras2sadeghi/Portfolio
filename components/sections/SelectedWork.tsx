@@ -28,7 +28,7 @@ import { categoryLine, posterFor, shortCategory } from "@/lib/posters";
 // designer, launching), Audio Twin Finder (new: designed and built in 24
 // hours, live), Flash Longevity (designed and built, live) and Safes Family
 // (shipped on iOS and Android).
-const FEATURED = ["flash-pharmacy", "audio-twin", "flash-longevity", "safes-family"];
+const FEATURED = ["flash-pharmacy", "audio-twin", "life360", "safes-family"];
 
 // Real screens shown on hover (see HoverReel), made from each case study's
 // own screenshots.
@@ -37,7 +37,7 @@ const REELS: Record<string, string[]> = Object.fromEntries(
 );
 
 // Projects that get a small "New" tag on their tile.
-const NEW = new Set(["audio-twin"]);
+const NEW = new Set(["audio-twin", "life360"]);
 
 const unoptimized = process.env.NODE_ENV !== "production";
 
