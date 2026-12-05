@@ -14,12 +14,25 @@ export default function HoverReel({ frames, name }: { frames: string[]; name: st
   const reduced = useReducedMotion();
   const ref = useRef<HTMLDivElement | null>(null);
   const [armed, setArmed] = useState(false);
+  const [ready, setReady] = useState(false);
   const [on, setOn] = useState(false);
   const [i, setI] = useState(0);
 
   useEffect(() => {
     const tile = ref.current?.closest("[data-sw-tile]");
     if (!tile || reduced || !window.matchMedia("(hover: hover)").matches) return;
+    // Load the frames as the tile approaches the screen, so the first hover
+    // is instant instead of waiting on the network.
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setArmed(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "400px 0px" }
+    );
+    io.observe(tile);
     const enter = () => {
       setArmed(true);
       setI(0);
@@ -31,6 +44,7 @@ export default function HoverReel({ frames, name }: { frames: string[]; name: st
     tile.addEventListener("focusin", enter);
     tile.addEventListener("focusout", leave);
     return () => {
+      io.disconnect();
       tile.removeEventListener("mouseenter", enter);
       tile.removeEventListener("mouseleave", leave);
       tile.removeEventListener("focusin", enter);
@@ -39,17 +53,18 @@ export default function HoverReel({ frames, name }: { frames: string[]; name: st
   }, [reduced]);
 
   useEffect(() => {
-    if (!on) return;
-    const id = window.setInterval(() => setI((n) => (n + 1) % frames.length), 1100);
+    if (!on || !ready) return;
+    const id = window.setInterval(() => setI((n) => (n + 1) % frames.length), 1000);
     return () => window.clearInterval(id);
-  }, [on, frames.length]);
+  }, [on, ready, frames.length]);
 
+  const show = on && ready;
   return (
     <div
       ref={ref}
       aria-hidden
-      className={`pointer-events-none absolute inset-0 z-[1] bg-[#EEE8DF] transition-opacity duration-300 ${
-        on ? "opacity-100" : "opacity-0"
+      className={`pointer-events-none absolute inset-0 z-[1] bg-[#EEE8DF] transition-opacity duration-200 ease-out ${
+        show ? "opacity-100" : "opacity-0"
       }`}
     >
       {armed &&
@@ -60,6 +75,8 @@ export default function HoverReel({ frames, name }: { frames: string[]; name: st
             alt=""
             fill
             unoptimized
+            loading="eager"
+            onLoad={n === 0 ? () => setReady(true) : undefined}
             sizes="(max-width: 1024px) 92vw, 620px"
             className={`object-cover transition-opacity duration-500 ease-out ${
               n === i ? "opacity-100" : "opacity-0"

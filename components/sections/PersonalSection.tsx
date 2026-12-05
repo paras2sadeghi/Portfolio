@@ -35,29 +35,55 @@ export default function PersonalSection() {
             <p className="mt-6 max-w-sm text-lg leading-snug text-foreground/70">
               Designer by profession. Curious about pretty much everything.
             </p>
+            {/* An invitation, not a text link: her face, the words and a
+                pink arrow that slides on hover. */}
             <Link
               href="/about"
-              className="group mt-5 inline-flex min-h-11 items-center gap-2 text-base font-medium"
+              className="group mt-7 inline-flex min-h-11 items-center gap-3 rounded-full border border-foreground/15 py-1.5 pl-1.5 pr-1.5 text-base font-medium transition-[background-color,border-color] duration-300 hover:border-[#DB2777]/40 hover:bg-[#FDF2F8] focus-visible:border-[#DB2777]"
             >
-              <span className="border-b border-transparent pb-0.5 transition-colors duration-300 group-hover:border-[#DB2777] group-focus-visible:border-[#DB2777]">
-                A little about me
+              <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:-rotate-6 group-hover:scale-110 motion-reduce:transition-none">
+                <Image src="/images/about/avatar.webp" alt="" aria-hidden fill sizes="36px" className="object-cover" />
               </span>
-              <Arrow className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              <span>A little about me</span>
+              <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#DB2777] text-white transition-transform duration-300 ease-out group-hover:translate-x-1 motion-reduce:transition-none">
+                <Arrow className="h-3.5 w-3.5" />
+              </span>
             </Link>
           </div>
 
           {/* Real photo: at home on the sofa in morning sun, looking at the
               camera. Square, so it reads as a close, personal portrait. */}
-          <div className="relative aspect-square overflow-hidden rounded-lg bg-foreground/[0.04]">
+          <Link
+            href="/about"
+            aria-label="A little about me"
+            className="group relative block aspect-square overflow-hidden rounded-lg bg-foreground/[0.04]"
+          >
             <Image
               src="/images/home/personal-sofa.webp"
               alt="Parastoo on her sofa in the morning sun, smiling at the camera and holding a soft toy bunny"
               fill
               unoptimized={process.env.NODE_ENV !== "production"}
               sizes="(max-width: 768px) 92vw, 560px"
-              className="object-cover"
+              className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
             />
-          </div>
+            {/* A slowly turning badge: an open invitation to click. */}
+            <span
+              aria-hidden
+              className="absolute bottom-4 right-4 flex h-24 w-24 items-center justify-center rounded-full bg-white/90 text-foreground shadow-[0_10px_30px_-12px_rgba(0,0,0,0.35)] backdrop-blur transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:scale-110 md:h-28 md:w-28"
+            >
+              <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full animate-[spin_18s_linear_infinite] motion-reduce:animate-none">
+                <defs>
+                  <path id="badge-circle" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0" />
+                </defs>
+                <text className="fill-current text-[10px] font-medium uppercase">
+                  <textPath href="#badge-circle" textLength="228" lengthAdjust="spacing">A little about me · say hi ·</textPath>
+                </text>
+              </svg>
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#DB2777] text-white transition-transform duration-300 group-hover:rotate-45">
+                <Arrow className="h-3.5 w-3.5" />
+              </span>
+            </span>
+          </Link>
         </div>
       </div>
     </section>
