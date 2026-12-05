@@ -64,7 +64,7 @@ export default function NavBar() {
       <div className="flex h-12 items-center justify-between pl-3 pr-1 md:h-14 md:pl-10 md:pr-7">
         <Link
           href="/"
-          className="group flex min-h-11 shrink-0 items-center gap-2 pr-2 text-base font-medium tracking-tight md:pr-3 md:text-lg"
+          className="group flex min-h-11 shrink-0 items-center gap-1 pr-1 text-[13px] font-medium tracking-tight min-[420px]:gap-1.5 min-[420px]:pr-2 md:gap-2 md:pr-3 md:text-sm"
         >
           <Image
             src="/brand/mark-64.png"
@@ -73,13 +73,13 @@ export default function NavBar() {
             width={64}
             height={64}
             // Signature detail: the flower turns a quarter on hover or focus.
-            className="h-5 w-5 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:rotate-90 group-focus-visible:rotate-90 motion-reduce:transition-none md:h-6 md:w-6"
+            className="h-4 w-4 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:rotate-90 group-focus-visible:rotate-90 motion-reduce:transition-none md:h-[18px] md:w-[18px]"
           />
           {/* With the résumé link present there isn't room for the wordmark
               on the very smallest phones: it stays in the accessibility tree
               and the flower still carries the brand. */}
           <span className={profile.resumeUrl ? "max-[379px]:sr-only" : undefined}>
-            {profile.name.split(" ")[0]}
+            parastoo<span className="opacity-55">.studio</span>
           </span>
         </Link>
 
@@ -144,7 +144,7 @@ function NavItem({
 }: NavItemProps) {
   // Every link is a full 44px-tall target even though the header is compact.
   const base =
-    "group relative flex min-h-11 shrink-0 items-center whitespace-nowrap px-2 text-[13px] font-medium tracking-tight transition-colors duration-300 md:px-3.5 md:text-sm";
+    "group relative flex min-h-11 shrink-0 items-center whitespace-nowrap px-1.5 text-[13px] font-medium tracking-tight transition-colors duration-300 min-[420px]:px-2 md:px-3.5 md:text-sm";
   const tone = solid
     ? active
       ? "text-foreground"
