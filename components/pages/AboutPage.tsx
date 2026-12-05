@@ -144,7 +144,42 @@ export default function AboutPage() {
         </div>
       </Chapter>
 
-      {/* 02: a compact warm panel; the words on one side and one
+      {/* 02: the range, kept quiet: one heading, one line of product
+          areas (each linked to a real project) and the skills. */}
+      <Chapter>
+        <div className="grid gap-6 md:gap-10 lg:grid-cols-12 lg:gap-8">
+          <div data-reveal className="lg:col-span-5">
+            <Eyebrow>02 / What I design</Eyebrow>
+            <Heading>
+              A bit of <Accent>everything.</Accent>
+            </Heading>
+            <Body>
+              Web and mobile, B2B and consumer, from the first idea to shipped.
+            </Body>
+          </div>
+          <div data-reveal className="lg:col-span-6 lg:col-start-7 lg:pt-10">
+            <p className="font-serif text-[1.5rem] leading-[1.35] md:text-[2.1rem] md:leading-[1.3]">
+              {DESIGNED.map((d, i) => (
+                <span key={d.area}>
+                  <Link
+                    href={d.href}
+                    title={d.example}
+                    className="underline decoration-foreground/15 underline-offset-[6px] transition-colors hover:text-[#DB2777] hover:decoration-[#DB2777]"
+                  >
+                    {d.area}
+                  </Link>
+                  {i < DESIGNED.length - 2 ? ", " : i === DESIGNED.length - 2 ? " and " : "."}
+                </span>
+              ))}
+            </p>
+            <p className="mt-5 text-sm leading-relaxed text-muted md:mt-8">
+              {SKILLS.join(" · ")}
+            </p>
+          </div>
+        </div>
+      </Chapter>
+
+      {/* 03: a compact warm panel; the words on one side and one
           unhinged, cute photo on the other. */}
       <Chapter tight className="pb-8 md:pb-28">
         <div
@@ -152,7 +187,7 @@ export default function AboutPage() {
           className="grid items-center gap-5 overflow-hidden rounded-2xl bg-[#F1E9DF] p-5 sm:p-10 md:grid-cols-12 md:gap-12 md:p-14"
         >
           <div className="md:col-span-7">
-            <Eyebrow>02 / How I handle a deadline</Eyebrow>
+            <Eyebrow>03 / How I handle a deadline</Eyebrow>
             <h2 className="mb-4 max-w-[16ch] font-serif text-[clamp(1.9rem,7vw,2.5rem)] md:mb-6 font-normal leading-[1.08] tracking-[-0.02em] md:text-[clamp(2.4rem,3.4vw,3.1rem)]">
               Chaos? <Accent>Surprisingly, I’m pretty good at it.</Accent>
             </h2>
@@ -185,45 +220,10 @@ export default function AboutPage() {
         </div>
       </Chapter>
 
-      {/* 03: the range, kept quiet: one heading, one line of product
-          areas (each linked to a real project) and the skills. */}
-      <Chapter>
-        <div className="grid gap-6 md:gap-10 lg:grid-cols-12 lg:gap-8">
-          <div data-reveal className="lg:col-span-5">
-            <Eyebrow>03 / What I design</Eyebrow>
-            <Heading>
-              A bit of <Accent>everything.</Accent>
-            </Heading>
-            <Body>
-              Web and mobile, B2B and consumer, from the first idea to shipped.
-            </Body>
-          </div>
-          <div data-reveal className="lg:col-span-6 lg:col-start-7 lg:pt-10">
-            <p className="font-serif text-[1.5rem] leading-[1.35] md:text-[2.1rem] md:leading-[1.3]">
-              {DESIGNED.map((d, i) => (
-                <span key={d.area}>
-                  <Link
-                    href={d.href}
-                    title={d.example}
-                    className="underline decoration-foreground/15 underline-offset-[6px] transition-colors hover:text-[#DB2777] hover:decoration-[#DB2777]"
-                  >
-                    {d.area}
-                  </Link>
-                  {i < DESIGNED.length - 2 ? ", " : i === DESIGNED.length - 2 ? " and " : "."}
-                </span>
-              ))}
-            </p>
-            <p className="mt-5 text-sm leading-relaxed text-muted md:mt-8">
-              {SKILLS.join(" · ")}
-            </p>
-          </div>
-        </div>
-      </Chapter>
-
       {/* 04 */}
       <Chapter>
         <div className="grid items-center gap-6 md:gap-10 lg:grid-cols-12 lg:gap-8">
-          <div data-reveal className="order-2 lg:col-span-5 lg:col-start-8">
+          <div data-reveal className="order-2 lg:order-1 lg:col-span-5">
             <Slideshow
               label="Photos from Parastoo's life outside work"
               aspect="aspect-[4/3] md:aspect-[4/5]"
@@ -236,7 +236,7 @@ export default function AboutPage() {
               ]}
             />
           </div>
-          <div data-reveal className="order-1 lg:col-span-6">
+          <div data-reveal className="order-1 lg:order-2 lg:col-span-6 lg:col-start-7">
             <Eyebrow>04 / In my spare time</Eyebrow>
             <Heading>
               Off the clock, <Accent>still making things.</Accent>
@@ -280,7 +280,7 @@ export default function AboutPage() {
           <div className="absolute inset-0 -z-10">
             <StarField />
           </div>
-          <div className="relative aspect-[16/10] overflow-hidden rounded-xl sm:aspect-[4/5] lg:col-span-5">
+          <div className="relative aspect-[16/10] overflow-hidden rounded-xl sm:aspect-[4/5] lg:order-2 lg:col-span-5">
             <Image
               src="/images/about/bluebell-out-now.webp"
               alt="Parastoo under a blue galaxy projection, with an Out now card for her song Bluebell by PARAX"
@@ -290,7 +290,7 @@ export default function AboutPage() {
               className="photo-grade object-cover object-[50%_22%] sm:object-center"
             />
           </div>
-          <div className="px-2 pb-4 md:px-4 lg:col-span-7 lg:px-0 lg:pb-0 lg:pr-6">
+          <div className="px-2 pb-4 md:px-4 lg:order-1 lg:col-span-7 lg:px-0 lg:pb-0 lg:pl-6">
             <p className={`mb-5 text-[11px] font-medium uppercase tracking-[0.16em] ${PINK}`}>
               Listen
             </p>
@@ -334,7 +334,7 @@ export default function AboutPage() {
       {/* 05 */}
       <Chapter last>
         <div className="grid items-center gap-6 md:gap-10 lg:grid-cols-12 lg:gap-8">
-          <div data-reveal className="lg:col-span-6">
+          <div data-reveal className="lg:order-2 lg:col-span-6">
             <Eyebrow>05 / What’s next</Eyebrow>
             <Heading>
               Becoming a design engineer. <Accent>One app at a time.</Accent>
@@ -375,7 +375,7 @@ export default function AboutPage() {
               )}
             </ul>
           </div>
-          <div data-reveal className="lg:col-span-6">
+          <div data-reveal className="lg:order-1 lg:col-span-6">
             <Photo
               src="/images/about/web-summit.webp"
               alt="Parastoo sitting cross-legged on a giant laptop keyboard at the Dell Dream Desk, Web Summit Vancouver 2026"
