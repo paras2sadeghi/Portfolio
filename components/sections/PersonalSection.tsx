@@ -67,23 +67,6 @@ export default function PersonalSection() {
               sizes="(max-width: 768px) 92vw, 560px"
               className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
             />
-            {/* A slowly turning badge: an open invitation to click. */}
-            <span
-              aria-hidden
-              className="absolute bottom-4 right-4 flex h-24 w-24 items-center justify-center rounded-full bg-white/90 text-foreground shadow-[0_10px_30px_-12px_rgba(0,0,0,0.35)] backdrop-blur transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:scale-110 md:h-28 md:w-28"
-            >
-              <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full animate-[spin_18s_linear_infinite] motion-reduce:animate-none">
-                <defs>
-                  <path id="badge-circle" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0" />
-                </defs>
-                <text className="fill-current text-[10px] font-medium uppercase">
-                  <textPath href="#badge-circle" textLength="228" lengthAdjust="spacing">A little about me · say hi ·</textPath>
-                </text>
-              </svg>
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#DB2777] text-white transition-transform duration-300 group-hover:rotate-45">
-                <Arrow className="h-3.5 w-3.5" />
-              </span>
-            </span>
           </Link>
         </div>
       </div>
