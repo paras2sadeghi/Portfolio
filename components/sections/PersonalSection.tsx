@@ -35,17 +35,18 @@ export default function PersonalSection() {
             <p className="mt-6 max-w-sm text-lg leading-snug text-foreground/70">
               Designer by profession. Curious about pretty much everything.
             </p>
-            {/* An invitation, not a text link: her face, the words and a
-                pink arrow that slides on hover. */}
+            {/* Quiet and confident: the words, a hairline that draws in
+                pink, and an arrow in a circle that fills on hover. */}
             <Link
               href="/about"
-              className="group mt-7 inline-flex min-h-11 items-center gap-3 rounded-full border border-foreground/15 py-1.5 pl-1.5 pr-1.5 text-base font-medium transition-[background-color,border-color] duration-300 hover:border-[#DB2777]/40 hover:bg-[#FDF2F8] focus-visible:border-[#DB2777]"
+              className="group mt-7 inline-flex min-h-11 items-center gap-4 text-base font-medium tracking-tight"
             >
-              <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:-rotate-6 group-hover:scale-110 motion-reduce:transition-none">
-                <Image src="/images/about/avatar.webp" alt="" aria-hidden fill sizes="36px" className="object-cover" />
+              <span className="relative pb-1">
+                A little about me
+                <span aria-hidden className="absolute inset-x-0 bottom-0 h-px bg-foreground/20" />
+                <span aria-hidden className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-[#DB2777] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100 group-focus-visible:scale-x-100 motion-reduce:transition-none" />
               </span>
-              <span>A little about me</span>
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#DB2777] text-white transition-transform duration-300 ease-out group-hover:translate-x-1 motion-reduce:transition-none">
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-foreground/20 transition-[background-color,border-color,color,transform] duration-300 group-hover:translate-x-1 group-hover:border-[#DB2777] group-hover:bg-[#DB2777] group-hover:text-white motion-reduce:transition-none">
                 <Arrow className="h-3.5 w-3.5" />
               </span>
             </Link>
