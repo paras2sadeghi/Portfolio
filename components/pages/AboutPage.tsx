@@ -111,11 +111,12 @@ export default function AboutPage() {
           <div data-reveal className="lg:col-span-6">
             <Eyebrow>01 / How it started</Eyebrow>
             <Heading>
-              I’ve always been a bit of a <Accent>fixer.</Accent>
+              Professional fixer. <Accent>Occasional breaker.</Accent>
             </Heading>
             <Body>
-              As a kid, I was always fixing things around the house, curious how
-              they worked and just as in love with art.
+              As a kid, I fixed things around the house. Well, most of the time.
+              The rest of the time I broke them. Either way, I had to know how
+              they worked, and I was just as in love with art.
             </Body>
             <Body>
               Then came cinema, and a love for storytelling and making people{" "}
@@ -173,7 +174,48 @@ export default function AboutPage() {
         </div>
       </Chapter>
 
-      {/* 03: a compact warm panel; the words on one side and one
+      {/* 03: what she has designed, for anyone scanning for skills. */}
+      <Chapter>
+        <div className="grid gap-6 md:gap-10 lg:grid-cols-12 lg:gap-8">
+          <div data-reveal className="lg:col-span-5">
+            <Eyebrow>03 / What I design</Eyebrow>
+            <Heading>
+              SaaS, games, AI, health. <Accent>A bit of everything.</Accent>
+            </Heading>
+            <Body>
+              Six years, four cities and a lot of very different products. Web,
+              mobile, B2B and consumer, from the first sketch to shipped.
+            </Body>
+            <div className="mt-5 hidden md:block">
+              <SkillRow label="Skills" items={SKILLS} />
+              <SkillRow label="Tools" items={TOOLS} />
+            </div>
+          </div>
+          <div data-reveal className="lg:col-span-7">
+            <ul className="grid grid-cols-2 border-t border-foreground/10">
+              {DESIGNED.map((d) => (
+                <li key={d.area} className="border-b border-foreground/10 py-2.5 pr-3 odd:border-r odd:border-r-foreground/10 even:pl-4 md:py-5 md:even:pl-6">
+                  <span className="block font-serif text-[1.05rem] leading-tight md:text-[1.4rem]">{d.area}</span>
+                  <span className="mt-0.5 block text-[0.8125rem] leading-snug text-muted md:mt-1 md:text-sm">
+                    {d.href ? (
+                      <Link href={d.href} className="underline decoration-foreground/20 underline-offset-[3px] transition-colors hover:text-[#DB2777] hover:decoration-[#DB2777]">
+                        {d.example}
+                      </Link>
+                    ) : (
+                      d.example
+                    )}
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-4 md:hidden">
+              <SkillRow label="Skills" items={SKILLS} />
+            </div>
+          </div>
+        </div>
+      </Chapter>
+
+      {/* 04: a compact warm panel; the words on one side and one
           unhinged, cute photo on the other. */}
       <Chapter tight className="pb-8 md:pb-28">
         <div
@@ -181,7 +223,7 @@ export default function AboutPage() {
           className="grid items-center gap-5 overflow-hidden rounded-2xl bg-[#F1E9DF] p-5 sm:p-10 md:grid-cols-12 md:gap-12 md:p-14"
         >
           <div className="md:col-span-7">
-            <Eyebrow>03 / When things get messy</Eyebrow>
+            <Eyebrow>04 / How I handle a deadline</Eyebrow>
             <h2 className="mb-4 max-w-[16ch] font-serif text-[clamp(1.9rem,7vw,2.5rem)] md:mb-6 font-normal leading-[1.08] tracking-[-0.02em] md:text-[clamp(2.4rem,3.4vw,3.1rem)]">
               Chaos? <Accent>Surprisingly, I’m pretty good at it.</Accent>
             </h2>
@@ -214,7 +256,7 @@ export default function AboutPage() {
         </div>
       </Chapter>
 
-      {/* 04 */}
+      {/* 05 */}
       <Chapter>
         <div className="grid items-center gap-6 md:gap-10 lg:grid-cols-12 lg:gap-8">
           <div data-reveal className="order-2 lg:order-1 lg:col-span-5">
@@ -231,17 +273,18 @@ export default function AboutPage() {
             />
           </div>
           <div data-reveal className="order-1 lg:order-2 lg:col-span-6 lg:col-start-7">
-            <Eyebrow>04 / Beyond the pixels</Eyebrow>
+            <Eyebrow>05 / In my spare time</Eyebrow>
             <Heading>
-              Outgoing and introverted. <Accent>At the same time.</Accent>
+              Off the clock, <Accent>still making things.</Accent>
             </Heading>
             <Body>
-              I love a room full of people, and then a long hike to somewhere
-              nobody else goes. Everything looks better from another angle.
+              I write music, paint and read way too many books. The library is my
+              happy place.
             </Body>
             <Body>
-              In between, I write music, paint and read way too many books. The
-              library is my happy place.
+              I love a room full of people, and just as much a long hike to
+              somewhere nobody else goes. Everything looks better from another
+              angle.
             </Body>
             <Body>
               Not everything I make needs a purpose.{" "}
@@ -324,16 +367,20 @@ export default function AboutPage() {
         </div>
       </Chapter>
 
-      {/* 05 */}
+      {/* 06 */}
       <Chapter last>
         <div className="grid items-center gap-6 md:gap-10 lg:grid-cols-12 lg:gap-8">
           <div data-reveal className="lg:col-span-6">
-            <Eyebrow>05 / What’s next</Eyebrow>
+            <Eyebrow>06 / What’s next</Eyebrow>
             <Heading>
-              Still curious. <Accent>Still building.</Accent>
+              Becoming a design engineer. <Accent>One app at a time.</Accent>
             </Heading>
             <Body>
-              These days I design and build.{" "}
+              I design end to end, from the first idea and early prototypes all
+              the way to the finished product.
+            </Body>
+            <Body>
+              Now I’m learning new languages and building apps from scratch.{" "}
               <Link
                 href="/work/audio-twin"
                 className="text-foreground underline decoration-[#DB2777]/50 underline-offset-4 transition-colors hover:decoration-[#DB2777]"
@@ -343,15 +390,13 @@ export default function AboutPage() {
               went from idea to live app in 24 hours.
             </Body>
             <Body>
-              I’m especially drawn to games, where design, storytelling and
-              interaction meet.
+              I love learning new things, and{" "}
+              <strong className="font-medium text-foreground">
+                I’m open to new opportunities.
+              </strong>
             </Body>
-            <Body>
-              Always up for exciting projects, interesting people and ideas worth
-              bringing to life.
-            </Body>
-            <ul className="mt-5 flex flex-wrap gap-2 md:mt-8 md:block md:border-t md:border-foreground/10">
-              {["Product design", "Creative development", "Game experiences"].map(
+            <ul className="mt-5 hidden flex-wrap gap-2 md:mt-8 md:block md:border-t md:border-foreground/10">
+              {["Product design", "Design engineering", "Game experiences"].map(
                 (item, i) => (
                   <li
                     key={item}
@@ -397,30 +442,57 @@ const THINKING = [
     title: "See the bigger picture.",
     line: "Ideas, connections and possibilities, all at once.",
     example:
-      "Flash Pharmacy: four products (a shop, online doctors, refills and Longevity+) designed to feel like one pharmacy, on one shared design system.",
-    thumb: "/images/work/hover/flash-pharmacy-1.webp",
-    thumbAlt: "Flash Pharmacy home page",
-    href: "/work/flash-pharmacy",
+      "Audio Twin Finder: Wrapped gave everyone a twin, then kept them anonymous. I built the missing piece, so the two of you can find each other.",
+    thumb: "/images/work/hover/audio-twin-2.webp",
+    thumbAlt: "Audio Twin Finder showing a twin's city, age and star sign",
+    href: "/work/audio-twin",
   },
   {
     title: "Obsess over the little things.",
     line: "The details are what make an experience feel right.",
     example:
-      "Flash Pharmacy: shade swatches on product cards before you click, and a same-day cut-off that reads “Order within 4 hr 51 min to get it today.”",
-    thumb: "/images/work/hover/flash-pharmacy-2.webp",
-    thumbAlt: "Flash Pharmacy product page with size options and delivery cut-off",
-    href: "/work/flash-pharmacy",
+      "Safes Family: parents set a safe place's radius with a slider, from 50 to 500 metres, and watch the circle grow on the map.",
+    thumb: "/images/work/hover/safes-family-crop.webp",
+    thumbAlt: "Safes Family geofence screens with a radius slider and a circle on the map",
+    href: "/work/safes-family",
   },
   {
     title: "Never stop experimenting.",
     line: "There’s always something new worth learning.",
     example:
-      "Audio Twin Finder: from idea to live app in 24 hours, and 130 people added their cards in the first two days.",
-    thumb: "/images/work/hover/audio-twin-3.webp",
-    thumbAlt: "Audio Twin Finder match screen",
-    href: "/work/audio-twin",
+      "Fang & Rung: snakes and ladders, redesigned as a cozy game. Short rounds, readable boards and motion that celebrates progress.",
+    thumb: "/images/work/hover/fang-rung-1.webp",
+    thumbAlt: "Fang & Rung game screens on a laptop and two phones",
+    href: "/work/fang-rung",
   },
 ];
+
+/** "What I design": product areas, each with a real project from the site. */
+const DESIGNED: { area: string; example: string; href?: string }[] = [
+  { area: "SaaS & B2B", example: "Huddle, Sadax Studio", href: "/work/huddle" },
+  { area: "AI products", example: "Roobinium", href: "/work/roobinium" },
+  { area: "Healthcare", example: "Flash Pharmacy", href: "/work/flash-pharmacy" },
+  { area: "Mobile apps", example: "Safes Family, iOS & Android", href: "/work/safes-family" },
+  { area: "Games", example: "Fang & Rung", href: "/work/fang-rung" },
+  { area: "Consumer apps", example: "Audio Twin Finder", href: "/work/audio-twin" },
+  { area: "Wellbeing", example: "Bloom", href: "/work/bloom" },
+  { area: "Design systems", example: "40+ screens, one system", href: "/work/safes-family" },
+];
+const SKILLS = ["Product strategy", "UX research", "Interaction design", "Prototyping", "Design systems"];
+const TOOLS = ["Figma", "FigJam", "Adobe", "AI tools", "React", "TypeScript"];
+
+function SkillRow({ label, items }: { label: string; items: string[] }) {
+  return (
+    <div className="mb-3 flex flex-wrap items-center gap-1.5">
+      <span className={`mr-1 text-[11px] font-medium uppercase tracking-[0.16em] ${PINK}`}>{label}</span>
+      {items.map((it) => (
+        <span key={it} className="rounded-full border border-foreground/15 px-2.5 py-1 text-xs">
+          {it}
+        </span>
+      ))}
+    </div>
+  );
+}
 
 function ThinkingList() {
   const [open, setOpen] = useState<number | null>(null);
