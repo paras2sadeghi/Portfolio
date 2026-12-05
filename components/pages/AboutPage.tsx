@@ -376,16 +376,15 @@ export default function AboutPage() {
             </ul>
           </div>
           <div data-reveal className="lg:order-1 lg:col-span-6">
-            <Photo
-              src="/images/about/web-summit.webp"
-              alt="Parastoo Sadeghi sitting cross-legged on a giant laptop keyboard at the Dell Dream Desk, Web Summit Vancouver 2026"
-              width={1200}
-              height={800}
+            <Slideshow
+              label="Photos from Web Summit Vancouver"
+              aspect="aspect-[3/2]"
               parallax={false}
+              slides={[
+                { src: "/images/about/web-summit.webp", alt: "Parastoo Sadeghi sitting cross-legged on a giant laptop keyboard at the Dell Dream Desk, Web Summit Vancouver 2026", caption: "Web Summit Vancouver 2026, where I was on the backstage team." },
+                { src: "/images/about/web-summit-team.webp", alt: "Parastoo Sadeghi with five teammates in purple volunteer shirts, standing behind the giant Web Summit Vancouver sign", caption: "With the team at Web Summit Vancouver." },
+              ]}
             />
-            <p className="mt-3 text-sm text-muted">
-              Web Summit Vancouver 2026, where I was on the backstage team.
-            </p>
           </div>
         </div>
       </Chapter>
@@ -513,11 +512,14 @@ function Slideshow({
   aspect,
   priority = false,
   overlay,
+  parallax = true,
 }: {
   slides: { src: string; alt: string; caption?: string; position?: string }[];
   label: string;
   aspect: string;
   priority?: boolean;
+  /** Off for photos whose edges matter (the Dell branding at Web Summit). */
+  parallax?: boolean;
   /** Decorative layer drawn over the photos, under the frame line. */
   overlay?: ReactNode;
 }) {
@@ -544,7 +546,7 @@ function Slideshow({
       onBlur={() => setPaused(false)}
     >
       <figure className={`relative overflow-hidden bg-[#EFE8DF] ${aspect}`}>
-        <div data-parallax className="absolute inset-x-0 -top-[5%] h-[110%]">
+        <div data-parallax={parallax || undefined} className={parallax ? "absolute inset-x-0 -top-[5%] h-[110%]" : "absolute inset-0"}>
           {slides.map((slide, i) => (
             <Image
               key={slide.src}
