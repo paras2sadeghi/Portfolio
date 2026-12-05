@@ -60,7 +60,7 @@ export default function PersonalSection() {
           >
             <Image
               src="/images/home/personal-sofa.webp"
-              alt="Parastoo on her sofa in the morning sun, smiling at the camera and holding a soft toy bunny"
+              alt="Parastoo Sadeghi on her sofa in the morning sun, smiling at the camera and holding a soft toy bunny"
               fill
               unoptimized={process.env.NODE_ENV !== "production"}
               sizes="(max-width: 768px) 92vw, 560px"

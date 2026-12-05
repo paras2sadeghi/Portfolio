@@ -97,8 +97,8 @@ export default function AboutPage() {
               aspect="aspect-[4/3] md:aspect-[3/4]"
               priority
               slides={[
-                { src: "/images/about/umbrella-looking-back.webp", alt: "Parastoo under a clear umbrella on a rainy street at night, looking back at the camera" },
-                { src: "/images/about/umbrella-profile.webp", alt: "Parastoo in profile under a clear umbrella, street lights glowing behind her" },
+                { src: "/images/about/umbrella-looking-back.webp", alt: "Parastoo Sadeghi under a clear umbrella on a rainy street at night, looking back at the camera" },
+                { src: "/images/about/umbrella-profile.webp", alt: "Parastoo Sadeghi in profile under a clear umbrella, street lights glowing behind her" },
               ]}
             />
           </div>
@@ -133,7 +133,7 @@ export default function AboutPage() {
           <div data-reveal className="lg:order-1 lg:col-span-6">
             <Photo
               src="/images/about/baby-building-blocks.webp"
-              alt="Parastoo as a toddler, carefully stacking a tower of building blocks on a Persian rug, a bougainvillea beside her"
+              alt="Parastoo Sadeghi as a toddler, carefully stacking a tower of building blocks on a Persian rug, a bougainvillea beside her"
               width={1448}
               height={1086}
             />
@@ -228,10 +228,10 @@ export default function AboutPage() {
               label="Photos from Parastoo's life outside work"
               aspect="aspect-[4/3] md:aspect-[4/5]"
               slides={[
-                { src: "/images/about/door-reflection.webp", alt: "Parastoo’s reflection in the window of an old wooden door, taking a photo of herself, a painted mural behind her", caption: "Portrait of the artist as a door." },
-                { src: "/images/about/lake-louise.webp", alt: "Parastoo sitting on a boulder at turquoise Lake Louise, mountains and a glacier ahead", caption: "Where I steal my colour palettes." },
-                { src: "/images/about/night-city.webp", alt: "Parastoo leaning on a stone railing downtown at night, laughing at the camera, city towers lit up behind her", caption: "Night mode: on.", position: "50% 60%" },
-                { src: "/images/about/library.webp", alt: "Parastoo in a sunlit library, reaching for a book on a high shelf", caption: "One more book. It’s never one.", position: "50% 40%" },
+                { src: "/images/about/door-reflection.webp", alt: "Parastoo Sadeghi’s reflection in the window of an old wooden door, taking a photo of herself, a painted mural behind her", caption: "Portrait of the artist as a door." },
+                { src: "/images/about/lake-louise.webp", alt: "Parastoo Sadeghi sitting on a boulder at turquoise Lake Louise, mountains and a glacier ahead", caption: "Where I steal my colour palettes." },
+                { src: "/images/about/night-city.webp", alt: "Parastoo Sadeghi leaning on a stone railing downtown at night, laughing at the camera, city towers lit up behind her", caption: "Night mode: on.", position: "50% 60%" },
+                { src: "/images/about/library.webp", alt: "Parastoo Sadeghi in a sunlit library, reaching for a book on a high shelf", caption: "One more book. It’s never one.", position: "50% 40%" },
                 { src: "/images/about/reading-ledge.webp", alt: "Reading a book on the edge of a high stone balustrade, sneakers up, an old town and its bell tower below", caption: "Reading at a height, for the drama.", position: "50% 100%" },
               ]}
             />
@@ -246,9 +246,9 @@ export default function AboutPage() {
               happy place.
             </Body>
             <Body>
-              I love a room full of people, and just as much a long hike to
-              somewhere nobody else goes. Everything looks better from another
-              angle.
+              Half of me wants a loud dinner table with too many friends. The
+              other half wants a trail with zero signal. I’ve stopped choosing;
+              I just pack snacks for both.
             </Body>
             <Body>
               Not everything I make needs a purpose.{" "}
@@ -283,7 +283,7 @@ export default function AboutPage() {
           <div className="relative aspect-[16/10] overflow-hidden rounded-xl sm:aspect-[4/5] lg:order-2 lg:col-span-5">
             <Image
               src="/images/about/bluebell-out-now.webp"
-              alt="Parastoo under a blue galaxy projection, with an Out now card for her song Bluebell by PARAX"
+              alt="Parastoo Sadeghi under a blue galaxy projection, with an Out now card for her song Bluebell by PARAX"
               fill
               unoptimized={unoptimized}
               sizes="(max-width: 1024px) 92vw, 460px"
@@ -378,7 +378,7 @@ export default function AboutPage() {
           <div data-reveal className="lg:order-1 lg:col-span-6">
             <Photo
               src="/images/about/web-summit.webp"
-              alt="Parastoo sitting cross-legged on a giant laptop keyboard at the Dell Dream Desk, Web Summit Vancouver 2026"
+              alt="Parastoo Sadeghi sitting cross-legged on a giant laptop keyboard at the Dell Dream Desk, Web Summit Vancouver 2026"
               width={1200}
               height={800}
               parallax={false}

@@ -5,9 +5,11 @@ import { conceptProjects, shippedProjects, workHref } from "@/lib/projects";
 import { posterFor, shortCategory } from "@/lib/posters";
 
 export const metadata = {
-  title: "Work · Parastoo Sadeghi",
+  title: "Work",
   description:
-    "Selected product design work by Parastoo Sadeghi: shipped products and self-initiated explorations.",
+    "Product design case studies by Parastoo Sadeghi: Flash Pharmacy, Audio Twin Finder, Life360, Safes Family and more, from shipped products to self-initiated explorations.",
+  alternates: { canonical: "/work" },
+  openGraph: { title: "Work · Parastoo Sadeghi", url: "/work", images: [{ url: "/opengraph-image.jpg", width: 1200, height: 630, alt: "Parastoo Sadeghi, product designer in Vancouver" }] },
 };
 
 const unoptimized = process.env.NODE_ENV !== "production";

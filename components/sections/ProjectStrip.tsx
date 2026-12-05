@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Arrow from "@/components/ui/Arrow";
@@ -34,12 +34,28 @@ const unoptimized = process.env.NODE_ENV !== "production";
  * the loop never visibly jumps. It pauses on hover, keyboard focus and
  * while the user is scrolling it, and it does not move at all for people
  * who prefer reduced motion.
+ *
+ * The arrows switch it to a finite list: the loop stops, the duplicate copy
+ * goes away, and the strip has a real start and end (the arrows dim there).
  */
 export default function ProjectStrip({ cards }: { cards: StripCard[] }) {
   const scrollerRef = useRef<HTMLDivElement>(null);
   const hovering = useRef(false);
   const focused = useRef(false);
   const heldUntil = useRef(0);
+  const [manual, setManual] = useState(false);
+  const manualRef = useRef(false);
+  const pendingStep = useRef<{ from: number; dir: 1 | -1 } | null>(null);
+  const [edges, setEdges] = useState({ start: false, end: false });
+
+  const updateEdges = useCallback(() => {
+    const el = scrollerRef.current;
+    if (!el || !manualRef.current) return;
+    setEdges({
+      start: el.scrollLeft <= 2,
+      end: el.scrollLeft >= el.scrollWidth - el.clientWidth - 2,
+    });
+  }, []);
 
   const hold = useCallback(() => {
     heldUntil.current = performance.now() + RESUME_AFTER_MS;
@@ -60,6 +76,10 @@ export default function ProjectStrip({ cards }: { cards: StripCard[] }) {
       const dt = Math.min(0.25, (now - last) / 1000);
       last = now;
 
+      if (manualRef.current) {
+        frame = requestAnimationFrame(tick);
+        return;
+      }
       const userScrolling = now < heldUntil.current;
       if (userScrolling || hovering.current || focused.current) {
         // Follow wherever the user (or the arrows) put the strip. The
@@ -84,10 +104,28 @@ export default function ProjectStrip({ cards }: { cards: StripCard[] }) {
     return () => cancelAnimationFrame(frame);
   }, [cards.length]);
 
+  // After switching to the finite list, carry the position over (folded
+  // into the single copy and clamped to its end), then take the step.
+  useLayoutEffect(() => {
+    const el = scrollerRef.current;
+    const step = pendingStep.current;
+    if (!manual || !el || !step) return;
+    pendingStep.current = null;
+    el.scrollLeft = Math.min(step.from, el.scrollWidth - el.clientWidth);
+    el.scrollBy({ left: step.dir * STEP, behavior: "smooth" });
+    updateEdges();
+  }, [manual, updateEdges]);
+
   const stepBy = (direction: 1 | -1) => {
     const el = scrollerRef.current;
     if (!el) return;
     hold();
+    if (!manualRef.current) {
+      manualRef.current = true;
+      pendingStep.current = { from: el.scrollLeft % (cards.length * STEP), dir: direction };
+      setManual(true);
+      return;
+    }
     el.scrollBy({ left: direction * STEP, behavior: "smooth" });
   };
 
@@ -117,7 +155,8 @@ export default function ProjectStrip({ cards }: { cards: StripCard[] }) {
               type="button"
               onClick={() => stepBy(-1)}
               aria-label="Previous projects"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full text-foreground/70 transition-colors hover:bg-foreground/5 hover:text-foreground"
+              disabled={manual && edges.start}
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full text-foreground/70 transition-[color,background-color,opacity] hover:bg-foreground/5 hover:text-foreground disabled:pointer-events-none disabled:opacity-25"
             >
               <Arrow direction="left" className="h-4 w-4" />
             </button>
@@ -125,7 +164,8 @@ export default function ProjectStrip({ cards }: { cards: StripCard[] }) {
               type="button"
               onClick={() => stepBy(1)}
               aria-label="Next projects"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full text-foreground/70 transition-colors hover:bg-foreground/5 hover:text-foreground"
+              disabled={manual && edges.end}
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full text-foreground/70 transition-[color,background-color,opacity] hover:bg-foreground/5 hover:text-foreground disabled:pointer-events-none disabled:opacity-25"
             >
               <Arrow direction="right" className="h-4 w-4" />
             </button>
@@ -155,10 +195,11 @@ export default function ProjectStrip({ cards }: { cards: StripCard[] }) {
         onTouchMove={hold}
         onWheel={hold}
         onKeyDown={hold}
+        onScroll={updateEdges}
         className="mt-6 overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         <ul className="flex w-max" style={{ gap: GAP }}>
-          {[0, 1].map((copy) =>
+          {(manual ? [0] : [0, 1]).map((copy) =>
             cards.map((card) => (
               <li
                 key={`${copy}-${card.slug}`}
@@ -194,8 +235,9 @@ export default function ProjectStrip({ cards }: { cards: StripCard[] }) {
             ))
           )}
           {/* Trailing gap so the second copy ends exactly one step later,
-              keeping both copies equal in width. */}
-          <li aria-hidden className="shrink-0" style={{ width: 0 }} />
+              keeping both copies equal in width. In the finite list it
+              lets the last card end on the page margin. */}
+          <li aria-hidden className="shrink-0" style={{ width: manual ? 10 : 0 }} />
         </ul>
       </div>
     </div>
