@@ -108,7 +108,7 @@ export default function AboutPage() {
       {/* 01 */}
       <Chapter>
         <div className="grid items-center gap-6 md:gap-10 lg:grid-cols-12 lg:gap-8">
-          <div data-reveal className="lg:col-span-6">
+          <div data-reveal className="lg:order-2 lg:col-span-6 lg:col-start-7">
             <Eyebrow>01 / How it started</Eyebrow>
             <Heading>
               Professional fixer. <Accent>Occasional breaker.</Accent>
@@ -130,7 +130,7 @@ export default function AboutPage() {
               </strong>
             </Body>
           </div>
-          <div data-reveal className="lg:col-span-6">
+          <div data-reveal className="lg:order-1 lg:col-span-5">
             <Photo
               src="/images/about/baby-building-blocks.webp"
               alt="Parastoo as a toddler, carefully stacking a tower of building blocks on a Persian rug, a bougainvillea beside her"
@@ -144,78 +144,7 @@ export default function AboutPage() {
         </div>
       </Chapter>
 
-      {/* 02 */}
-      <Chapter>
-        <div data-reveal>
-          <Eyebrow>02 / How I think</Eyebrow>
-          <Heading>
-            I see it before I can <Accent>explain it.</Accent>
-          </Heading>
-        </div>
-        <div className="grid gap-6 md:gap-10 lg:grid-cols-12 lg:gap-8">
-          <div data-reveal className="lg:col-span-5">
-            <Body>
-              Ideas take shape in my head long before the words do.
-            </Body>
-            <Body>
-              I care about the details, sometimes too much, and the unexpected
-              solution is always the fun one.
-            </Body>
-            <Body>
-              Good design isn’t only beautiful.{" "}
-              <strong className="font-medium text-foreground">
-                It makes sense, and it makes you feel something.
-              </strong>
-            </Body>
-          </div>
-          <div data-reveal className="lg:col-span-6 lg:col-start-7">
-            <ThinkingList />
-          </div>
-        </div>
-      </Chapter>
-
-      {/* 03: what she has designed, for anyone scanning for skills. */}
-      <Chapter>
-        <div className="grid gap-6 md:gap-10 lg:grid-cols-12 lg:gap-8">
-          <div data-reveal className="lg:col-span-5">
-            <Eyebrow>03 / What I design</Eyebrow>
-            <Heading>
-              SaaS, games, AI, health. <Accent>A bit of everything.</Accent>
-            </Heading>
-            <Body>
-              Six years, four cities and a lot of very different products. Web,
-              mobile, B2B and consumer, from the first sketch to shipped.
-            </Body>
-            <div className="mt-5 hidden md:block">
-              <SkillRow label="Skills" items={SKILLS} />
-              <SkillRow label="Tools" items={TOOLS} />
-            </div>
-          </div>
-          <div data-reveal className="lg:col-span-7">
-            <ul className="grid grid-cols-2 border-t border-foreground/10">
-              {DESIGNED.map((d) => (
-                <li key={d.area} className="border-b border-foreground/10 py-2.5 pr-3 odd:border-r odd:border-r-foreground/10 even:pl-4 md:py-5 md:even:pl-6">
-                  <span className="block font-serif text-[1.05rem] leading-tight md:text-[1.4rem]">{d.area}</span>
-                  <span className="mt-0.5 block text-[0.8125rem] leading-snug text-muted md:mt-1 md:text-sm">
-                    {d.href ? (
-                      <Link href={d.href} className="underline decoration-foreground/20 underline-offset-[3px] transition-colors hover:text-[#DB2777] hover:decoration-[#DB2777]">
-                        {d.example}
-                      </Link>
-                    ) : (
-                      d.example
-                    )}
-                  </span>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-4 md:hidden">
-              <SkillRow label="Skills" items={SKILLS} />
-            </div>
-          </div>
-        </div>
-      </Chapter>
-
-      {/* 04: a compact warm panel; the words on one side and one
+      {/* 02: a compact warm panel; the words on one side and one
           unhinged, cute photo on the other. */}
       <Chapter tight className="pb-8 md:pb-28">
         <div
@@ -223,7 +152,7 @@ export default function AboutPage() {
           className="grid items-center gap-5 overflow-hidden rounded-2xl bg-[#F1E9DF] p-5 sm:p-10 md:grid-cols-12 md:gap-12 md:p-14"
         >
           <div className="md:col-span-7">
-            <Eyebrow>04 / How I handle a deadline</Eyebrow>
+            <Eyebrow>02 / How I handle a deadline</Eyebrow>
             <h2 className="mb-4 max-w-[16ch] font-serif text-[clamp(1.9rem,7vw,2.5rem)] md:mb-6 font-normal leading-[1.08] tracking-[-0.02em] md:text-[clamp(2.4rem,3.4vw,3.1rem)]">
               Chaos? <Accent>Surprisingly, I’m pretty good at it.</Accent>
             </h2>
@@ -256,7 +185,86 @@ export default function AboutPage() {
         </div>
       </Chapter>
 
-      {/* 05 */}
+      {/* 03: how she works and what she has designed, in one place: three
+          principles, each shown with a real project, then the range. */}
+      <Chapter>
+        <div data-reveal className="grid gap-3 md:gap-10 lg:grid-cols-12 lg:items-end lg:gap-8">
+          <div className="lg:col-span-7">
+            <Eyebrow>03 / How I work</Eyebrow>
+            <Heading>
+              I see it before I can <Accent>explain it.</Accent>
+            </Heading>
+          </div>
+          <Body className="hidden md:block lg:col-span-5 lg:mb-8">
+            Ideas take shape in my head long before the words do. Good design
+            isn’t only beautiful.{" "}
+            <strong className="font-medium text-foreground">
+              It makes sense, and it makes you feel something.
+            </strong>
+          </Body>
+        </div>
+
+        <ol
+          data-reveal
+          className="-mx-6 mt-2 flex snap-x snap-mandatory scroll-pl-6 gap-4 overflow-x-auto px-6 pb-2 [scrollbar-width:none] md:mx-0 md:mt-4 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0"
+        >
+          {PRINCIPLES.map((item, i) => (
+            <li key={item.title} className="w-[78%] shrink-0 snap-start md:w-auto">
+              <Link href={item.href} className="group block">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-[#EEE8DF]">
+                  <Image
+                    src={item.thumb}
+                    alt={item.thumbAlt}
+                    fill
+                    unoptimized={unoptimized}
+                    sizes="(max-width: 768px) 78vw, 380px"
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                  />
+                  <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-medium backdrop-blur">
+                    {item.project}
+                  </span>
+                </div>
+                <p className="mt-3 flex items-baseline gap-2 font-serif text-[1.25rem] leading-tight md:mt-5 md:text-[1.6rem]">
+                  <span className={`italic ${PINK}`}>{i + 1}</span>
+                  {item.title}
+                </p>
+                <p className="mt-1.5 text-[0.875rem] leading-snug text-muted md:mt-2 md:text-[0.9375rem]">
+                  {item.example}{" "}
+                  <span aria-hidden className={`inline-block transition-transform group-hover:translate-x-1 ${PINK}`}>→</span>
+                </p>
+              </Link>
+            </li>
+          ))}
+        </ol>
+
+        <div data-reveal className="mt-8 border-t border-foreground/10 pt-6 md:mt-16 md:grid md:grid-cols-12 md:gap-8 md:pt-10">
+          <p className={`mb-2 text-[11px] font-medium uppercase tracking-[0.16em] md:col-span-3 md:mt-2 ${PINK}`}>
+            I’ve designed
+          </p>
+          <div className="md:col-span-9">
+            <p className="font-serif text-[1.35rem] leading-[1.3] md:text-[2rem] md:leading-[1.25]">
+              {DESIGNED.map((d, i) => (
+                <span key={d.area}>
+                  <Link
+                    href={d.href}
+                    title={d.example}
+                    className="decoration-[#DB2777]/40 underline-offset-[6px] transition-colors hover:text-[#DB2777] hover:underline"
+                  >
+                    {d.area}
+                  </Link>
+                  {i < DESIGNED.length - 2 ? ", " : i === DESIGNED.length - 2 ? " and " : "."}
+                </span>
+              ))}
+            </p>
+            <p className="mt-3 text-sm text-muted md:mt-5">
+              {SKILLS.join(" · ")}
+              <span className="hidden md:inline"> · {TOOLS.join(" · ")}</span>
+            </p>
+          </div>
+        </div>
+      </Chapter>
+
+      {/* 04 */}
       <Chapter>
         <div className="grid items-center gap-6 md:gap-10 lg:grid-cols-12 lg:gap-8">
           <div data-reveal className="order-2 lg:order-1 lg:col-span-5">
@@ -273,7 +281,7 @@ export default function AboutPage() {
             />
           </div>
           <div data-reveal className="order-1 lg:order-2 lg:col-span-6 lg:col-start-7">
-            <Eyebrow>05 / In my spare time</Eyebrow>
+            <Eyebrow>04 / In my spare time</Eyebrow>
             <Heading>
               Off the clock, <Accent>still making things.</Accent>
             </Heading>
@@ -367,11 +375,11 @@ export default function AboutPage() {
         </div>
       </Chapter>
 
-      {/* 06 */}
+      {/* 05 */}
       <Chapter last>
         <div className="grid items-center gap-6 md:gap-10 lg:grid-cols-12 lg:gap-8">
           <div data-reveal className="lg:col-span-6">
-            <Eyebrow>06 / What’s next</Eyebrow>
+            <Eyebrow>05 / What’s next</Eyebrow>
             <Heading>
               Becoming a design engineer. <Accent>One app at a time.</Accent>
             </Heading>
@@ -432,156 +440,51 @@ export default function AboutPage() {
 }
 
 /**
- * "How I think": three principles, each with proof from the work. A row
- * opens on hover (or tap, on phones) to show a real example, a thumbnail
- * and a link to the case study. Every example is a fact from that case
- * study.
+ * "How I work": three principles, each shown with a real project. Every
+ * example is a fact from that case study.
  */
-const THINKING = [
+const PRINCIPLES = [
   {
     title: "See the bigger picture.",
-    line: "Ideas, connections and possibilities, all at once.",
+    project: "Audio Twin Finder",
     example:
-      "Audio Twin Finder: Wrapped gave everyone a twin, then kept them anonymous. I built the missing piece, so the two of you can find each other.",
+      "Wrapped gave everyone a twin, then kept them anonymous. I built the missing piece, so the two of you can find each other.",
     thumb: "/images/work/hover/audio-twin-2.webp",
     thumbAlt: "Audio Twin Finder showing a twin's city, age and star sign",
     href: "/work/audio-twin",
   },
   {
     title: "Obsess over the little things.",
-    line: "The details are what make an experience feel right.",
+    project: "Safes Family",
     example:
-      "Safes Family: parents set a safe place's radius with a slider, from 50 to 500 metres, and watch the circle grow on the map.",
-    thumb: "/images/work/hover/safes-family-crop.webp",
-    thumbAlt: "Safes Family geofence screens with a radius slider and a circle on the map",
+      "Parents set a safe place's radius with a slider, from 50 to 500 metres, and watch the circle grow on the map.",
+    thumb: "/images/work/hover/safes-family-geo.webp",
+    thumbAlt: "Safes Family geofence screens: the circle on the map grows as the radius slider moves",
     href: "/work/safes-family",
   },
   {
     title: "Never stop experimenting.",
-    line: "There’s always something new worth learning.",
+    project: "Fang & Rung",
     example:
-      "Fang & Rung: snakes and ladders, redesigned as a cozy game. Short rounds, readable boards and motion that celebrates progress.",
+      "Snakes and ladders, redesigned as a cozy game: short rounds, readable boards and motion that celebrates progress.",
     thumb: "/images/work/hover/fang-rung-1.webp",
     thumbAlt: "Fang & Rung game screens on a laptop and two phones",
     href: "/work/fang-rung",
   },
 ];
 
-/** "What I design": product areas, each with a real project from the site. */
-const DESIGNED: { area: string; example: string; href?: string }[] = [
-  { area: "SaaS & B2B", example: "Huddle, Sadax Studio", href: "/work/huddle" },
-  { area: "AI products", example: "Roobinium", href: "/work/roobinium" },
-  { area: "Healthcare", example: "Flash Pharmacy", href: "/work/flash-pharmacy" },
-  { area: "Mobile apps", example: "Safes Family, iOS & Android", href: "/work/safes-family" },
-  { area: "Games", example: "Fang & Rung", href: "/work/fang-rung" },
-  { area: "Consumer apps", example: "Audio Twin Finder", href: "/work/audio-twin" },
-  { area: "Wellbeing", example: "Bloom", href: "/work/bloom" },
-  { area: "Design systems", example: "40+ screens, one system", href: "/work/safes-family" },
+/** The range, each area linked to a real project from the site. */
+const DESIGNED = [
+  { area: "SaaS tools", example: "Huddle", href: "/work/huddle" },
+  { area: "AI agents", example: "Roobinium", href: "/work/roobinium" },
+  { area: "healthcare", example: "Flash Pharmacy", href: "/work/flash-pharmacy" },
+  { area: "mobile apps", example: "Safes Family", href: "/work/safes-family" },
+  { area: "games", example: "Fang & Rung", href: "/work/fang-rung" },
+  { area: "consumer apps", example: "Audio Twin Finder", href: "/work/audio-twin" },
+  { area: "design systems", example: "Safes Family", href: "/work/safes-family" },
 ];
 const SKILLS = ["Product strategy", "UX research", "Interaction design", "Prototyping", "Design systems"];
-const TOOLS = ["Figma", "FigJam", "Adobe", "AI tools", "React", "TypeScript"];
-
-function SkillRow({ label, items }: { label: string; items: string[] }) {
-  return (
-    <div className="mb-3 flex flex-wrap items-center gap-1.5">
-      <span className={`mr-1 text-[11px] font-medium uppercase tracking-[0.16em] ${PINK}`}>{label}</span>
-      {items.map((it) => (
-        <span key={it} className="rounded-full border border-foreground/15 px-2.5 py-1 text-xs">
-          {it}
-        </span>
-      ))}
-    </div>
-  );
-}
-
-function ThinkingList() {
-  const [open, setOpen] = useState<number | null>(null);
-  const canHover = useRef(false);
-  useEffect(() => {
-    canHover.current = window.matchMedia("(hover: hover)").matches;
-  }, []);
-
-  return (
-    <ol onMouseLeave={() => canHover.current && setOpen(null)}>
-      {THINKING.map((item, i) => {
-        const isOpen = open === i;
-        const panelId = `thinking-${i}`;
-        return (
-          <li
-            key={item.title}
-            onMouseEnter={() => canHover.current && setOpen(i)}
-            className="group border-t border-foreground/10 last:border-b"
-          >
-            <button
-              type="button"
-              aria-expanded={isOpen}
-              aria-controls={panelId}
-              onClick={() => setOpen(isOpen ? null : i)}
-              className="grid w-full grid-cols-[2.5rem_1fr_auto] items-baseline gap-4 py-3.5 text-left md:grid-cols-[4.5rem_1fr_auto] md:py-6"
-            >
-              <span
-                className={`font-serif text-3xl italic leading-none transition-transform duration-300 md:text-5xl ${PINK} ${
-                  isOpen ? "-rotate-6" : ""
-                }`}
-              >
-                {i + 1}
-              </span>
-              <span className={`transition-transform duration-300 ${isOpen ? "translate-x-1" : ""}`}>
-                <span className="block font-serif text-xl font-normal tracking-[-0.01em] md:text-[1.75rem]">
-                  {item.title}
-                </span>
-                <span className="mt-1 block text-sm text-muted md:text-base">{item.line}</span>
-              </span>
-              <span
-                aria-hidden
-                className={`self-center text-lg leading-none text-foreground/40 transition-transform duration-300 ${
-                  isOpen ? "rotate-45 text-[#DB2777]" : ""
-                }`}
-              >
-                +
-              </span>
-            </button>
-            <div
-              id={panelId}
-              role="region"
-              inert={!isOpen}
-              aria-label={`Example: ${item.title}`}
-              className={`grid transition-[grid-template-rows,opacity] duration-500 ease-out ${
-                isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
-              }`}
-            >
-              <div className="overflow-hidden">
-                <div className="mb-4 ml-[3.5rem] flex items-center gap-4 rounded-xl bg-[#FDF2F8] p-3 md:mb-6 md:ml-[5.5rem]">
-                  <div className="relative aspect-[4/3] w-24 shrink-0 overflow-hidden rounded-lg bg-white md:w-32">
-                    {isOpen && (
-                      <Image
-                        src={item.thumb}
-                        alt={item.thumbAlt}
-                        fill
-                        unoptimized={unoptimized}
-                        sizes="128px"
-                        className="object-cover"
-                      />
-                    )}
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-sm leading-snug text-foreground/80">{item.example}</p>
-                    <Link
-                      href={item.href}
-                      className="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-[#DB2777] underline-offset-4 hover:underline"
-                    >
-                      See the case study <span aria-hidden>→</span>
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </li>
-        );
-      })}
-    </ol>
-  );
-}
+const TOOLS = ["Figma", "Adobe", "React", "TypeScript"];
 
 /**
  * One chapter in the 1200px column. Chapters after the first open with a thin
@@ -622,7 +525,7 @@ function Eyebrow({ children }: { children: ReactNode }) {
 
 function Heading({ children }: { children: ReactNode }) {
   return (
-    <h2 className="mb-4 font-serif text-[clamp(1.9rem,7.5vw,2.75rem)] md:mb-8 font-normal leading-[1.08] tracking-[-0.02em] md:text-[clamp(2.75rem,4vw,3.75rem)]">
+    <h2 className="mb-4 font-serif text-[clamp(1.9rem,7.5vw,2.75rem)] [text-wrap:balance] md:mb-8 font-normal leading-[1.08] tracking-[-0.02em] md:text-[clamp(2.75rem,4vw,3.75rem)]">
       {children}
     </h2>
   );
