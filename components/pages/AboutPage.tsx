@@ -246,11 +246,6 @@ export default function AboutPage() {
               happy place.
             </Body>
             <Body>
-              Half of me wants a loud dinner table with too many friends. The
-              other half wants a trail with zero signal. I’ve stopped choosing;
-              I just pack snacks for both.
-            </Body>
-            <Body>
               Not everything I make needs a purpose.{" "}
               <strong className="font-medium text-foreground">
                 Sometimes curiosity is reason enough.
