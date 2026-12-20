@@ -78,7 +78,7 @@ export default function NavBar() {
           {/* With the résumé link present there isn't room for the wordmark
               on the very smallest phones: it stays in the accessibility tree
               and the flower still carries the brand. */}
-          <span className={profile.resumeUrl ? "max-[379px]:sr-only" : undefined}>
+          <span className={profile.resumeUrl ? "max-[459px]:sr-only" : undefined}>
             {profile.name.split(" ")[0]}
           </span>
         </Link>
@@ -99,10 +99,14 @@ export default function NavBar() {
           >
             About
           </NavItem>
-          {/* The games live on their own site; hidden only on the narrowest
-              phones, where the bar has no room left. */}
-          <span className="contents max-[359px]:hidden">
-            <NavItem href="https://game.parastoo.studio" external solid={pastHero}>
+          {/* Games index (the games themselves play at game.parastoo.studio);
+              hidden only on the narrowest phones, where the bar has no room. */}
+          <span className="contents max-[374px]:hidden">
+            <NavItem
+              href="/games"
+              active={pathname.startsWith("/games")}
+              solid={pastHero}
+            >
               Games
             </NavItem>
           </span>
