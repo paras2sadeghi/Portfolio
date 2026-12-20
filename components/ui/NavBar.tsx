@@ -99,6 +99,13 @@ export default function NavBar() {
           >
             About
           </NavItem>
+          {/* The games live on their own site; hidden only on the narrowest
+              phones, where the bar has no room left. */}
+          <span className="contents max-[359px]:hidden">
+            <NavItem href="https://game.parastoo.studio" external solid={pastHero}>
+              Games
+            </NavItem>
+          </span>
           {/* Only rendered once a résumé file exists (profile.resumeUrl), so
               the header never links to a missing PDF. */}
           {profile.resumeUrl && (
