@@ -11,7 +11,7 @@ export default function sitemap() {
   const pages = [
     { path: "/", priority: 1, images: ["/images/home/personal-sofa.webp", "/opengraph-image.jpg"] },
     { path: "/work", priority: 0.9, images: [] },
-    { path: "/games", priority: 0.7, images: ["/images/games/knock-it-off.jpg", "/images/games/klox.jpg"] },
+    { path: "/games", priority: 0.7, images: ["/images/games/knock-it-off-v2.jpg", "/images/games/klox.jpg"] },
     {
       path: "/about",
       priority: 0.8,

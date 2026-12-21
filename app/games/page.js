@@ -7,7 +7,7 @@ export const metadata = {
   description:
     "Small, cozy web games designed and built by Parastoo Sadeghi. Play them free on your phone or computer: Knock It Off and KLOX.",
   alternates: { canonical: "/games" },
-  openGraph: { title: "Games · Parastoo Sadeghi", url: "/games", images: [{ url: "/images/games/knock-it-off.jpg", width: 1800, height: 1350, alt: "Knock It Off: a cat on a kitchen counter next to eggs and herb pots" }] },
+  openGraph: { title: "Games · Parastoo Sadeghi", url: "/games", images: [{ url: "/images/games/knock-it-off-v2.jpg", width: 1200, height: 900, alt: "Knock It Off poster: an orange cat on a counter nudging a mug off the edge" }] },
 };
 
 const unoptimized = process.env.NODE_ENV !== "production";
