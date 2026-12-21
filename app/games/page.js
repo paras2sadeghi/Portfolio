@@ -5,7 +5,7 @@ import { games } from "@/lib/games";
 export const metadata = {
   title: "Games",
   description:
-    "Small, cozy web games designed and built by Parastoo Sadeghi. Play them free on your phone or computer, starting with Knock It Off.",
+    "Small, cozy web games designed and built by Parastoo Sadeghi. Play them free on your phone or computer: Knock It Off and KLOX.",
   alternates: { canonical: "/games" },
   openGraph: { title: "Games · Parastoo Sadeghi", url: "/games", images: [{ url: "/images/games/knock-it-off.jpg", width: 1800, height: 1350, alt: "Knock It Off: a cat on a kitchen counter next to eggs and herb pots" }] },
 };
