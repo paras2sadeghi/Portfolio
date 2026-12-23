@@ -1,5 +1,6 @@
 import Image from "next/image";
 import ContactSection from "@/components/sections/ContactSection";
+import LaunchSignup from "@/components/sections/LaunchSignup";
 import { games } from "@/lib/games";
 
 export const metadata = {
@@ -81,6 +82,8 @@ export default function GamesPage() {
               </li>
             </ul>
           </section>
+
+          <LaunchSignup />
         </div>
       </div>
 
