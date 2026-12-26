@@ -37,8 +37,7 @@ export default function SplitText({
   const containerRef = useRef<HTMLElement | null>(null);
   const reduced = useReducedMotion();
 
-  const units =
-    split === "chars" ? Array.from(text) : text.split(" ").map((w) => w);
+  const units = split === "chars" ? Array.from(text) : text.split(" ").map((w) => w);
 
   useEffect(() => {
     // Immediate mode skips the animated mask entirely (see render below), so
@@ -62,7 +61,7 @@ export default function SplitText({
         ease: GSAP_EASE,
         stagger: stagger ?? (split === "chars" ? STAGGER.tight : STAGGER.base),
         scrollTrigger: { trigger: el, start: "top 88%", once: true },
-      }
+      },
     );
 
     return () => {

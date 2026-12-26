@@ -52,9 +52,7 @@ export default function MagneticButton({
         href={href}
         onClick={onClick}
         className={className}
-        {...(external
-          ? { target: "_blank", rel: "noopener noreferrer" }
-          : {})}
+        {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       >
         {content}
       </a>

@@ -1,7 +1,15 @@
 "use client";
 
 import Image from "next/image";
-import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
@@ -61,11 +69,7 @@ const showDrafts = process.env.NODE_ENV !== "production";
  * enter and settle from a slight zoom, and the statement line fills in word by
  * word on scroll. Everything is still readable with motion off.
  */
-export default function CaseStudyBlocks({
-  blocks,
-}: {
-  blocks: CaseStudyBlock[];
-}) {
+export default function CaseStudyBlocks({ blocks }: { blocks: CaseStudyBlock[] }) {
   const rootRef = useRef<HTMLDivElement | null>(null);
   const reduced = useReducedMotion();
   const [zoomed, setZoomed] = useState<number | null>(null);
@@ -86,7 +90,7 @@ export default function CaseStudyBlocks({
       const i = images.findIndex((img) => img.src === src);
       if (i >= 0) setZoomed(i);
     },
-    [images]
+    [images],
   );
 
   useEffect(() => {
@@ -105,7 +109,7 @@ export default function CaseStudyBlocks({
             clipPath: "inset(0% 0% 0% 0% round 20px)",
             ease: "none",
             scrollTrigger: { trigger: el, start: "top 95%", end: "top 45%", scrub: 0.6 },
-          }
+          },
         );
         if (img) {
           gsap.fromTo(
@@ -115,7 +119,7 @@ export default function CaseStudyBlocks({
               scale: 1,
               ease: "none",
               scrollTrigger: { trigger: el, start: "top bottom", end: "bottom 40%", scrub: true },
-            }
+            },
           );
         }
       });
@@ -130,7 +134,7 @@ export default function CaseStudyBlocks({
             duration: 1.05,
             ease: "expo.out",
             scrollTrigger: { trigger: el, start: "top 88%", once: true },
-          }
+          },
         );
       });
 
@@ -143,7 +147,7 @@ export default function CaseStudyBlocks({
             stagger: 0.08,
             ease: "none",
             scrollTrigger: { trigger: el, start: "top 80%", end: "bottom 45%", scrub: true },
-          }
+          },
         );
       });
 
@@ -160,7 +164,7 @@ export default function CaseStudyBlocks({
               end: "bottom top",
               scrub: true,
             },
-          }
+          },
         );
       });
     }, root);
@@ -170,81 +174,19 @@ export default function CaseStudyBlocks({
 
   return (
     <ZoomContext.Provider value={zoom}>
-    <Lightbox images={images} index={zoomed} onChange={setZoomed} onClose={() => setZoomed(null)} />
-    <div ref={rootRef} className="space-y-24 md:space-y-40">
-      {blocks.map((block, i) => {
-        const key = `${block.type}-${i}`;
-        switch (block.type) {
-          case "text":
-            return (
-              <section key={key} className="grid gap-6 md:grid-cols-[14rem_1fr] md:gap-16">
-                <Label text={block.label} />
-                <div data-rise className="max-w-3xl">
-                  <h2 className="font-serif text-[2rem] font-normal leading-[1.08] tracking-[-0.02em] md:text-[clamp(2.25rem,3.4vw,3.25rem)]">
-                    {block.title}
-                  </h2>
-                  <Body paragraphs={block.body} />
-                </div>
-              </section>
-            );
-
-          case "statement":
-            return (
-              <p
-                key={key}
-                data-statement
-                className="mx-auto max-w-4xl text-center font-serif text-4xl font-normal leading-[1.12] tracking-[-0.02em] md:text-[clamp(2.75rem,4.2vw,4rem)]"
-              >
-                {block.text.split(" ").map((word, w) => (
-                  <span key={w}>{word} </span>
-                ))}
-              </p>
-            );
-
-          case "image":
-            return (
-              <figure key={key}>
-                <Shot
-                  image={block}
-                 
-                  framed={block.frame !== "plain"}
-                  sizes="(max-width: 1280px) 100vw, 1200px"
-                />
-                {block.caption && <Caption text={block.caption} />}
-              </figure>
-            );
-
-          case "split":
-            return (
-              <section
-                key={key}
-                className="grid items-start gap-10 md:grid-cols-12 md:gap-14"
-              >
-                <div
-                  data-rise
-                  // Copy stays in view while its screenshots scroll past.
-                  className={`md:sticky md:top-28 md:col-span-4 ${block.reverse ? "md:order-2" : ""}`}
-                >
-                  <Label text={block.label} inline />
-                  <h2 className="mt-4 font-serif text-[2rem] font-normal leading-[1.08] tracking-[-0.02em] md:text-[clamp(2rem,2.6vw,2.6rem)]">
-                    {block.title}
-                  </h2>
-                  <Body paragraphs={block.body} />
-                </div>
-                <div
-                  className={`space-y-6 md:col-span-8 ${block.reverse ? "md:order-1" : ""}`}
-                >
-                  {block.images.map((img) => (
-                    <Shot key={img.src} image={img} framed sizes="(min-width: 768px) 66vw, 100vw" />
-                  ))}
-                </div>
-              </section>
-            );
-
-          case "pair":
-            return (
-              <section key={key}>
-                <div className="grid gap-6 md:grid-cols-[14rem_1fr] md:gap-16">
+      <Lightbox
+        images={images}
+        index={zoomed}
+        onChange={setZoomed}
+        onClose={() => setZoomed(null)}
+      />
+      <div ref={rootRef} className="space-y-24 md:space-y-40">
+        {blocks.map((block, i) => {
+          const key = `${block.type}-${i}`;
+          switch (block.type) {
+            case "text":
+              return (
+                <section key={key} className="grid gap-6 md:grid-cols-[14rem_1fr] md:gap-16">
                   <Label text={block.label} />
                   <div data-rise className="max-w-3xl">
                     <h2 className="font-serif text-[2rem] font-normal leading-[1.08] tracking-[-0.02em] md:text-[clamp(2.25rem,3.4vw,3.25rem)]">
@@ -252,83 +194,155 @@ export default function CaseStudyBlocks({
                     </h2>
                     <Body paragraphs={block.body} />
                   </div>
-                </div>
-                <div className="mt-12 grid gap-6 md:grid-cols-2">
-                  {block.images.map((img) => (
-                    <Shot key={img.src} image={img} framed sizes="(min-width: 768px) 50vw, 100vw" />
-                  ))}
-                </div>
-              </section>
-            );
+                </section>
+              );
 
-          case "phones":
-            return (
-              <section
-                key={key}
-                className="overflow-hidden bg-[#F7F3EE] px-6 py-16 md:px-16 md:py-24"
-              >
-                <div className="mx-auto mb-12 max-w-xl text-center">
-                  <Label text={block.label} inline />
-                  {block.caption && (
-                    <p className="mt-4 text-base leading-relaxed text-foreground/70 md:text-lg">
-                      {block.caption}
-                    </p>
-                  )}
-                </div>
-                <div
-                  data-phones
-                  className={`mx-auto grid items-start gap-3 md:gap-10 ${
-                    block.images.length === 4
-                      ? "max-w-6xl grid-cols-2 md:grid-cols-4"
-                      : "max-w-4xl grid-cols-3"
-                  }`}
+            case "statement":
+              return (
+                <p
+                  key={key}
+                  data-statement
+                  className="mx-auto max-w-4xl text-center font-serif text-4xl font-normal leading-[1.12] tracking-[-0.02em] md:text-[clamp(2.75rem,4.2vw,4rem)]"
                 >
-                  {block.images.map((img) => (
-                    <div
-                      key={img.src}
-                      className="relative aspect-[1170/2532] overflow-hidden rounded-[18px] border-[3px] border-foreground/90 bg-foreground shadow-[0_30px_60px_-20px_rgba(0,0,0,0.35)] md:rounded-[38px] md:border-[6px]"
-                    >
-                      <Zoom src={img.src} alt={img.alt} className="absolute inset-0">
-                        <Image
-                          src={img.src}
-                          alt={img.alt}
-                          fill
-                          unoptimized={unoptimized}
-                          sizes="(min-width: 768px) 280px, 30vw"
-                          className="object-cover object-top"
-                        />
-                      </Zoom>
-                    </div>
+                  {block.text.split(" ").map((word, w) => (
+                    <span key={w}>{word} </span>
                   ))}
-                </div>
-              </section>
-            );
-
-          case "reels":
-            return <Reels key={key} block={block} reduced={reduced} />;
-
-          case "todo":
-            if (!showDrafts) return null;
-            return (
-              <aside
-                key={key}
-                className="rounded-2xl border-2 border-dashed border-amber-500/60 bg-amber-50 p-8 text-amber-900 md:p-10"
-              >
-                <p className="text-xs font-medium uppercase tracking-[0.2em]">
-                  Draft · hidden on the live site
                 </p>
-                <p className="mt-3 font-serif text-2xl">{block.title}</p>
-                <p className="mt-2 max-w-2xl text-sm leading-relaxed md:text-base">
-                  {block.note}
-                </p>
-              </aside>
-            );
+              );
 
-          default:
-            return null;
-        }
-      })}
-    </div>
+            case "image":
+              return (
+                <figure key={key}>
+                  <Shot
+                    image={block}
+
+                    framed={block.frame !== "plain"}
+                    sizes="(max-width: 1280px) 100vw, 1200px"
+                  />
+                  {block.caption && <Caption text={block.caption} />}
+                </figure>
+              );
+
+            case "split":
+              return (
+                <section key={key} className="grid items-start gap-10 md:grid-cols-12 md:gap-14">
+                  <div
+                    data-rise
+                    // Copy stays in view while its screenshots scroll past.
+                    className={`md:sticky md:top-28 md:col-span-4 ${block.reverse ? "md:order-2" : ""}`}
+                  >
+                    <Label text={block.label} inline />
+                    <h2 className="mt-4 font-serif text-[2rem] font-normal leading-[1.08] tracking-[-0.02em] md:text-[clamp(2rem,2.6vw,2.6rem)]">
+                      {block.title}
+                    </h2>
+                    <Body paragraphs={block.body} />
+                  </div>
+                  <div className={`space-y-6 md:col-span-8 ${block.reverse ? "md:order-1" : ""}`}>
+                    {block.images.map((img) => (
+                      <Shot
+                        key={img.src}
+                        image={img}
+                        framed
+                        sizes="(min-width: 768px) 66vw, 100vw"
+                      />
+                    ))}
+                  </div>
+                </section>
+              );
+
+            case "pair":
+              return (
+                <section key={key}>
+                  <div className="grid gap-6 md:grid-cols-[14rem_1fr] md:gap-16">
+                    <Label text={block.label} />
+                    <div data-rise className="max-w-3xl">
+                      <h2 className="font-serif text-[2rem] font-normal leading-[1.08] tracking-[-0.02em] md:text-[clamp(2.25rem,3.4vw,3.25rem)]">
+                        {block.title}
+                      </h2>
+                      <Body paragraphs={block.body} />
+                    </div>
+                  </div>
+                  <div className="mt-12 grid gap-6 md:grid-cols-2">
+                    {block.images.map((img) => (
+                      <Shot
+                        key={img.src}
+                        image={img}
+                        framed
+                        sizes="(min-width: 768px) 50vw, 100vw"
+                      />
+                    ))}
+                  </div>
+                </section>
+              );
+
+            case "phones":
+              return (
+                <section
+                  key={key}
+                  className="overflow-hidden bg-[#F7F3EE] px-6 py-16 md:px-16 md:py-24"
+                >
+                  <div className="mx-auto mb-12 max-w-xl text-center">
+                    <Label text={block.label} inline />
+                    {block.caption && (
+                      <p className="mt-4 text-base leading-relaxed text-foreground/70 md:text-lg">
+                        {block.caption}
+                      </p>
+                    )}
+                  </div>
+                  <div
+                    data-phones
+                    className={`mx-auto grid items-start gap-3 md:gap-10 ${
+                      block.images.length === 4
+                        ? "max-w-6xl grid-cols-2 md:grid-cols-4"
+                        : "max-w-4xl grid-cols-3"
+                    }`}
+                  >
+                    {block.images.map((img) => (
+                      <div
+                        key={img.src}
+                        className="relative aspect-[1170/2532] overflow-hidden rounded-[18px] border-[3px] border-foreground/90 bg-foreground shadow-[0_30px_60px_-20px_rgba(0,0,0,0.35)] md:rounded-[38px] md:border-[6px]"
+                      >
+                        <Zoom src={img.src} alt={img.alt} className="absolute inset-0">
+                          <Image
+                            src={img.src}
+                            alt={img.alt}
+                            fill
+                            unoptimized={unoptimized}
+                            sizes="(min-width: 768px) 280px, 30vw"
+                            className="object-cover object-top"
+                          />
+                        </Zoom>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              );
+
+            case "reels":
+              return <Reels key={key} block={block} reduced={reduced} />;
+
+            case "todo":
+              if (!showDrafts) return null;
+              return (
+                <aside
+                  key={key}
+                  className="rounded-2xl border-2 border-dashed border-amber-500/60 bg-amber-50 p-8 text-amber-900 md:p-10"
+                >
+                  <p className="text-xs font-medium uppercase tracking-[0.2em]">
+                    Draft · hidden on the live site
+                  </p>
+                  <p className="mt-3 font-serif text-2xl">{block.title}</p>
+                  <p className="mt-2 max-w-2xl text-sm leading-relaxed md:text-base">
+                    {block.note}
+                  </p>
+                </aside>
+              );
+
+            default:
+              return null;
+          }
+        })}
+      </div>
     </ZoomContext.Provider>
   );
 }
@@ -390,7 +404,7 @@ function Reels({
           else video.pause();
         }
       },
-      { threshold: 0.5 }
+      { threshold: 0.5 },
     );
     refs.current.forEach((v) => v && observer.observe(v));
     return () => observer.disconnect();
@@ -454,7 +468,9 @@ function Reels({
                   className="absolute bottom-2 right-2 inline-flex min-h-11 min-w-11 items-center justify-center rounded-full bg-black/55 px-3 text-xs font-medium text-white backdrop-blur transition-colors hover:bg-black/75 md:bottom-3 md:right-3"
                 >
                   <SoundIcon on={audible === i} />
-                  <span className="ml-1.5 hidden md:inline">{audible === i ? "Sound on" : "Sound"}</span>
+                  <span className="ml-1.5 hidden md:inline">
+                    {audible === i ? "Sound on" : "Sound"}
+                  </span>
                 </button>
               )}
             </div>
@@ -470,7 +486,17 @@ function Reels({
 
 function SoundIcon({ on }: { on: boolean }) {
   return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+    >
       <path d="M11 5 6 9H3v6h3l5 4z" />
       {on ? (
         <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" />
@@ -482,15 +508,7 @@ function SoundIcon({ on }: { on: boolean }) {
 }
 
 /** A screenshot on the neutral stage, or bare when it is its own composition. */
-function Shot({
-  image,
-  framed,
-  sizes,
-}: {
-  image: BlockImage;
-  framed: boolean;
-  sizes: string;
-}) {
+function Shot({ image, framed, sizes }: { image: BlockImage; framed: boolean; sizes: string }) {
   const img = (
     <Zoom src={image.src} alt={image.alt}>
       <Image

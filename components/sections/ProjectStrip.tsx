@@ -138,9 +138,7 @@ export default function ProjectStrip({ cards }: { cards: StripCard[] }) {
           <h3 className="font-serif text-3xl font-normal tracking-[-0.01em] md:text-[2.5rem]">
             More to explore
           </h3>
-          <p className="mt-2 text-sm text-muted">
-            An ever-moving collection of things I’ve made.
-          </p>
+          <p className="mt-2 text-sm text-muted">An ever-moving collection of things I’ve made.</p>
         </div>
         <div className="flex items-center gap-4">
           <Link
@@ -224,15 +222,13 @@ export default function ProjectStrip({ cards }: { cards: StripCard[] }) {
                       className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                     />
                   </div>
-                  <p className="mt-3 text-sm font-medium tracking-tight">
-                    {card.name}
-                  </p>
+                  <p className="mt-3 text-sm font-medium tracking-tight">{card.name}</p>
                   <p className="mt-0.5 text-[11px] uppercase tracking-[0.14em] text-muted">
                     {card.category}
                   </p>
                 </Link>
               </li>
-            ))
+            )),
           )}
           {/* Trailing gap so the second copy ends exactly one step later,
               keeping both copies equal in width. In the finite list it

@@ -8,7 +8,18 @@ export const metadata = {
   description:
     "Small, cozy web games designed and built by Parastoo Sadeghi. Play them free on your phone or computer: Knock It Off and KLOX.",
   alternates: { canonical: "/games" },
-  openGraph: { title: "Games · Parastoo Sadeghi", url: "/games", images: [{ url: "/images/games/knock-it-off-v2.jpg", width: 1200, height: 900, alt: "Knock It Off poster: an orange cat on a counter nudging a mug off the edge" }] },
+  openGraph: {
+    title: "Games · Parastoo Sadeghi",
+    url: "/games",
+    images: [
+      {
+        url: "/images/games/knock-it-off-v2.jpg",
+        width: 1200,
+        height: 900,
+        alt: "Knock It Off poster: an orange cat on a counter nudging a mug off the edge",
+      },
+    ],
+  },
 };
 
 const unoptimized = process.env.NODE_ENV !== "production";
@@ -30,7 +41,8 @@ export default function GamesPage() {
           </div>
 
           <p className="mt-6 max-w-[560px] text-base leading-relaxed text-muted md:text-lg">
-            Small, cozy games I design and build on the side. They play in your browser, on a phone or a computer.
+            Small, cozy games I design and build on the side. They play in your browser, on a phone
+            or a computer.
           </p>
 
           <section aria-label="Play now" className="mt-12 md:mt-16">
@@ -57,17 +69,30 @@ export default function GamesPage() {
                     </div>
                     <div className="mt-3 flex items-start justify-between gap-4">
                       <div className="min-w-0">
-                        <h3 className="text-base font-medium tracking-tight md:text-lg">{g.name}</h3>
+                        <h3 className="text-base font-medium tracking-tight md:text-lg">
+                          {g.name}
+                        </h3>
                         <p className="mt-0.5 text-[11px] uppercase tracking-[0.14em] text-muted">
                           {g.category} · {g.year}
                         </p>
-                        <p className="mt-2 max-w-[460px] text-sm leading-relaxed text-muted">{g.tagline}</p>
+                        <p className="mt-2 max-w-[460px] text-sm leading-relaxed text-muted">
+                          {g.tagline}
+                        </p>
                       </div>
                       <span
                         aria-hidden
                         className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-foreground/20 transition-[background-color,border-color,color] duration-300 group-hover:border-[#DB2777] group-hover:bg-[#DB2777] group-hover:text-white"
                       >
-                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <svg
+                          width="11"
+                          height="11"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
                           <path d="M7 17 17 7M8 7h9v9" />
                         </svg>
                       </span>

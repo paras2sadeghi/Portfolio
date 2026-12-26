@@ -22,7 +22,6 @@ const unoptimized = process.env.NODE_ENV !== "production";
 
 export default function AboutPage() {
   const pageRef = useRef<HTMLElement | null>(null);
-  const reduced = useReducedMotion();
 
   // One-time fade-up for each [data-reveal] block. IntersectionObserver, so
   // nothing can be left hidden by a stale scroll measurement; content is
@@ -45,8 +44,13 @@ export default function AboutPage() {
           {
             yPercent: 4,
             ease: "none",
-            scrollTrigger: { trigger: layer.parentElement, start: "top bottom", end: "bottom top", scrub: true },
-          }
+            scrollTrigger: {
+              trigger: layer.parentElement,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: true,
+            },
+          },
         );
       });
     }, page);
@@ -56,11 +60,11 @@ export default function AboutPage() {
           if (!entry.isIntersecting) continue;
           io.unobserve(entry.target);
           ctx.add(() =>
-            gsap.to(entry.target, { y: 0, autoAlpha: 1, duration: 1, ease: "power3.out" })
+            gsap.to(entry.target, { y: 0, autoAlpha: 1, duration: 1, ease: "power3.out" }),
           );
         }
       },
-      { rootMargin: "0px 0px -10% 0px" }
+      { rootMargin: "0px 0px -10% 0px" },
     );
     blocks.forEach((b) => io.observe(b));
     return () => {
@@ -83,12 +87,12 @@ export default function AboutPage() {
               </em>
             </h1>
             <Body className="mt-4 md:mt-8">
-              Hi, I’m Parastoo, a product designer in Vancouver, making things that
-              work, look beautiful and feel human.
+              Hi, I’m Parastoo, a product designer in Vancouver, making things that work, look
+              beautiful and feel human.
             </Body>
             <Body>
-              I think in pictures. Even sounds and feelings turn into images in my
-              head. It’s a pretty interesting place in there.
+              I think in pictures. Even sounds and feelings turn into images in my head. It’s a
+              pretty interesting place in there.
             </Body>
           </div>
           <div data-reveal className="lg:col-span-5">
@@ -97,8 +101,14 @@ export default function AboutPage() {
               aspect="aspect-[4/3] md:aspect-[3/4]"
               priority
               slides={[
-                { src: "/images/about/umbrella-looking-back.webp", alt: "Parastoo Sadeghi under a clear umbrella on a rainy street at night, looking back at the camera" },
-                { src: "/images/about/umbrella-profile.webp", alt: "Parastoo Sadeghi in profile under a clear umbrella, street lights glowing behind her" },
+                {
+                  src: "/images/about/umbrella-looking-back.webp",
+                  alt: "Parastoo Sadeghi under a clear umbrella on a rainy street at night, looking back at the camera",
+                },
+                {
+                  src: "/images/about/umbrella-profile.webp",
+                  alt: "Parastoo Sadeghi in profile under a clear umbrella, street lights glowing behind her",
+                },
               ]}
             />
           </div>
@@ -114,14 +124,12 @@ export default function AboutPage() {
               Film school, a startup, <Accent>then design.</Accent>
             </Heading>
             <Body>
-              I grew up in Iran, fixing things around the house (and breaking a
-              few). I studied filmmaking, because I wanted to tell stories that
-              make people feel something.
+              I grew up in Iran, fixing things around the house (and breaking a few). I studied
+              filmmaking, because I wanted to tell stories that make people feel something.
             </Body>
             <Body>
-              Then I worked as a UX and content writer, and founded a startup of
-              my own. The part I loved most was shaping the product, so that’s
-              where I went.
+              Then I worked as a UX and content writer, and founded a startup of my own. The part I
+              loved most was shaping the product, so that’s where I went.
             </Body>
             <Body>
               Now I design and code in Canada.{" "}
@@ -137,9 +145,7 @@ export default function AboutPage() {
               width={1448}
               height={1086}
             />
-            <p className="mt-3 text-sm text-muted">
-              Me, very early on. Already building things.
-            </p>
+            <p className="mt-3 text-sm text-muted">Me, very early on. Already building things.</p>
           </div>
         </div>
       </Chapter>
@@ -153,9 +159,7 @@ export default function AboutPage() {
             <Heading>
               A bit of <Accent>everything.</Accent>
             </Heading>
-            <Body>
-              Web and mobile, B2B and consumer, from the first idea to shipped.
-            </Body>
+            <Body>Web and mobile, B2B and consumer, from the first idea to shipped.</Body>
           </div>
           <div data-reveal className="lg:col-span-6 lg:col-start-7 lg:pt-10">
             <p className="font-serif text-[1.5rem] leading-[1.35] md:text-[2.1rem] md:leading-[1.3]">
@@ -172,9 +176,7 @@ export default function AboutPage() {
                 </span>
               ))}
             </p>
-            <p className="mt-5 text-sm leading-relaxed text-muted md:mt-8">
-              {SKILLS.join(" · ")}
-            </p>
+            <p className="mt-5 text-sm leading-relaxed text-muted md:mt-8">{SKILLS.join(" · ")}</p>
           </div>
         </div>
       </Chapter>
@@ -192,14 +194,12 @@ export default function AboutPage() {
               Chaos? <Accent>Surprisingly, I’m pretty good at it.</Accent>
             </h2>
             <Body>
-              Give me a tricky problem or a deadline that’s getting uncomfortably
-              close, and something clicks. I focus, connect the dots and get it
-            done.
+              Give me a tricky problem or a deadline that’s getting uncomfortably close, and
+              something clicks. I focus, connect the dots and get it done.
             </Body>
             <Body className="mb-0">
-              I was diagnosed with ADHD, and it’s part of how I work. On an
-              ordinary Tuesday, a tiny visual detail can take all afternoon. When
-              it really matters, I hyperfocus.
+              I was diagnosed with ADHD, and it’s part of how I work. On an ordinary Tuesday, a tiny
+              visual detail can take all afternoon. When it really matters, I hyperfocus.
             </Body>
           </div>
           <figure className="md:col-span-5">
@@ -228,11 +228,34 @@ export default function AboutPage() {
               label="Photos from Parastoo's life outside work"
               aspect="aspect-[4/3] md:aspect-[4/5]"
               slides={[
-                { src: "/images/about/door-reflection.webp", alt: "Parastoo Sadeghi’s reflection in the window of an old wooden door, taking a photo of herself, a painted mural behind her", caption: "Portrait of the artist as a door." },
-                { src: "/images/about/lake-louise.webp", alt: "Parastoo Sadeghi sitting on a boulder at turquoise Lake Louise, mountains and a glacier ahead", caption: "Where I steal my colour palettes." },
-                { src: "/images/about/night-city.webp", alt: "Parastoo Sadeghi leaning on a stone railing downtown at night, laughing at the camera, city towers lit up behind her", caption: "Night mode: on.", position: "50% 60%" },
-                { src: "/images/about/library.webp", alt: "Parastoo Sadeghi in a sunlit library, reaching for a book on a high shelf", caption: "One more book. It’s never one.", position: "50% 40%" },
-                { src: "/images/about/reading-ledge.webp", alt: "Reading a book on the edge of a high stone balustrade, sneakers up, an old town and its bell tower below", caption: "Reading at a height, for the drama.", position: "50% 100%" },
+                {
+                  src: "/images/about/door-reflection.webp",
+                  alt: "Parastoo Sadeghi’s reflection in the window of an old wooden door, taking a photo of herself, a painted mural behind her",
+                  caption: "Portrait of the artist as a door.",
+                },
+                {
+                  src: "/images/about/lake-louise.webp",
+                  alt: "Parastoo Sadeghi sitting on a boulder at turquoise Lake Louise, mountains and a glacier ahead",
+                  caption: "Where I steal my colour palettes.",
+                },
+                {
+                  src: "/images/about/night-city.webp",
+                  alt: "Parastoo Sadeghi leaning on a stone railing downtown at night, laughing at the camera, city towers lit up behind her",
+                  caption: "Night mode: on.",
+                  position: "50% 60%",
+                },
+                {
+                  src: "/images/about/library.webp",
+                  alt: "Parastoo Sadeghi in a sunlit library, reaching for a book on a high shelf",
+                  caption: "One more book. It’s never one.",
+                  position: "50% 40%",
+                },
+                {
+                  src: "/images/about/reading-ledge.webp",
+                  alt: "Reading a book on the edge of a high stone balustrade, sneakers up, an old town and its bell tower below",
+                  caption: "Reading at a height, for the drama.",
+                  position: "50% 100%",
+                },
               ]}
             />
           </div>
@@ -242,13 +265,11 @@ export default function AboutPage() {
               Off the clock, <Accent>still making things.</Accent>
             </Heading>
             <Body>
-              I write music, paint and read way too many books. The library is my
-              happy place.
+              I write music, paint and read way too many books. The library is my happy place.
             </Body>
             <Body>
-              Half of me wants a loud dinner table with too many friends. The
-              other half wants a trail with zero signal. I’ve stopped choosing;
-              I just pack snacks for both.
+              Half of me wants a loud dinner table with too many friends. The other half wants a
+              trail with zero signal. I’ve stopped choosing; I just pack snacks for both.
             </Body>
             <Body>
               Not everything I make needs a purpose.{" "}
@@ -299,8 +320,8 @@ export default function AboutPage() {
               <em className="italic text-[#8EC9FF]">Some become songs.</em>
             </h2>
             <p className="mb-4 mt-3 max-w-[30rem] text-[0.9375rem] leading-[1.6] text-white/70 md:mb-8 md:mt-5 md:text-base md:leading-relaxed">
-              I make music as PARAX, mostly late at night. Bluebell is out now.
-              The rest of the time, trip hop, techno and metal are on repeat.
+              I make music as PARAX, mostly late at night. Bluebell is out now. The rest of the
+              time, trip hop, techno and metal are on repeat.
             </p>
             {/* Spotify's own player, lazy-loaded so it costs nothing until
                 the panel is near. */}
@@ -322,7 +343,18 @@ export default function AboutPage() {
               <span className="border-b border-white/30 pb-0.5 transition-colors group-hover:border-[#8EC9FF]">
                 PARAX on Spotify
               </span>
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="transition-transform group-hover:-translate-y-px group-hover:translate-x-px">
+              <svg
+                width="11"
+                height="11"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden
+                className="transition-transform group-hover:-translate-y-px group-hover:translate-x-px"
+              >
                 <path d="M7 17 17 7M8 7h9v9" />
               </svg>
               <span className="sr-only">(opens in a new tab)</span>
@@ -340,8 +372,8 @@ export default function AboutPage() {
               Becoming a design engineer. <Accent>One app at a time.</Accent>
             </Heading>
             <Body>
-              I design end to end, from the first idea and early prototypes all
-              the way to the finished product.
+              I design end to end, from the first idea and early prototypes all the way to the
+              finished product.
             </Body>
             <Body>
               Now I’m learning new languages and building apps from scratch.{" "}
@@ -360,19 +392,17 @@ export default function AboutPage() {
               </strong>
             </Body>
             <ul className="mt-5 hidden flex-wrap gap-2 md:mt-8 md:block md:border-t md:border-foreground/10">
-              {["Product design", "Design engineering", "Game experiences"].map(
-                (item, i) => (
-                  <li
-                    key={item}
-                    className="flex items-baseline gap-2 rounded-full border border-foreground/15 px-3 py-1.5 text-sm md:gap-4 md:rounded-none md:border-0 md:border-b md:border-foreground/10 md:px-0 md:py-4"
-                  >
-                    <span className={`text-sm tabular-nums ${PINK}`}>
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <span className="md:text-base">{item}</span>
-                  </li>
-                )
-              )}
+              {["Product design", "Design engineering", "Game experiences"].map((item, i) => (
+                <li
+                  key={item}
+                  className="flex items-baseline gap-2 rounded-full border border-foreground/15 px-3 py-1.5 text-sm md:gap-4 md:rounded-none md:border-0 md:border-b md:border-foreground/10 md:px-0 md:py-4"
+                >
+                  <span className={`text-sm tabular-nums ${PINK}`}>
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="md:text-base">{item}</span>
+                </li>
+              ))}
             </ul>
           </div>
           <div data-reveal className="lg:order-1 lg:col-span-6">
@@ -381,8 +411,16 @@ export default function AboutPage() {
               aspect="aspect-[3/2]"
               parallax={false}
               slides={[
-                { src: "/images/about/web-summit.webp", alt: "Parastoo Sadeghi sitting cross-legged on a giant laptop keyboard at the Dell Dream Desk, Web Summit Vancouver 2026", caption: "Web Summit Vancouver 2026, where I was on the backstage team." },
-                { src: "/images/about/web-summit-team.webp", alt: "Parastoo Sadeghi with five teammates in purple volunteer shirts, standing behind the giant Web Summit Vancouver sign", caption: "With the team at Web Summit Vancouver." },
+                {
+                  src: "/images/about/web-summit.webp",
+                  alt: "Parastoo Sadeghi sitting cross-legged on a giant laptop keyboard at the Dell Dream Desk, Web Summit Vancouver 2026",
+                  caption: "Web Summit Vancouver 2026, where I was on the backstage team.",
+                },
+                {
+                  src: "/images/about/web-summit-team.webp",
+                  alt: "Parastoo Sadeghi with five teammates in purple volunteer shirts, standing behind the giant Web Summit Vancouver sign",
+                  caption: "With the team at Web Summit Vancouver.",
+                },
               ]}
             />
           </div>
@@ -404,7 +442,13 @@ const DESIGNED = [
   { area: "consumer apps", example: "Audio Twin Finder", href: "/work/audio-twin" },
   { area: "design systems", example: "Safes Family", href: "/work/safes-family" },
 ];
-const SKILLS = ["Product strategy", "UX research", "Interaction design", "Prototyping", "Design systems"];
+const SKILLS = [
+  "Product strategy",
+  "UX research",
+  "Interaction design",
+  "Prototyping",
+  "Design systems",
+];
 
 /**
  * One chapter in the 1200px column. Chapters after the first open with a thin
@@ -457,7 +501,9 @@ function Accent({ children }: { children: ReactNode }) {
 
 function Body({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
-    <p className={`mb-3 max-w-[34rem] text-[0.9375rem] leading-[1.6] text-foreground/70 md:mb-4 md:text-[1.0625rem] md:leading-relaxed ${className}`}>
+    <p
+      className={`mb-3 max-w-[34rem] text-[0.9375rem] leading-[1.6] text-foreground/70 md:mb-4 md:text-[1.0625rem] md:leading-relaxed ${className}`}
+    >
       {children}
     </p>
   );
@@ -493,10 +539,7 @@ function Photo({
         data-parallax={parallax || undefined}
         className={`photo-grade block h-auto w-full ${parallax ? "scale-[1.1]" : ""}`}
       />
-      <span
-        aria-hidden
-        className="pointer-events-none absolute inset-4 border border-white/40"
-      />
+      <span aria-hidden className="pointer-events-none absolute inset-4 border border-white/40" />
     </figure>
   );
 }
@@ -546,7 +589,10 @@ function Slideshow({
       onBlur={() => setPaused(false)}
     >
       <figure className={`relative overflow-hidden bg-[#EFE8DF] ${aspect}`}>
-        <div data-parallax={parallax || undefined} className={parallax ? "absolute inset-x-0 -top-[5%] h-[110%]" : "absolute inset-0"}>
+        <div
+          data-parallax={parallax || undefined}
+          className={parallax ? "absolute inset-x-0 -top-[5%] h-[110%]" : "absolute inset-0"}
+        >
           {slides.map((slide, i) => (
             <Image
               key={slide.src}
@@ -565,13 +611,14 @@ function Slideshow({
           ))}
         </div>
         {overlay}
-        <span
-          aria-hidden
-          className="pointer-events-none absolute inset-4 border border-white/40"
-        />
+        <span aria-hidden className="pointer-events-none absolute inset-4 border border-white/40" />
       </figure>
       <div className="mt-3 flex items-center justify-between gap-4">
-        <p key={index} className="min-h-5 animate-[fadeIn_1.4s_ease-in-out] text-sm text-muted" aria-live="polite">
+        <p
+          key={index}
+          className="min-h-5 animate-[fadeIn_1.4s_ease-in-out] text-sm text-muted"
+          aria-live="polite"
+        >
           {caption ?? ""}
         </p>
         <div className="flex">
@@ -586,7 +633,9 @@ function Slideshow({
             >
               <span
                 className={`block h-1.5 rounded-full transition-all duration-300 ${
-                  i === index ? "w-5 bg-[#DB2777]" : "w-1.5 bg-foreground/25 group-hover:bg-foreground/50"
+                  i === index
+                    ? "w-5 bg-[#DB2777]"
+                    : "w-1.5 bg-foreground/25 group-hover:bg-foreground/50"
                 }`}
               />
             </button>
@@ -722,7 +771,7 @@ function MagicClip({
           v.pause();
         }
       },
-      { threshold: 0.25 }
+      { threshold: 0.25 },
     );
     io.observe(v);
     return () => {
@@ -757,7 +806,11 @@ function MagicClip({
         preload="none"
         className="photo-grade absolute inset-0 h-full w-full object-cover object-[40%_30%]"
       />
-      <canvas ref={canvasRef} aria-hidden className="pointer-events-none absolute inset-0 h-full w-full" />
+      <canvas
+        ref={canvasRef}
+        aria-hidden
+        className="pointer-events-none absolute inset-0 h-full w-full"
+      />
     </>
   );
 }

@@ -6,9 +6,21 @@ import ContactSection from "@/components/sections/ContactSection";
 
 export const metadata = {
   title: "Contact",
-  description: "Get in touch with Parastoo Sadeghi, product designer in Vancouver. Open to new opportunities.",
+  description:
+    "Get in touch with Parastoo Sadeghi, product designer in Vancouver. Open to new opportunities.",
   alternates: { canonical: "/contact" },
-  openGraph: { title: "Contact Parastoo Sadeghi", url: "/contact", images: [{ url: "/opengraph-image.jpg", width: 1200, height: 630, alt: "Parastoo Sadeghi, product designer in Vancouver" }] },
+  openGraph: {
+    title: "Contact Parastoo Sadeghi",
+    url: "/contact",
+    images: [
+      {
+        url: "/opengraph-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Parastoo Sadeghi, product designer in Vancouver",
+      },
+    ],
+  },
 };
 
 export default function ContactRoute() {

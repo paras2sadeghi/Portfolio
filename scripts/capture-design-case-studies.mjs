@@ -25,8 +25,7 @@ fs.mkdirSync(outputDir, { recursive: true });
 const browser = await chromium.launch({
   headless: true,
   executablePath:
-    process.env.CHROME_PATH ||
-    "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    process.env.CHROME_PATH || "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
 });
 const page = await browser.newPage({ viewport: { width: 1440, height: 960 } });
 

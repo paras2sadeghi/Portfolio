@@ -80,7 +80,8 @@ export default function Cursor() {
           marginLeft: -17,
           marginTop: -17,
           transform: "translate(-100px, -100px)",
-          transition: "width 300ms cubic-bezier(0.16,1,0.3,1), height 300ms cubic-bezier(0.16,1,0.3,1), margin 300ms cubic-bezier(0.16,1,0.3,1), background-color 300ms ease",
+          transition:
+            "width 300ms cubic-bezier(0.16,1,0.3,1), height 300ms cubic-bezier(0.16,1,0.3,1), margin 300ms cubic-bezier(0.16,1,0.3,1), background-color 300ms ease",
           ...(active
             ? {
                 width: 58,

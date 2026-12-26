@@ -8,13 +8,7 @@ import { EASE } from "@/lib/motion";
  * The long expo-out curve is what separates this from a generic fade-in.
  * Falls back to a static render for reduced-motion users.
  */
-export default function Reveal({
-  children,
-  className = "",
-  delay = 0,
-  y = 30,
-  duration = 1,
-}) {
+export default function Reveal({ children, className = "", delay = 0, y = 30, duration = 1 }) {
   const reduce = useReducedMotion();
 
   if (reduce) {

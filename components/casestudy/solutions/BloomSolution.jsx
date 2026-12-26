@@ -8,7 +8,9 @@ export default function BloomSolution() {
           <div className="cs-app-h1">Evening, Sara</div>
           <div className="cs-app-sub">Your check-in stays private, always</div>
           <div className="cs-glass-panel">
-            <div style={{ fontSize: "0.85rem", fontWeight: 500 }}>How&apos;s your energy today?</div>
+            <div style={{ fontSize: "0.85rem", fontWeight: 500 }}>
+              How&apos;s your energy today?
+            </div>
             <div className="cs-mood-row">
               <div className="cs-mood-dot">😔</div>
               <div className="cs-mood-dot">😕</div>
@@ -30,12 +32,22 @@ export default function BloomSolution() {
         </Phone>
       </ScreenCol>
 
-      <ScreenCol title="Privacy explainer" desc="Trust made visible and structural, not just promised in a policy page.">
+      <ScreenCol
+        title="Privacy explainer"
+        desc="Trust made visible and structural, not just promised in a policy page."
+      >
         <Phone activeTab={1}>
           <div className="cs-app-h1">Your privacy</div>
           <div className="cs-app-sub">What your manager can and can&apos;t see</div>
           <div className="cs-glass-panel">
-            <div style={{ fontSize: "0.8rem", fontWeight: 600, marginBottom: "6px", color: "var(--cs-accent)" }}>
+            <div
+              style={{
+                fontSize: "0.8rem",
+                fontWeight: 600,
+                marginBottom: "6px",
+                color: "var(--cs-accent)",
+              }}
+            >
               ✓ Never visible
             </div>
             <div style={{ fontSize: "0.76rem", color: "var(--cs-ink-dim)", fontWeight: 300 }}>
@@ -51,7 +63,8 @@ export default function BloomSolution() {
             </div>
           </div>
           <div className="cs-quote-card">
-            &ldquo;Knowing no one sees my answer alone is the only reason I actually tell the truth.&rdquo;
+            &ldquo;Knowing no one sees my answer alone is the only reason I actually tell the
+            truth.&rdquo;
           </div>
         </Phone>
       </ScreenCol>
@@ -72,7 +85,14 @@ export default function BloomSolution() {
           </div>
           <div className="cs-glass-panel">
             <div style={{ fontSize: "0.8rem", fontWeight: 600 }}>Suggested nudge</div>
-            <div style={{ fontSize: "0.74rem", color: "var(--cs-ink-dim)", marginTop: "4px", fontWeight: 300 }}>
+            <div
+              style={{
+                fontSize: "0.74rem",
+                color: "var(--cs-ink-dim)",
+                marginTop: "4px",
+                fontWeight: 300,
+              }}
+            >
               Consider a lighter Thursday — energy has trended low twice this month.
             </div>
           </div>

@@ -10,10 +10,7 @@ interface NormalFillMagneticLinkProps {
 }
 
 /** Dennis `center-grid-btn-home` — `btn btn-normal` + magnetic + `btn-fill`. */
-export default function NormalFillMagneticLink({
-  href,
-  count,
-}: NormalFillMagneticLinkProps) {
+export default function NormalFillMagneticLink({ href, count }: NormalFillMagneticLinkProps) {
   const reduced = useReducedMotion();
   const ref = useMagnetic<HTMLAnchorElement>({
     strength: 0.25,

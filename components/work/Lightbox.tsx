@@ -60,6 +60,8 @@ export default function Lightbox({
   const image = index === null ? null : images[index];
   const tall = image ? image.height > image.width : false;
 
+  // Clicking the dark backdrop closes it. Keyboards have Escape (built into <dialog>) and the Close button.
+  /* oxlint-disable jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */
   return (
     <dialog
       ref={ref}
@@ -112,7 +114,9 @@ export default function Lightbox({
             >
               <Arrow direction="left" className="h-4 w-4" />
             </button>
-            <p className="max-w-2xl text-center text-sm leading-relaxed text-white/80">{image.alt}</p>
+            <p className="max-w-2xl text-center text-sm leading-relaxed text-white/80">
+              {image.alt}
+            </p>
             <button
               type="button"
               onClick={() => onChange((index! + 1) % images.length)}

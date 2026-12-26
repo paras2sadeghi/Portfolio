@@ -51,7 +51,7 @@ export default function HeroSection() {
           ease: GSAP_EASE,
           stagger: 0.09,
           delay: 0.45,
-        }
+        },
       );
 
       // Parallax: image drifts upward and scales as the hero scrolls away.
@@ -70,7 +70,7 @@ export default function HeroSection() {
             end: "bottom top",
             scrub: true,
           },
-        }
+        },
       );
     }, section);
 
@@ -149,17 +149,18 @@ export default function HeroSection() {
         </div>
 
         {/* Static name (phones and reduced motion): complete and readable. */}
-        <div
-          aria-hidden
-          className="hero-name-static px-6 pb-6 md:px-10 md:pb-9"
-        >
+        <div aria-hidden className="hero-name-static px-6 pb-6 md:px-10 md:pb-9">
           {/* The gap between the words is a margin, not a space character: a
               plain space would render at the container's 16px size and vanish
               next to 8vw type. */}
-          <span className={`block text-[15.5vw] leading-[0.95] md:mr-[0.26em] md:inline md:text-[9.2vw] md:leading-none ${NAME_TYPE}`}>
+          <span
+            className={`block text-[15.5vw] leading-[0.95] md:mr-[0.26em] md:inline md:text-[9.2vw] md:leading-none ${NAME_TYPE}`}
+          >
             {FIRST_NAME}
           </span>
-          <span className={`inline-flex items-center whitespace-nowrap text-[15.5vw] leading-[0.95] md:text-[9.2vw] md:leading-none ${NAME_TYPE}`}>
+          <span
+            className={`inline-flex items-center whitespace-nowrap text-[15.5vw] leading-[0.95] md:text-[9.2vw] md:leading-none ${NAME_TYPE}`}
+          >
             {LAST_NAME}
             <FlowerMark className="ml-[0.25em] h-[0.16em] w-[0.16em]" />
           </span>
@@ -170,15 +171,8 @@ export default function HeroSection() {
 }
 
 /** A small brand-pink dot between repeats of the name, centred on the line. */
-function FlowerMark({
-  className = "mx-[0.45em] h-[0.16em] w-[0.16em]",
-}: {
-  className?: string;
-}) {
+function FlowerMark({ className = "mx-[0.45em] h-[0.16em] w-[0.16em]" }: { className?: string }) {
   return (
-    <span
-      aria-hidden
-      className={`inline-block shrink-0 rounded-full bg-[#EC4899] ${className}`}
-    />
+    <span aria-hidden className={`inline-block shrink-0 rounded-full bg-[#EC4899] ${className}`} />
   );
 }

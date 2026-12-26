@@ -28,7 +28,7 @@ async function main() {
     ({ chromium } = await import("playwright"));
   } catch {
     console.error(
-      "Install Playwright first: npm install -D playwright && npx playwright install chromium"
+      "Install Playwright first: npm install -D playwright && npx playwright install chromium",
     );
     process.exit(1);
   }
@@ -52,4 +52,4 @@ async function main() {
   await browser.close();
 }
 
-main();
+await main();

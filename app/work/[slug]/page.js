@@ -21,7 +21,14 @@ export async function generateMetadata({ params }) {
       title: `${project.name} · Parastoo Sadeghi`,
       description: project.caseStudy.headline,
       url,
-      images: [{ url: image, width: 1200, height: 630, alt: `${project.name}, designed by Parastoo Sadeghi` }],
+      images: [
+        {
+          url: image,
+          width: 1200,
+          height: 630,
+          alt: `${project.name}, designed by Parastoo Sadeghi`,
+        },
+      ],
     },
   };
 }

@@ -71,8 +71,14 @@ async function main() {
   fs.mkdirSync(outDir, { recursive: true });
   const browser = await chromium.launch();
 
-  const desktop = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 });
-  const desktopFull = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
+  const desktop = await browser.newContext({
+    viewport: { width: 1440, height: 900 },
+    deviceScaleFactor: 2,
+  });
+  const desktopFull = await browser.newContext({
+    viewport: { width: 1440, height: 900 },
+    deviceScaleFactor: 1,
+  });
   const phone = await browser.newContext({
     viewport: { width: 390, height: 844 },
     deviceScaleFactor: 3,
@@ -84,7 +90,9 @@ async function main() {
   try {
     await page.goto(START, { waitUntil: "domcontentloaded", timeout: 15000 });
   } catch {
-    console.error(`Couldn't open ${START}. Start the Flash site first (usually "npm run dev" in its folder).`);
+    console.error(
+      `Couldn't open ${START}. Start the Flash site first (usually "npm run dev" in its folder).`,
+    );
     process.exit(1);
   }
 
@@ -158,7 +166,11 @@ async function main() {
     const mob = await phone.newPage();
     await mob.goto(url, { waitUntil: "domcontentloaded" });
     await settle(mob);
-    await mob.screenshot({ path: path.join(outDir, `mobile-${name}.jpg`), type: "jpeg", quality: 85 });
+    await mob.screenshot({
+      path: path.join(outDir, `mobile-${name}.jpg`),
+      type: "jpeg",
+      quality: 85,
+    });
     await mob.close();
 
     notes.push({
@@ -180,11 +192,11 @@ async function main() {
     .readdirSync(outDir)
     .reduce((sum, f) => sum + fs.statSync(path.join(outDir, f)).size, 0);
   console.log(
-    `\nDone: ${notes.length} pages, ${(bytes / 1e6).toFixed(1)} MB in public/images/work/flash-ecom/`
+    `\nDone: ${notes.length} pages, ${(bytes / 1e6).toFixed(1)} MB in public/images/work/flash-ecom/`,
   );
   console.log(
-    'Next: git add public/images/work/flash-ecom && git commit -m "Add Flash site captures" && git push'
+    'Next: git add public/images/work/flash-ecom && git commit -m "Add Flash site captures" && git push',
   );
 }
 
-main();
+await main();

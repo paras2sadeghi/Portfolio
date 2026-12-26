@@ -53,7 +53,7 @@ export default function ParallaxImage({
           end: "bottom top",
           scrub: true,
         },
-      }
+      },
     );
 
     return () => {

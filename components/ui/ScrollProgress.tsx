@@ -32,7 +32,10 @@ export default function ScrollProgress() {
   }, []);
 
   return (
-    <div aria-hidden className="pointer-events-none fixed inset-x-0 top-12 z-[91] h-[2px] md:top-14">
+    <div
+      aria-hidden
+      className="pointer-events-none fixed inset-x-0 top-12 z-[91] h-[2px] md:top-14"
+    >
       <div
         ref={barRef}
         className="h-full origin-left bg-accent-pink"

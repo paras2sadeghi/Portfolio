@@ -16,22 +16,18 @@ export function GET() {
     `- [Contact](${SITE_URL}/contact): email and links`,
     "",
     "## Experience",
-    ...experience.map(
-      (e) => `- ${e.year}: ${e.role}, ${e.org}. ${e.evidence ?? e.detail}`
-    ),
+    ...experience.map((e) => `- ${e.year}: ${e.role}, ${e.org}. ${e.evidence ?? e.detail}`),
     "",
     "## Work",
     ...projects.map(
       (p) =>
-        `- [${p.name}](${SITE_URL}${workHref(p.slug)}): ${p.card.subtitle} (${p.discipline}, ${p.year})`
+        `- [${p.name}](${SITE_URL}${workHref(p.slug)}): ${p.card.subtitle} (${p.discipline}, ${p.year})`,
     ),
     "",
     "## Contact",
     `- Email: ${profile.email}`,
     `- LinkedIn: ${profile.linkedin}`,
-    ...(profile.resumeUrl
-      ? [`- [Résumé (PDF)](${SITE_URL}${profile.resumeUrl})`]
-      : []),
+    ...(profile.resumeUrl ? [`- [Résumé (PDF)](${SITE_URL}${profile.resumeUrl})`] : []),
     "",
   ];
 

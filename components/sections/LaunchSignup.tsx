@@ -24,7 +24,8 @@ export default function LaunchSignup() {
       setStatus("done");
       return;
     }
-    const email = String(data.get("email") ?? "").trim();
+    const field = data.get("email");
+    const email = typeof field === "string" ? field.trim() : "";
     if (email.length > 254 || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
       setStatus("invalid");
       return;
@@ -63,8 +64,8 @@ export default function LaunchSignup() {
           Coming to iPhone<span className="text-[#DB2777]">.</span>
         </h2>
         <p className="mt-4 max-w-[460px] text-base leading-relaxed text-muted">
-          Leave your email and I’ll tell you when the games land on the App Store. The cat would do it, but he
-          pushed the keyboard off the desk.
+          Leave your email and I’ll tell you when the games land on the App Store. The cat would do
+          it, but he pushed the keyboard off the desk.
         </p>
       </div>
 
@@ -104,13 +105,20 @@ export default function LaunchSignup() {
         <p
           id="launch-message"
           role="status"
-          className={status === "done" ? "font-serif text-2xl md:text-3xl" : "mt-3 min-h-5 text-sm text-[#BE185D]"}
+          className={
+            status === "done"
+              ? "font-serif text-2xl md:text-3xl"
+              : "mt-3 min-h-5 text-sm text-[#BE185D]"
+          }
         >
           {status === "done" ? "You’re on the list. See you on launch day!" : error}
         </p>
         <p id="launch-privacy" className="mt-3 max-w-[460px] text-xs leading-relaxed text-muted">
           Only used for the iPhone launch news, and kept with Supabase in the US. Want off the list?{" "}
-          <a href={`mailto:${profile.email}`} className="underline underline-offset-2 hover:text-foreground">
+          <a
+            href={`mailto:${profile.email}`}
+            className="underline underline-offset-2 hover:text-foreground"
+          >
             Email me
           </a>{" "}
           and I’ll delete it.

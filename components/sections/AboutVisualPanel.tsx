@@ -37,7 +37,7 @@ export default function AboutVisualPanel({
         if (entry.isIntersecting) video.play().catch(() => {});
         else video.pause();
       },
-      { threshold: 0.2 }
+      { threshold: 0.2 },
     );
     observer.observe(panel);
     return () => observer.disconnect();
@@ -60,7 +60,7 @@ export default function AboutVisualPanel({
             scale: 1.1,
             ease: "none",
             scrollTrigger: { trigger: panel, start: "top bottom", end: "bottom top", scrub: true },
-          }
+          },
         );
       }
       if (videoLayerRef.current) {
@@ -68,16 +68,12 @@ export default function AboutVisualPanel({
         gsap.fromTo(
           videoLayerRef.current,
           { yPercent: 0 },
-          { yPercent: -60, ease: "none", scrollTrigger: scrub }
+          { yPercent: -60, ease: "none", scrollTrigger: scrub },
         );
       }
       if (contentRef.current) {
         // A small rise only; the copy is always at full strength.
-        gsap.fromTo(
-          contentRef.current,
-          { y: 32 },
-          { y: 0, ease: "none", scrollTrigger: scrub }
-        );
+        gsap.fromTo(contentRef.current, { y: 32 }, { y: 0, ease: "none", scrollTrigger: scrub });
       }
     }, panel);
 
@@ -85,10 +81,7 @@ export default function AboutVisualPanel({
   }, [reduced]);
 
   return (
-    <div
-      ref={panelRef}
-      className="relative isolate overflow-hidden rounded-2xl text-foreground"
-    >
+    <div ref={panelRef} className="relative isolate overflow-hidden rounded-2xl text-foreground">
       {/* Warm stone, the tone of the posters' sets, with a soft light from
           the top left. The vine video is transparent, so the flowers sit on
           it the way they do in the photographs. */}

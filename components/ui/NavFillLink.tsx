@@ -23,13 +23,10 @@ export default function NavFillLink({
   const isHash = href.startsWith("#");
   // The link itself is a 44px-tall touch target on phones; the visible pill
   // inside it stays small and delicate.
-  const className =
-    "nav-btn-click group relative inline-flex h-11 items-center md:h-auto";
+  const className = "nav-btn-click group relative inline-flex h-11 items-center md:h-auto";
   const pillClass =
     "relative inline-flex h-7 items-center justify-center overflow-hidden rounded-full border px-3 text-xs font-medium transition-[border-color,color] duration-300 md:h-8 md:px-3.5 md:text-sm " +
-    (theme === "hero"
-      ? "border-white/25 text-white"
-      : "border-foreground/12 text-foreground");
+    (theme === "hero" ? "border-white/25 text-white" : "border-foreground/12 text-foreground");
 
   const fillClass =
     "btn-fill pointer-events-none absolute inset-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] " +
@@ -40,9 +37,7 @@ export default function NavFillLink({
 
   const labelClass =
     "relative z-10 transition-colors duration-300 " +
-    (theme === "hero"
-      ? "group-hover:text-ink"
-      : "group-hover:text-background") +
+    (theme === "hero" ? "group-hover:text-ink" : "group-hover:text-background") +
     (active ? (theme === "hero" ? " text-ink" : " text-background") : "");
 
   const inner = (

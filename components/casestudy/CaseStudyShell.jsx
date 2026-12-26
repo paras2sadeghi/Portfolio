@@ -71,9 +71,7 @@ export default function CaseStudyShell({ data, solution, next }) {
               ))}
             </div>
           </div>
-          {data.problem.footnote && (
-            <p className="cs-footnote">{data.problem.footnote}</p>
-          )}
+          {data.problem.footnote && <p className="cs-footnote">{data.problem.footnote}</p>}
         </div>
       </section>
 

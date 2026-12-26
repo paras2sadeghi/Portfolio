@@ -15,7 +15,14 @@ export const metadata = {
     url: "/about",
     firstName: "Parastoo",
     lastName: "Sadeghi",
-    images: [{ url: "/opengraph-image.jpg", width: 1200, height: 630, alt: "Parastoo Sadeghi, product designer in Vancouver" }],
+    images: [
+      {
+        url: "/opengraph-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Parastoo Sadeghi, product designer in Vancouver",
+      },
+    ],
   },
 };
 

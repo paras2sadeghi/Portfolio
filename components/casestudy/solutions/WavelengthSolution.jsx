@@ -34,7 +34,10 @@ export default function WavelengthSolution() {
         </Phone>
       </ScreenCol>
 
-      <ScreenCol title="Now playing" desc="Artwork dominates; glass controls recede so the visual is the reward.">
+      <ScreenCol
+        title="Now playing"
+        desc="Artwork dominates; glass controls recede so the visual is the reward."
+      >
         <Phone activeTab={1}>
           <div className="cs-album-art" />
           <div className="cs-track-row">
@@ -61,7 +64,10 @@ export default function WavelengthSolution() {
         </Phone>
       </ScreenCol>
 
-      <ScreenCol title="Queue" desc="Reorderable, but never the default view — mood browsing stays primary.">
+      <ScreenCol
+        title="Queue"
+        desc="Reorderable, but never the default view — mood browsing stays primary."
+      >
         <Phone activeTab={2}>
           <div className="cs-app-h1">Up next</div>
           <div className="cs-app-sub">Slow morning · 18 tracks left</div>

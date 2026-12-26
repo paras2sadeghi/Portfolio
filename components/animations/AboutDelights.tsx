@@ -12,7 +12,7 @@ import { useReducedMotion } from "@/hooks/useReducedMotion";
 function useCanvasLoop(
   draw: (ctx: CanvasRenderingContext2D, w: number, h: number, t: number) => void,
   setup: (w: number, h: number) => void,
-  enabled: boolean
+  enabled: boolean,
 ) {
   const ref = useRef<HTMLCanvasElement | null>(null);
   useEffect(() => {
@@ -52,7 +52,7 @@ function useCanvasLoop(
       io.disconnect();
     };
     // draw/setup are stable closures over refs inside each component
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // oxlint-disable-next-line react/exhaustive-deps
   }, [enabled]);
   return ref;
 }
@@ -60,7 +60,9 @@ function useCanvasLoop(
 /** Slowly drifting, twinkling stars for the night-blue Listen panel. */
 export function StarField() {
   const reduced = useReducedMotion();
-  const stars = useRef<{ x: number; y: number; r: number; tw: number; ph: number; vx: number; blue: boolean }[]>([]);
+  const stars = useRef<
+    { x: number; y: number; r: number; tw: number; ph: number; vx: number; blue: boolean }[]
+  >([]);
   const ref = useCanvasLoop(
     (ctx, w, h, t) => {
       ctx.clearRect(0, 0, w, h);
@@ -86,14 +88,10 @@ export function StarField() {
         blue: Math.random() < 0.35,
       }));
     },
-    !reduced
+    !reduced,
   );
   if (reduced) return null;
   return (
-    <canvas
-      ref={ref}
-      aria-hidden
-      className="pointer-events-none absolute inset-0 h-full w-full"
-    />
+    <canvas ref={ref} aria-hidden className="pointer-events-none absolute inset-0 h-full w-full" />
   );
 }

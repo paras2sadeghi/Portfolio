@@ -1,29 +1,18 @@
 "use client";
 
-import {
-  useEffect,
-  useRef,
-  type CSSProperties,
-  type RefObject,
-} from "react";
+import { useEffect, useRef, type CSSProperties, type RefObject } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
-type Placement =
-  | "top-right"
-  | "top-left"
-  | "bottom-right"
-  | "bottom-left"
-  | "center-right";
+type Placement = "top-right" | "top-left" | "bottom-right" | "bottom-left" | "center-right";
 
 const PLACEMENT: Record<Placement, string> = {
   "top-right": "right-0 top-0 -translate-y-[8%] translate-x-[12%]",
   "top-left": "left-0 top-0 -translate-y-[6%] -translate-x-[10%]",
   "bottom-right": "bottom-0 right-0 translate-y-[10%] translate-x-[8%]",
   "bottom-left": "bottom-0 left-0 translate-y-[12%] -translate-x-[14%]",
-  "center-right":
-    "right-0 top-1/2 -translate-y-[42%] translate-x-[18%]",
+  "center-right": "right-0 top-1/2 -translate-y-[42%] translate-x-[18%]",
 };
 
 interface BougainvilleaAccentProps {
@@ -67,7 +56,7 @@ export default function BougainvilleaAccent({
           video.pause();
         }
       },
-      { threshold: 0.08, rootMargin: "80px" }
+      { threshold: 0.08, rootMargin: "80px" },
     );
 
     observer.observe(video);
@@ -97,7 +86,7 @@ export default function BougainvilleaAccent({
           end: "bottom top",
           scrub: true,
         },
-      }
+      },
     );
 
     return () => {

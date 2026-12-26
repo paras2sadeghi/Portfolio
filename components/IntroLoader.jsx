@@ -20,6 +20,8 @@ export default function IntroLoader() {
   const [done, setDone] = useState(false);
 
   useLayoutEffect(() => {
+    // Must happen after hydration but before paint, so an extra render is intended here.
+    // oxlint-disable-next-line react/set-state-in-effect
     if (document.documentElement.classList.contains(SEEN_CLASS)) setDone(true);
   }, []);
 

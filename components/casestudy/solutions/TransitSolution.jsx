@@ -31,7 +31,10 @@ export default function TransitSolution() {
         </Phone>
       </ScreenCol>
 
-      <ScreenCol title="Route detail" desc="One instruction up top; the raw data stays available but secondary.">
+      <ScreenCol
+        title="Route detail"
+        desc="One instruction up top; the raw data stays available but secondary."
+      >
         <Phone activeTab={1}>
           <div className="cs-app-h1">Route 14</div>
           <div className="cs-app-sub">Elm St → Downtown Loop</div>
@@ -53,7 +56,10 @@ export default function TransitSolution() {
         </Phone>
       </ScreenCol>
 
-      <ScreenCol title="Alerts" desc="Reasons, not just red banners — restores trust instead of eroding it.">
+      <ScreenCol
+        title="Alerts"
+        desc="Reasons, not just red banners — restores trust instead of eroding it."
+      >
         <Phone activeTab={2}>
           <div className="cs-app-h1">Alerts</div>
           <div className="cs-app-sub">2 active on your routes</div>

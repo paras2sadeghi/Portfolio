@@ -73,7 +73,7 @@ export default function ProjectCaseStudy({ project }: { project: Project }) {
             duration: 1.05,
             ease: GSAP_EASE,
             scrollTrigger: { trigger: el, start: "top 88%", once: true },
-          }
+          },
         );
       });
     }, root);
@@ -90,9 +90,7 @@ export default function ProjectCaseStudy({ project }: { project: Project }) {
             key={m.label}
             className="border-t border-foreground/12 py-3.5 md:flex md:items-baseline md:justify-between md:gap-6"
           >
-            <dt className="text-[11px] uppercase tracking-[0.16em] text-muted">
-              {m.label}
-            </dt>
+            <dt className="text-[11px] uppercase tracking-[0.16em] text-muted">{m.label}</dt>
             <dd className="mt-1 text-sm font-medium md:mt-0 md:text-right md:text-base">
               {m.value}
             </dd>
@@ -178,16 +176,10 @@ export default function ProjectCaseStudy({ project }: { project: Project }) {
           />
         </div>
 
-        <div className="-mt-8 mb-16 md:hidden">
-          {details}
-        </div>
+        <div className="-mt-8 mb-16 md:hidden">{details}</div>
 
         {GLANCE[project.slug] && (
-          <section
-            data-cs-reveal
-            aria-label="In 30 seconds"
-            className="mb-20 md:mb-28"
-          >
+          <section data-cs-reveal aria-label="In 30 seconds" className="mb-20 md:mb-28">
             <p className="mb-4 text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
               In 30 seconds
             </p>
@@ -298,7 +290,7 @@ export default function ProjectCaseStudy({ project }: { project: Project }) {
               </Link>
             ) : (
               <span key={label} />
-            )
+            ),
           )}
         </nav>
       </div>

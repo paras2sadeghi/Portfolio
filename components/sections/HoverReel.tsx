@@ -30,7 +30,7 @@ export default function HoverReel({ frames, name }: { frames: string[]; name: st
           io.disconnect();
         }
       },
-      { rootMargin: "400px 0px" }
+      { rootMargin: "400px 0px" },
     );
     io.observe(tile);
     const enter = () => {

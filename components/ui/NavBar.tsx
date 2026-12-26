@@ -23,18 +23,11 @@ export default function NavBar() {
   const pathname = usePathname();
   const isHome = pathname === "/";
   const reduced = useReducedMotion();
-  const [pastHero, setPastHero] = useState(!isHome);
+  const [scrolledPastHero, setScrolledPastHero] = useState(false);
+  const pastHero = !isHome || scrolledPastHero;
 
   useEffect(() => {
-    if (!isHome) {
-      setPastHero(true);
-      return;
-    }
-
-    if (reduced) {
-      setPastHero(false);
-      return;
-    }
+    if (!isHome || reduced) return;
 
     // Triggered off the hero's own bottom edge, not the next section's, so
     // there is never a moment of white text on a white page.
@@ -46,11 +39,14 @@ export default function NavBar() {
     const trigger = ScrollTrigger.create({
       trigger: hero,
       start: "bottom 4.5rem",
-      onEnter: () => setPastHero(true),
-      onLeaveBack: () => setPastHero(false),
+      onEnter: () => setScrolledPastHero(true),
+      onLeaveBack: () => setScrolledPastHero(false),
     });
 
-    return () => trigger.kill();
+    return () => {
+      trigger.kill();
+      setScrolledPastHero(false);
+    };
   }, [isHome, reduced, pathname]);
 
   return (
@@ -85,28 +81,16 @@ export default function NavBar() {
 
         <nav aria-label="Primary" className="flex items-center">
           {/* Work goes to the full work page. */}
-          <NavItem
-            href="/work"
-            active={pathname.startsWith("/work")}
-            solid={pastHero}
-          >
+          <NavItem href="/work" active={pathname.startsWith("/work")} solid={pastHero}>
             Work
           </NavItem>
-          <NavItem
-            href="/about"
-            active={pathname.startsWith("/about")}
-            solid={pastHero}
-          >
+          <NavItem href="/about" active={pathname.startsWith("/about")} solid={pastHero}>
             About
           </NavItem>
           {/* Games index (the games themselves play at game.parastoo.studio);
               hidden only on the narrowest phones, where the bar has no room. */}
           <span className="contents max-[374px]:hidden">
-            <NavItem
-              href="/games"
-              active={pathname.startsWith("/games")}
-              solid={pastHero}
-            >
+            <NavItem href="/games" active={pathname.startsWith("/games")} solid={pastHero}>
               Games
             </NavItem>
           </span>
@@ -117,12 +101,7 @@ export default function NavBar() {
               Résumé
             </NavItem>
           )}
-          <NavItem
-            href="/contact"
-            cta
-            active={pathname.startsWith("/contact")}
-            solid={pastHero}
-          >
+          <NavItem href="/contact" cta active={pathname.startsWith("/contact")} solid={pastHero}>
             <span className="inline-flex items-center gap-1">
               Let’s talk <Arrow className="h-[0.8em] w-[0.8em]" />
             </span>
@@ -197,13 +176,7 @@ function NavItem({
 
   if (external) {
     return (
-      <a
-        href={href}
-        target="_blank"
-        rel="noreferrer"
-        className={className}
-        onClick={onClick}
-      >
+      <a href={href} target="_blank" rel="noreferrer" className={className} onClick={onClick}>
         {inner}
       </a>
     );

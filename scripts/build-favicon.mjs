@@ -31,5 +31,7 @@ if (pngToIco) {
   writeFileSync("app/favicon.ico", buf);
   console.log("wrote app/favicon.ico");
 } else {
-  console.log("png-to-ico not installed, skipping .ico (PNG favicons are sufficient for modern browsers)");
+  console.log(
+    "png-to-ico not installed, skipping .ico (PNG favicons are sufficient for modern browsers)",
+  );
 }

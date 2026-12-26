@@ -37,7 +37,9 @@ export function posterFor(project: {
 
 /** "Concept · B2B SaaS" -> "Concept / B2B SaaS". */
 export function categoryLine(discipline?: string) {
-  return String(discipline ?? "").split(" · ").join(" / ");
+  return String(discipline ?? "")
+    .split(" · ")
+    .join(" / ");
 }
 
 /** "Concept · B2B SaaS" -> "B2B SaaS": the short label for strip cards. */

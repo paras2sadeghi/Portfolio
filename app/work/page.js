@@ -9,7 +9,18 @@ export const metadata = {
   description:
     "Product design case studies by Parastoo Sadeghi: Flash Pharmacy, Audio Twin Finder, Life360, Safes Family and more, from shipped products to self-initiated explorations.",
   alternates: { canonical: "/work" },
-  openGraph: { title: "Work · Parastoo Sadeghi", url: "/work", images: [{ url: "/opengraph-image.jpg", width: 1200, height: 630, alt: "Parastoo Sadeghi, product designer in Vancouver" }] },
+  openGraph: {
+    title: "Work · Parastoo Sadeghi",
+    url: "/work",
+    images: [
+      {
+        url: "/opengraph-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Parastoo Sadeghi, product designer in Vancouver",
+      },
+    ],
+  },
 };
 
 const unoptimized = process.env.NODE_ENV !== "production";
@@ -50,8 +61,7 @@ function Group({ title, projects, first = false }) {
   return (
     <section aria-label={title} className={first ? "mt-10 md:mt-12" : "mt-20 md:mt-28"}>
       <h2 className="mb-6 text-[11px] font-medium uppercase tracking-[0.16em] text-[#DB2777]">
-        {title}{" "}
-        <span className="text-muted">({String(projects.length).padStart(2, "0")})</span>
+        {title} <span className="text-muted">({String(projects.length).padStart(2, "0")})</span>
       </h2>
       <ul className="grid gap-x-3 gap-y-12 md:grid-cols-2">
         {projects.map((p, i) => (
@@ -70,9 +80,7 @@ function Group({ title, projects, first = false }) {
               </div>
               <div className="mt-3 flex items-start justify-between gap-4">
                 <div className="min-w-0">
-                  <h3 className="text-base font-medium tracking-tight md:text-lg">
-                    {p.name}
-                  </h3>
+                  <h3 className="text-base font-medium tracking-tight md:text-lg">{p.name}</h3>
                   <p className="mt-0.5 text-[11px] uppercase tracking-[0.14em] text-muted">
                     {shortCategory(p.discipline)} · {p.year}
                   </p>
@@ -81,7 +89,16 @@ function Group({ title, projects, first = false }) {
                   aria-hidden
                   className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-foreground/20 transition-[background-color,border-color,color] duration-300 group-hover:border-[#DB2777] group-hover:bg-[#DB2777] group-hover:text-white"
                 >
-                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <svg
+                    width="11"
+                    height="11"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
                     <path d="M7 17 17 7M8 7h9v9" />
                   </svg>
                 </span>

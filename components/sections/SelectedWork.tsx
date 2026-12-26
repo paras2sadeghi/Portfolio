@@ -3,12 +3,7 @@ import Link from "next/link";
 import HoverReel from "@/components/sections/HoverReel";
 import ProjectStrip from "@/components/sections/ProjectStrip";
 import SelectedWorkMotion from "@/components/sections/SelectedWorkMotion";
-import {
-  conceptProjects,
-  getProject,
-  shippedProjects,
-  workHref,
-} from "@/lib/projects";
+import { conceptProjects, getProject, shippedProjects, workHref } from "@/lib/projects";
 import { categoryLine, posterFor, shortCategory } from "@/lib/posters";
 
 /**
@@ -33,7 +28,7 @@ const FEATURED = ["flash-pharmacy", "audio-twin", "life360", "safes-family"];
 // Real screens shown on hover (see HoverReel), made from each case study's
 // own screenshots.
 const REELS: Record<string, string[]> = Object.fromEntries(
-  FEATURED.map((slug) => [slug, [1, 2, 3].map((n) => `/images/work/hover/${slug}-${n}.webp`)])
+  FEATURED.map((slug) => [slug, [1, 2, 3].map((n) => `/images/work/hover/${slug}-${n}.webp`)]),
 );
 
 // Projects that get a small "New" tag on their tile.
@@ -46,7 +41,7 @@ type Project = NonNullable<ReturnType<typeof getProject>>;
 export default function SelectedWork() {
   const featured = FEATURED.map(getProject).filter(Boolean) as Project[];
   if (featured.length < FEATURED.length) return null;
-  
+
   const all = [...shippedProjects, ...conceptProjects];
   const years = all.map((p) => Number(p.year)).filter(Boolean);
   const range = `${Math.min(...years)} — ${Math.max(...years)}`;
@@ -112,11 +107,7 @@ function Feature({
   isNew?: boolean;
 }) {
   return (
-    <Link
-      href={workHref(project.slug)}
-      data-sw-tile
-      className={`group flex flex-col ${className}`}
-    >
+    <Link href={workHref(project.slug)} data-sw-tile className={`group flex flex-col ${className}`}>
       <div
         data-sw-frame
         className={`relative w-full overflow-hidden bg-foreground/[0.04] ${
@@ -143,18 +134,14 @@ function Feature({
 
       <div className="mt-3 flex items-start justify-between gap-4">
         <div className="min-w-0">
-          <h3 className="text-base font-medium tracking-tight md:text-lg">
-            {project.name}
-          </h3>
+          <h3 className="text-base font-medium tracking-tight md:text-lg">{project.name}</h3>
           <p className="mt-0.5 text-[11px] uppercase tracking-[0.14em] text-muted">
             {categoryLine(project.discipline)}
           </p>
           {/* The outcome a hiring manager looks for: role and whether it
               shipped. */}
           {project.card?.contribution && (
-            <p className="mt-1.5 text-sm text-foreground/70">
-              {project.card.contribution}
-            </p>
+            <p className="mt-1.5 text-sm text-foreground/70">{project.card.contribution}</p>
           )}
         </div>
         <span
@@ -164,7 +151,15 @@ function Feature({
           {/* The arrow nudges up and right on hover. */}
           <svg
             className="transition-transform duration-300 ease-out group-hover:-translate-y-px group-hover:translate-x-px"
-            width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            width="11"
+            height="11"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
             <path d="M7 17 17 7M8 7h9v9" />
           </svg>
         </span>

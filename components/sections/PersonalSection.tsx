@@ -28,9 +28,7 @@ export default function PersonalSection() {
               className="font-serif text-[clamp(2.75rem,10vw,3.5rem)] font-normal leading-[1] tracking-[-0.02em] md:text-[clamp(3rem,5vw,4.75rem)]"
             >
               <span className="block">I make things.</span>
-              <span className="block italic text-[#DB2777]">
-                Even when nobody asks.
-              </span>
+              <span className="block italic text-[#DB2777]">Even when nobody asks.</span>
             </h2>
             <p className="mt-6 max-w-sm text-lg leading-snug text-foreground/70">
               Designer by profession. Curious about pretty much everything.
@@ -44,7 +42,10 @@ export default function PersonalSection() {
               <span className="relative pb-1">
                 A little about me
                 <span aria-hidden className="absolute inset-x-0 bottom-0 h-px bg-foreground/20" />
-                <span aria-hidden className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-[#DB2777] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100 group-focus-visible:scale-x-100 motion-reduce:transition-none" />
+                <span
+                  aria-hidden
+                  className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-[#DB2777] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100 group-focus-visible:scale-x-100 motion-reduce:transition-none"
+                />
               </span>
               <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-foreground/20 transition-[background-color,border-color,color,transform] duration-300 group-hover:translate-x-1 group-hover:border-[#DB2777] group-hover:bg-[#DB2777] group-hover:text-white motion-reduce:transition-none">
                 <Arrow className="h-3.5 w-3.5" />

@@ -78,7 +78,7 @@ export default function SiteMenu() {
           ease: GSAP_EASE,
           stagger: 0.04,
           delay: 0.12,
-        }
+        },
       );
     } else {
       document.documentElement.style.overflow = "";
@@ -186,7 +186,7 @@ export default function SiteMenu() {
                       >
                         {item.label}
                       </Link>
-                    )
+                    ),
                   )}
                 </div>
               </div>
@@ -202,11 +202,7 @@ export default function SiteMenu() {
                       href={item.href}
                       onClick={close}
                       target={item.href.startsWith("http") ? "_blank" : undefined}
-                      rel={
-                        item.href.startsWith("http")
-                          ? "noopener noreferrer"
-                          : undefined
-                      }
+                      rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
                       className="text-foreground/80 transition-colors hover:text-foreground"
                     >
                       {item.label}

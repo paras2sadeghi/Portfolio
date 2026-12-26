@@ -37,7 +37,7 @@ export default function HomeIntroSection() {
             start: "top 82%",
             once: true,
           },
-        }
+        },
       );
 
       gsap.fromTo(
@@ -54,7 +54,7 @@ export default function HomeIntroSection() {
             start: "top 78%",
             once: true,
           },
-        }
+        },
       );
     }, section);
 

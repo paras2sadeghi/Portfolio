@@ -30,16 +30,44 @@ export default function GlitchText({ text, className = "" }) {
           animation: glitch-b 5.5s infinite;
         }
         @keyframes glitch-a {
-          0%, 92%, 100% { opacity: 0; transform: translate(0, 0); }
-          93% { opacity: 0.7; transform: translate(-2px, 1px); }
-          95% { opacity: 0.5; transform: translate(2px, -1px); }
-          97% { opacity: 0; transform: translate(0, 0); }
+          0%,
+          92%,
+          100% {
+            opacity: 0;
+            transform: translate(0, 0);
+          }
+          93% {
+            opacity: 0.7;
+            transform: translate(-2px, 1px);
+          }
+          95% {
+            opacity: 0.5;
+            transform: translate(2px, -1px);
+          }
+          97% {
+            opacity: 0;
+            transform: translate(0, 0);
+          }
         }
         @keyframes glitch-b {
-          0%, 91%, 100% { opacity: 0; transform: translate(0, 0); }
-          92% { opacity: 0.6; transform: translate(2px, -1px); }
-          94% { opacity: 0.5; transform: translate(-2px, 1px); }
-          96% { opacity: 0; transform: translate(0, 0); }
+          0%,
+          91%,
+          100% {
+            opacity: 0;
+            transform: translate(0, 0);
+          }
+          92% {
+            opacity: 0.6;
+            transform: translate(2px, -1px);
+          }
+          94% {
+            opacity: 0.5;
+            transform: translate(-2px, 1px);
+          }
+          96% {
+            opacity: 0;
+            transform: translate(0, 0);
+          }
         }
       `}</style>
     </span>

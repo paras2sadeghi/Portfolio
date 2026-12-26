@@ -31,13 +31,9 @@ export default function ContactSection({
           rest of the home page. Stacks on phones. */}
       <div className="relative z-10 mx-auto flex max-w-[1200px] flex-col gap-8 md:flex-row md:items-end md:justify-between md:gap-12">
         <div>
-          <p className="mb-6 text-xs uppercase tracking-[0.2em] text-white/60">
-            Contact
-          </p>
+          <p className="mb-6 text-xs uppercase tracking-[0.2em] text-white/60">Contact</p>
           {lead && (
-            <p className="mb-4 font-serif text-2xl italic text-[#F472B6] md:text-3xl">
-              {lead}
-            </p>
+            <p className="mb-4 font-serif text-2xl italic text-[#F472B6] md:text-3xl">{lead}</p>
           )}
           <SplitText
             as="h2"

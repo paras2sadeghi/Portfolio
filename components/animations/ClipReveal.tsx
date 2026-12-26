@@ -56,13 +56,13 @@ export default function ClipReveal({
       .fromTo(
         wrapper,
         { clipPath: CLIP_START[from] },
-        { clipPath: "inset(0% 0% 0% 0%)", duration, ease: GSAP_EASE }
+        { clipPath: "inset(0% 0% 0% 0%)", duration, ease: GSAP_EASE },
       )
       .fromTo(
         inner,
         { scale: scaleFrom },
         { scale: 1, duration: duration * 1.15, ease: GSAP_EASE },
-        0
+        0,
       );
 
     return () => {

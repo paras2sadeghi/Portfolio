@@ -65,11 +65,18 @@ export default function HuddleSolution() {
                 <div className="cs-comment-n">
                   Marco <span className="cs-timestamp">0:11</span>
                 </div>
-                <div className="cs-comment-c">Can the error state persist a bit longer? Feels like it flashes.</div>
+                <div className="cs-comment-c">
+                  Can the error state persist a bit longer? Feels like it flashes.
+                </div>
               </div>
             </div>
             <div className="cs-comment-row">
-              <div className="cs-av-sm" style={{ background: "linear-gradient(135deg, var(--cs-accent2), var(--cs-accent))" }} />
+              <div
+                className="cs-av-sm"
+                style={{
+                  background: "linear-gradient(135deg, var(--cs-accent2), var(--cs-accent))",
+                }}
+              />
               <div>
                 <div className="cs-comment-n">
                   You <span className="cs-timestamp">0:37</span>

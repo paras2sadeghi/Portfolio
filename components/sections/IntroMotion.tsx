@@ -44,7 +44,7 @@ export default function IntroMotion({ children }: { children: ReactNode }) {
           play();
         }
       },
-      { threshold: 0.25 }
+      { threshold: 0.25 },
     );
     io.observe(root);
 

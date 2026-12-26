@@ -45,7 +45,7 @@ export function useLenisGsap(enabled: boolean) {
     gsap.ticker.add(onTick);
     gsap.ticker.lagSmoothing(0);
 
-    lenis.on("scroll", ScrollTrigger.update);
+    lenis.on("scroll", () => ScrollTrigger.update());
 
     const scrollToHash = (hash: string, immediate = false) => {
       const destination = document.querySelector(hash);
