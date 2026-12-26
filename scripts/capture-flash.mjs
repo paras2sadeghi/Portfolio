@@ -9,8 +9,8 @@
  * It only follows links; it never clicks buttons or submits forms.
  *
  * Run (with the Flash site already running locally):
- *   npm install
- *   npx playwright install chromium
+ *   pnpm install
+ *   pnpm exec playwright install chromium
  *   node scripts/capture-flash.mjs                 # defaults to http://localhost:5173/
  *   node scripts/capture-flash.mjs http://localhost:5173/ 60   # custom start URL / page limit
  */
@@ -91,7 +91,7 @@ async function main() {
     await page.goto(START, { waitUntil: "domcontentloaded", timeout: 15000 });
   } catch {
     console.error(
-      `Couldn't open ${START}. Start the Flash site first (usually "npm run dev" in its folder).`,
+      `Couldn't open ${START}. Start the Flash site first (usually "pnpm dev" in its folder).`,
     );
     process.exit(1);
   }

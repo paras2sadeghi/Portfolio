@@ -1,6 +1,6 @@
 /**
  * Capture live site screenshots into public/images/work/captures/
- * Run: npx playwright install chromium && node scripts/capture-screenshots.mjs
+ * Run: pnpm exec playwright install chromium && node scripts/capture-screenshots.mjs
  */
 import fs from "fs";
 import path from "path";
@@ -28,7 +28,7 @@ async function main() {
     ({ chromium } = await import("playwright"));
   } catch {
     console.error(
-      "Install Playwright first: npm install -D playwright && npx playwright install chromium",
+      "Install Playwright first: pnpm add -D playwright && pnpm exec playwright install chromium",
     );
     process.exit(1);
   }
