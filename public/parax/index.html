@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>PARAX, Half Awake</title>
+<meta name="description" content="Half Awake by PARAX. Watch the music video and listen on Spotify.">
+<link rel="canonical" href="https://www.parastoo.studio/parax">
+<meta property="og:title" content="PARAX, Half Awake">
+<meta property="og:description" content="Watch the music video and listen on Spotify.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.parastoo.studio/parax">
+<meta property="og:image" content="https://www.parastoo.studio/parax/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e0816">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#0e0816;color:#ffecbe;color-scheme:dark;font:600 17px/1.4 Archivo,system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+main{position:relative;width:100%;max-width:410px;min-height:100vh;min-height:100svh;margin:auto;display:flex;flex-direction:column;justify-content:flex-end;padding:24px 22px 34px;overflow:hidden}
+video{position:absolute;inset:0 0 auto;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover}
+main::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(#0e081600 38%,#0e0816d9 60%,#0e0816 78%)}
+@media(min-width:411px){main::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;box-shadow:inset 60px 0 50px -30px #0e0816,inset -60px 0 50px -30px #0e0816}}
+.in{position:relative;z-index:2}
+h1{margin:0;font:400 clamp(76px,27vw,108px)/.98 Anton,Impact,sans-serif;color:#e81c22;letter-spacing:.01em}
+h2{margin:8px 0 22px;font:400 30px/1.1 Anton,Impact,sans-serif}
+a{display:flex;align-items:center;justify-content:center;gap:12px;min-height:60px;margin-top:12px;border-radius:30px 30px 6px 6px;color:#0e0816;text-decoration:none;font-size:18px}
+a svg{width:24px;height:24px;flex:none}
+.yt{background:#ffecbe}.sp{background:#ff9628}
+a:hover{filter:brightness(1.1)}a:focus-visible{outline:3px solid #a43cff;outline-offset:3px}
+</style></head><body>
+<main>
+<video autoplay muted loop playsinline poster="/parax/poster.jpg" src="/parax/loop.mp4" aria-label="An apartment building at night. Windows light up and people dance in them."></video>
+<div class="in">
+<h1>PARAX</h1>
+<h2>Half Awake</h2>
+<a class="yt" href="https://youtu.be/ua1BBpvVw-c"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4v16l13-8z"/></svg>Watch the music video</a>
+<a class="sp" href="https://open.spotify.com/artist/5VzWUWgP48Me9pmBY8Rwju"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 10v4M9 6v12M14 9v6M19 4v16"/></svg>Listen on Spotify</a>
+</div>
+</main>
+<script>{const v=document.querySelector('video');if(matchMedia('(prefers-reduced-motion:reduce)').matches){v.removeAttribute('autoplay');v.pause()}}</script>
+</body></html>
